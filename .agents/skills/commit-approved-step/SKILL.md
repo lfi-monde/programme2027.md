@@ -9,7 +9,28 @@ The user is the author; you are the typer. Commit only when they approve, and on
 
 ## Trigger
 
-The user says a step is approved ("approved", "ship it", "commit", "ok"). If it is unclear which step was approved, ask before committing.
+The user says a step is approved ("approved", "ship it", "commit", "ok"). If it is unclear which step was approved, ask before committing. A plan to commit later ("next commit", "so we can commit", "this will be a commit") is not approval.
+
+## Proposing a commit
+
+Whenever you suggest a commit message, put a copy-pasteable verification block next to it, showing the user how to test the step themselves.
+
+The user's shell is fish. Commands must be fish-valid:
+
+- exit status is `$status`, never `$?`
+- command substitution is `set name (command)`, never `$(command)`
+- no `export`, no bash arrays, no `PIPESTATUS`
+
+Keep it to the commands that prove this step, not the whole project.
+
+Example:
+
+```fish
+nix run .#tests
+echo "exit=$status"
+
+git show --stat
+```
 
 ## Procedure
 
