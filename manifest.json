@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "book": {
+    "title": "L’Avenir en commun",
+    "edition": "2027",
+    "language": "fr"
+  },
+  "sources": {
+    "table_of_contents": "https://melenchon2027.fr/programme/livre/",
+    "llms_txt": "https://melenchon2027.fr/llms.txt"
+  },
+  "pages": [
+    {
+      "id": "lfi-2027-book-introduction",
+      "kind": "introduction",
+      "title": "Introduction : Vers une nouvelle France",
+      "canonical_url": "https://melenchon2027.fr/programme/livre/introduction",
+      "output_path": "programme/introduction.md",
+      "order": 1
+    },
+    {
+      "id": "lfi-2027-book-part-01",
+      "kind": "part",
+      "title": "Partie 1 – Pour une bifurcation écologique et sociale",
+      "part_number": 1,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale",
+      "output_path": "programme/01-pour-une-bifurcation-ecologique-et-sociale/README.md",
+      "order": 2
+    },
+    {
+      "id": "lfi-2027-book-part-01-chapter-01",
+      "kind": "chapter",
+      "title": "Chapitre 1 : Planification écologique",
+      "part_number": 1,
+      "chapter_number": 1,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1",
+      "output_path": "programme/01-pour-une-bifurcation-ecologique-et-sociale/01-planification-ecologique.md",
+      "order": 3
+    },
+    {
+      "id": "lfi-2027-book-part-01-chapter-02",
+      "kind": "chapter",
+      "title": "Chapitre 2 : Produire nous-mêmes pour répondre aux besoins",
+      "part_number": 1,
+      "chapter_number": 2,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre2",
+      "output_path": "programme/01-pour-une-bifurcation-ecologique-et-sociale/02-produire-nous-memes-pour-repondre-aux-besoins.md",
+      "order": 4
+    },
+    {
+      "id": "lfi-2027-book-part-01-chapter-03",
+      "kind": "chapter",
+      "title": "Chapitre 3 : Les grands chantiers de la bifurcation écologique",
+      "part_number": 1,
+      "chapter_number": 3,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3",
+      "output_path": "programme/01-pour-une-bifurcation-ecologique-et-sociale/03-les-grands-chantiers-de-la-bifurcation-ecologique.md",
+      "order": 5
+    },
+    {
+      "id": "lfi-2027-book-part-02",
+      "kind": "part",
+      "title": "Partie 2 – Une économie au service des besoins",
+      "part_number": 2,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins",
+      "output_path": "programme/02-une-economie-au-service-des-besoins/README.md",
+      "order": 6
+    },
+    {
+      "id": "lfi-2027-book-part-02-chapter-01",
+      "kind": "chapter",
+      "title": "Chapitre 1 : L’ère d’un nouveau collectivisme",
+      "part_number": 2,
+      "chapter_number": 1,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1",
+      "output_path": "programme/02-une-economie-au-service-des-besoins/01-l-ere-d-un-nouveau-collectivisme.md",
+      "order": 7
+    },
+    {
+      "id": "lfi-2027-book-part-02-chapter-02",
+      "kind": "chapter",
+      "title": "Chapitre 2 : Partager les richesses",
+      "part_number": 2,
+      "chapter_number": 2,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2",
+      "output_path": "programme/02-une-economie-au-service-des-besoins/02-partager-les-richesses.md",
+      "order": 8
+    },
+    {
+      "id": "lfi-2027-book-part-02-chapter-03",
+      "kind": "chapter",
+      "title": "Chapitre 3 : Un pacte productif pour répondre aux besoins",
+      "part_number": 2,
+      "chapter_number": 3,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre3",
+      "output_path": "programme/02-une-economie-au-service-des-besoins/03-un-pacte-productif-pour-repondre-aux-besoins.md",
+      "order": 9
+    },
+    {
+      "id": "lfi-2027-book-part-03",
+      "kind": "part",
+      "title": "Partie 3 – Mettre en sécurité sociale",
+      "part_number": 3,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale",
+      "output_path": "programme/03-mettre-en-securite-sociale/README.md",
+      "order": 10
+    },
+    {
+      "id": "lfi-2027-book-part-03-chapter-01",
+      "kind": "chapter",
+      "title": "Chapitre 1 : À chacun selon ses besoins",
+      "part_number": 3,
+      "chapter_number": 1,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
+      "output_path": "programme/03-mettre-en-securite-sociale/01-a-chacun-selon-ses-besoins.md",
+      "order": 11
+    },
+    {
+      "id": "lfi-2027-book-part-03-chapter-02",
+      "kind": "chapter",
+      "title": "Chapitre 2 : Une République de l’égalité réelle et des droits nouveaux",
+      "part_number": 3,
+      "chapter_number": 2,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2",
+      "output_path": "programme/03-mettre-en-securite-sociale/02-une-republique-de-l-egalite-reelle-et-des-droits-nouveaux.md",
+      "order": 12
+    },
+    {
+      "id": "lfi-2027-book-part-03-chapter-03",
+      "kind": "chapter",
+      "title": "Chapitre 3 : Entrer pleinement dans l’ère de l’émancipation des femmes",
+      "part_number": 3,
+      "chapter_number": 3,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre3",
+      "output_path": "programme/03-mettre-en-securite-sociale/03-entrer-pleinement-dans-l-ere-de-l-emancipation-des-femmes.md",
+      "order": 13
+    },
+    {
+      "id": "lfi-2027-book-part-03-chapter-04",
+      "kind": "chapter",
+      "title": "Chapitre 4 : Faire triompher l’égalité contre le racisme et les discriminations",
+      "part_number": 3,
+      "chapter_number": 4,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4",
+      "output_path": "programme/03-mettre-en-securite-sociale/04-faire-triompher-l-egalite-contre-le-racisme-et-les-discriminations.md",
+      "order": 14
+    },
+    {
+      "id": "lfi-2027-book-part-04",
+      "kind": "part",
+      "title": "Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité",
+      "part_number": 4,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite",
+      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/README.md",
+      "order": 15
+    },
+    {
+      "id": "lfi-2027-book-part-04-chapter-01",
+      "kind": "chapter",
+      "title": "Chapitre 1 : Les nouveaux droits de l’espèce : protéger les biens communs",
+      "part_number": 4,
+      "chapter_number": 1,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre1",
+      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/01-les-nouveaux-droits-de-l-espece-proteger-les-biens-communs.md",
+      "order": 16
+    },
+    {
+      "id": "lfi-2027-book-part-04-chapter-02",
+      "kind": "chapter",
+      "title": "Chapitre 2 : Élever le niveau d’éducation et de savoirs",
+      "part_number": 4,
+      "chapter_number": 2,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2",
+      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/02-elever-le-niveau-d-education-et-de-savoirs.md",
+      "order": 17
+    },
+    {
+      "id": "lfi-2027-book-part-04-chapter-03",
+      "kind": "chapter",
+      "title": "Chapitre 3 : Humaniser par la culture et le sport",
+      "part_number": 4,
+      "chapter_number": 3,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre3",
+      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/03-humaniser-par-la-culture-et-le-sport.md",
+      "order": 18
+    },
+    {
+      "id": "lfi-2027-book-part-04-chapter-04",
+      "kind": "chapter",
+      "title": "Chapitre 4 : Faire de la santé un enjeu global",
+      "part_number": 4,
+      "chapter_number": 4,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4",
+      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/04-faire-de-la-sante-un-enjeu-global.md",
+      "order": 19
+    },
+    {
+      "id": "lfi-2027-book-part-04-chapter-05",
+      "kind": "chapter",
+      "title": "Chapitre 5 : Entrer en mer sans saccage",
+      "part_number": 4,
+      "chapter_number": 5,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre5",
+      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/05-entrer-en-mer-sans-saccage.md",
+      "order": 20
+    },
+    {
+      "id": "lfi-2027-book-part-04-chapter-06",
+      "kind": "chapter",
+      "title": "Chapitre 6 : Mettre le spatial au service de l’intérêt général humain",
+      "part_number": 4,
+      "chapter_number": 6,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre6",
+      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/06-mettre-le-spatial-au-service-de-l-interet-general-humain.md",
+      "order": 21
+    },
+    {
+      "id": "lfi-2027-book-part-04-chapter-07",
+      "kind": "chapter",
+      "title": "Chapitre 7 : Démocratiser la révolution numérique",
+      "part_number": 4,
+      "chapter_number": 7,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre7",
+      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/07-democratiser-la-revolution-numerique.md",
+      "order": 22
+    },
+    {
+      "id": "lfi-2027-book-part-05",
+      "kind": "part",
+      "title": "Partie 5 – Fonder la 6e République",
+      "part_number": 5,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique",
+      "output_path": "programme/05-fonder-la-6e-republique/README.md",
+      "order": 23
+    },
+    {
+      "id": "lfi-2027-book-part-05-chapter-01",
+      "kind": "chapter",
+      "title": "Chapitre 1 : Le pouvoir au peuple",
+      "part_number": 5,
+      "chapter_number": 1,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1",
+      "output_path": "programme/05-fonder-la-6e-republique/01-le-pouvoir-au-peuple.md",
+      "order": 24
+    },
+    {
+      "id": "lfi-2027-book-part-05-chapter-02",
+      "kind": "chapter",
+      "title": "Chapitre 2 : Libertés publiques et sûreté",
+      "part_number": 5,
+      "chapter_number": 2,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2",
+      "output_path": "programme/05-fonder-la-6e-republique/02-libertes-publiques-et-surete.md",
+      "order": 25
+    },
+    {
+      "id": "lfi-2027-book-part-05-chapter-03",
+      "kind": "chapter",
+      "title": "Chapitre 3 : Une France sans déserts de droits",
+      "part_number": 5,
+      "chapter_number": 3,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3",
+      "output_path": "programme/05-fonder-la-6e-republique/03-une-france-sans-deserts-de-droits.md",
+      "order": 26
+    },
+    {
+      "id": "lfi-2027-book-part-06",
+      "kind": "part",
+      "title": "Partie 6 – Un monde ordonné",
+      "part_number": 6,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne",
+      "output_path": "programme/06-un-monde-ordonne/README.md",
+      "order": 27
+    },
+    {
+      "id": "lfi-2027-book-part-06-chapter-01",
+      "kind": "chapter",
+      "title": "Chapitre 1 : Se libérer du libéralisme en Europe",
+      "part_number": 6,
+      "chapter_number": 1,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1",
+      "output_path": "programme/06-un-monde-ordonne/01-se-liberer-du-liberalisme-en-europe.md",
+      "order": 28
+    },
+    {
+      "id": "lfi-2027-book-part-06-chapter-02",
+      "kind": "chapter",
+      "title": "Chapitre 2 : Une France indépendante au service de la paix",
+      "part_number": 6,
+      "chapter_number": 2,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2",
+      "output_path": "programme/06-un-monde-ordonne/02-une-france-independante-au-service-de-la-paix.md",
+      "order": 29
+    },
+    {
+      "id": "lfi-2027-book-part-06-chapter-03",
+      "kind": "chapter",
+      "title": "Chapitre 3 : Les nouvelles coopérations de la diplomatie altermondialiste",
+      "part_number": 6,
+      "chapter_number": 3,
+      "canonical_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3",
+      "output_path": "programme/06-un-monde-ordonne/03-les-nouvelles-cooperations-de-la-diplomatie-altermondialiste.md",
+      "order": 30
+    }
+  ]
+}
