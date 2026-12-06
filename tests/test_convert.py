@@ -1,0 +1,316 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from tools import convert
+
+CHAPTER_HTML = """<!doctype html>
+<html lang="fr">
+<body>
+<nav>Navigation du site</nav>
+<main class="chapitre chapitre-1">
+<header>
+<h2><span class="icon"></span><span> Partie 1 – Pour une bifurcation écologique et sociale </span></h2>
+<h1 id="chapitre1">Chapitre 1&nbsp;: Planification écologique</h1>
+</header>
+<div class="chapitre_sections">
+<section>
+<h3 class="section-title">La bifurcation écologique</h3>
+<p class="wp-block-paragraph">L’urgence écologique avec <em>emphase</em>, <strong>gras</strong> et un <a href="https://example.org/source">lien</a>.</p>
+<div class="mesure-cle">
+<h6>Mesure clé</h6>
+<p>Inscrire la <strong>règle verte</strong>.</p>
+</div>
+<ul>
+<li>Première mesure</li>
+<li>Deuxième mesure</li>
+<li>Remplacer le dispositif actuel pour&nbsp;:
+<ul>
+<li>en finir avec les projets imposés</li>
+<li>garantir le droit à rester vivre sur place</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li>
+<ul>
+<li>Sous-mesure sans parent textuel</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead><tr><th>Colonne</th></tr></thead>
+<tbody><tr><td>Valeur</td></tr></tbody>
+</table>
+</section>
+</div>
+</main>
+<footer>Pied de page</footer>
+</body>
+</html>
+"""
+
+INTRO_HTML = """<!doctype html>
+<html lang="fr">
+<body>
+<main class="introduction">
+<h1>Introduction</h1>
+<section>
+<p class="wp-block-paragraph">Introduction</p>
+<p class="wp-block-paragraph"><em>de Jean-Luc Mélenchon</em></p>
+<h2>La crise de la civilisation humaine</h2>
+<p class="wp-block-paragraph">Un programme n’est pas un catalogue.</p>
+</section>
+</main>
+</body>
+</html>
+"""
+
+
+def chapter_page() -> dict:
+    return {
+        "id": "lfi-2027-book-part-01-chapter-01",
+        "kind": "chapter",
+        "title": "Chapitre 1 : Planification écologique",
+        "part_number": 1,
+        "chapter_number": 1,
+        "canonical_url": (
+            "https://melenchon2027.fr/programme/livre/"
+            "pour-une-bifurcation-ecologique-et-sociale/chapitre1"
+        ),
+        "output_path": (
+            "programme/01-pour-une-bifurcation-ecologique-et-sociale/"
+            "01-planification-ecologique.md"
+        ),
+    }
+
+
+def introduction_page() -> dict:
+    return {
+        "id": "lfi-2027-book-introduction",
+        "kind": "introduction",
+        "title": "Introduction : Vers une nouvelle France",
+        "canonical_url": "https://melenchon2027.fr/programme/livre/introduction",
+        "output_path": "programme/introduction.md",
+    }
+
+
+def split_frontmatter(content: str) -> tuple[dict, str]:
+    _, frontmatter, body = content.split("---\n", 2)
+    return yaml.safe_load(frontmatter), body
+
+
+def test_extract_main_removes_part_context_but_keeps_chapter_title() -> None:
+    main = convert.extract_main(CHAPTER_HTML, "chapter")
+    text = main.get_text()
+
+    assert "Chapitre 1" in text
+    assert "Partie 1" not in text
+    assert "Navigation du site" not in text
+    assert "Pied de page" not in text
+
+
+def test_convert_chapter_writes_frontmatter_and_keeps_structure() -> None:
+    result = convert.convert_page(chapter_page(), CHAPTER_HTML, "2026-12-07")
+    frontmatter, body = split_frontmatter(result.content)
+
+    assert frontmatter == {
+        "id": "lfi-2027-book-part-01-chapter-01",
+        "title": "Chapitre 1 : Planification écologique",
+        "document": "L’Avenir en commun",
+        "edition": "2027",
+        "content_type": "programme_chapter",
+        "language": "fr",
+        "part_number": 1,
+        "chapter_number": 1,
+        "source_url": chapter_page()["canonical_url"],
+        "retrieved_at": "2026-12-07",
+        "conversion": {"method": "html-to-markdown", "reviewed": False},
+    }
+
+    assert body.startswith("\n# Chapitre 1\u00a0: Planification écologique\n")
+    assert "### La bifurcation écologique" in body
+    assert "> **Mesure clé**" in body
+    assert "> Inscrire la **règle verte**." in body
+    assert "###### Mesure clé" not in body
+    assert "*emphase*" in body
+    assert "**gras**" in body
+    assert "[lien](https://example.org/source)" in body
+    assert "- Première mesure" in body
+    assert "- Remplacer le dispositif actuel pour\u00a0:" in body
+    assert "  - en finir avec les projets imposés" in body
+    assert "  - garantir le droit à rester vivre sur place" in body
+    assert "- - " not in body
+    assert "- Sous-mesure sans parent textuel" in body
+    assert "| Colonne |" in body
+    assert "| Valeur |" in body
+
+
+def test_convert_introduction_omits_part_and_chapter_numbers() -> None:
+    result = convert.convert_page(introduction_page(), INTRO_HTML, "2026-12-07")
+    frontmatter, body = split_frontmatter(result.content)
+
+    assert frontmatter["content_type"] == "programme_introduction"
+    assert "part_number" not in frontmatter
+    assert "chapter_number" not in frontmatter
+    assert frontmatter["title"] == "Introduction"
+    assert body.startswith("\n# Introduction\n")
+    assert "## La crise de la civilisation humaine" in body
+    assert result.warnings and "differs from manifest title" in result.warnings[0]
+
+
+def test_whitespace_only_inline_element_keeps_words_apart() -> None:
+    html = """<main class="introduction"><h1>Introduction</h1>
+    <p>Il est<strong> </strong>un danger.</p></main>"""
+
+    result = convert.convert_page(introduction_page(), html, "2026-12-07")
+
+    assert "Il est un danger." in result.content
+    assert "estun" not in result.content
+
+
+def test_empty_list_wrapper_is_attached_to_previous_item() -> None:
+    # Pattern from programme/livre/fonder-la-6e-republique/chapitre3.
+    html = """<main class="chapitre">
+    <header><h1>Chapitre 3 : Une France sans déserts de droits</h1></header>
+    <ul>
+    <li>Remplacer le dispositif actuel pour&nbsp;:</li>
+    <li>
+      <ul>
+        <li>en finir avec les projets imposés</li>
+        <li>garantir le droit à rester vivre sur place</li>
+      </ul>
+    </li>
+    </ul>
+    </main>"""
+
+    result = convert.convert_page(chapter_page(), html, "2026-12-07")
+    _, body = split_frontmatter(result.content)
+
+    assert "- Remplacer le dispositif actuel pour\u00a0:" in body
+    assert "  - en finir avec les projets imposés" in body
+    assert "  - garantir le droit à rester vivre sur place" in body
+    assert "- - " not in body
+
+
+def test_conversion_is_deterministic() -> None:
+    first = convert.convert_page(chapter_page(), CHAPTER_HTML, "2026-12-07")
+    second = convert.convert_page(chapter_page(), CHAPTER_HTML, "2026-12-07")
+
+    assert first.content == second.content
+
+
+def test_missing_text_blocks_flags_dropped_source_text() -> None:
+    main = convert.extract_main(CHAPTER_HTML, "chapter")
+
+    assert convert.missing_text_blocks(main, "# Chapitre 1 : Planification écologique\n")
+    assert convert.missing_text_blocks(
+        main, convert.to_markdown(main)
+    ) == []
+
+
+def test_scripts_and_styles_are_stripped() -> None:
+    html = """<main class="introduction"><h1>Introduction</h1>
+    <script>alert('x')</script><style>.x{}</style><p>Texte.</p></main>"""
+
+    result = convert.convert_page(introduction_page(), html, "2026-12-07")
+
+    assert "alert" not in result.content
+    assert ".x{}" not in result.content
+    assert "Texte." in result.content
+
+
+def test_extract_main_requires_a_supported_container() -> None:
+    with pytest.raises(convert.ConversionError, match="no <main>"):
+        convert.extract_main("<html><body>nothing</body></html>", "chapter")
+
+    with pytest.raises(convert.ConversionError, match="expected 'chapitre' class"):
+        convert.extract_main("<main class='autre'><h1>x</h1></main>", "chapter")
+
+    with pytest.raises(convert.ConversionError, match="unsupported page kind"):
+        convert.extract_main(CHAPTER_HTML, "part")
+
+
+def test_convert_fails_without_a_title() -> None:
+    html = """<main class="chapitre"><p>Sans titre.</p></main>"""
+
+    with pytest.raises(convert.ConversionError, match="no <h1> title"):
+        convert.convert_page(chapter_page(), html, "2026-12-07")
+
+
+def test_main_writes_output_and_check_detects_staleness(tmp_path, monkeypatch) -> None:
+    class FakeResult:
+        url = chapter_page()["canonical_url"]
+        final_url = url
+        fetched_at = "2026-12-07T10:00:00+00:00"
+
+        def __init__(self, text: str) -> None:
+            self.text = text
+
+    monkeypatch.setattr(
+        convert, "fetch_text", lambda url, **kwargs: FakeResult(CHAPTER_HTML)
+    )
+
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(
+        json.dumps({"pages": [chapter_page()]}), encoding="utf-8"
+    )
+    out_root = tmp_path / "out"
+    argv = [
+        "--manifest",
+        str(manifest_path),
+        "--out-root",
+        str(out_root),
+        "--cache-dir",
+        str(tmp_path / ".cache"),
+        "--quiet",
+        chapter_page()["id"],
+    ]
+
+    assert convert.main(argv) == 0
+    output = out_root / chapter_page()["output_path"]
+    assert output.is_file()
+    assert "retrieved_at: '2026-12-07'" in output.read_text(encoding="utf-8")
+
+    assert convert.main([*argv, "--check"]) == 0
+
+    output.write_text("changed\n", encoding="utf-8")
+    assert convert.main([*argv, "--check"]) == 1
+
+
+def test_main_reports_unknown_and_unsupported_page_ids(tmp_path, monkeypatch) -> None:
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "pages": [
+                    chapter_page(),
+                    {
+                        "id": "lfi-2027-book-part-01",
+                        "kind": "part",
+                        "title": "Partie 1",
+                        "canonical_url": "https://melenchon2027.fr/programme/livre/part",
+                        "output_path": "programme/01/README.md",
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        convert,
+        "fetch_text",
+        lambda url, **kwargs: pytest.fail("no fetch expected for invalid IDs"),
+    )
+    base = ["--manifest", str(manifest_path), "--cache-dir", str(tmp_path), "--quiet"]
+
+    assert convert.main([*base, "unknown"]) == 1
+    assert convert.main([*base, "lfi-2027-book-part-01"]) == 1
+
+
+def test_main_requires_selection(tmp_path) -> None:
+    assert convert.main(["--manifest", str(Path(tmp_path) / "missing.json")]) == 2

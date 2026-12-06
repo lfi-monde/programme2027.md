@@ -21,6 +21,8 @@
           ps: with ps; [
             beautifulsoup4
             httpx
+            markdownify
+            pyyaml
             pytest
           ]
         );

@@ -3,8 +3,8 @@
 A source-faithful Markdown edition of the official *L’Avenir en commun* programme book,
 published at [melenchon2027.fr](https://melenchon2027.fr/).
 
-Current scope: source discovery and the programme manifest. The book pages themselves are
-not part of this step.
+Current scope: source discovery, the programme manifest, and proof-of-concept conversion of
+four sample pages. The full book is not converted yet.
 
 ## Development environment
 
@@ -55,8 +55,28 @@ without modifying anything:
 python -m tools.discover --check --offline
 ```
 
+## Convert sample pages
+
+The Milestone 2 proof of concept converts the introduction, Part 1 Chapter 1, Part 5
+Chapter 3, and Part 6 Chapter 3:
+
+```sh
+python -m tools.convert \
+  --out-root /tmp/lfi-preview \
+  lfi-2027-book-introduction \
+  lfi-2027-book-part-01-chapter-01 \
+  lfi-2027-book-part-05-chapter-03 \
+  lfi-2027-book-part-06-chapter-03
+```
+
+Output follows the manifest's `output_path` values under `--out-root`. Use `--check` to
+verify that existing output matches the source, and `--offline` to work from the cache.
+Conversion choices and known limitations are documented in
+[`docs/conversion.md`](docs/conversion.md).
+
 ## Documentation
 
 - [`docs/design.md`](docs/design.md): design goals, source policy, and quality gates.
 - [`docs/plan.md`](docs/plan.md): milestones and acceptance criteria.
+- [`docs/conversion.md`](docs/conversion.md): extraction, Markdown output, and limitations.
 - [`SOURCES.md`](SOURCES.md): source inventory, canonical URLs, and known discrepancies.

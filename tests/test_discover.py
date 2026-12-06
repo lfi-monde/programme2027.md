@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from tools import discover
+from tools import discover, fetch
 
 TOC_HTML = """<!doctype html>
 <html lang="fr">
@@ -209,7 +209,7 @@ def test_cross_check_reports_missing_and_extra_urls() -> None:
 
 def test_fetch_text_uses_the_cache_when_offline(tmp_path) -> None:
     url = "https://melenchon2027.fr/programme/livre/introduction"
-    body_path, meta_path = discover._cache_paths(tmp_path, url)
+    body_path, meta_path = fetch.cache_paths(tmp_path, url)
     body_path.parent.mkdir(parents=True, exist_ok=True)
     body_path.write_text("<html>cached</html>", encoding="utf-8")
     meta_path.write_text(
