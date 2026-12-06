@@ -94,6 +94,19 @@ programme/
 Conversion rules, known limitations, and fidelity guarantees are documented in
 [`docs/conversion.md`](docs/conversion.md).
 
+## Regenerating after source changes
+
+The generated tree is fully derived from the sources. To resynchronise after source
+removals or content changes, delete the generated content and re-run the pipeline:
+
+```sh
+rm -rf programme
+
+nix develop --command python -m tools.update --offline --quiet
+```
+
+Files whose sources no longer exist are then simply not recreated.
+
 ## Documentation
 
 - [`docs/design.md`](docs/design.md): design goals, source policy, and quality gates.
