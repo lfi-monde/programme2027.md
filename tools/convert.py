@@ -35,6 +35,15 @@ class ConversionResult:
     warnings: tuple[str, ...] = ()
 
 
+@dataclass(frozen=True)
+class PartContent:
+    """The source-derived parts of a part page used to build its part page."""
+
+    title: str
+    intro: str
+    warnings: tuple[str, ...] = ()
+
+
 @dataclass
 class ConversionReport:
     rows: list[tuple[str, str, int, tuple[str, ...]]]
@@ -61,6 +70,7 @@ def extract_main(html: str, kind: str) -> BeautifulSoup:
 
     expected_class = {
         "introduction": "introduction",
+        "part": "partie",
         "chapter": "chapitre",
     }.get(kind)
     if expected_class is None:
@@ -71,6 +81,14 @@ def extract_main(html: str, kind: str) -> BeautifulSoup:
         raise ConversionError(
             f"main element does not have the expected {expected_class!r} class"
         )
+
+    if kind == "part":
+        # Part pages append a table of contents and a "next part" link to the
+        # main container. Both are navigation, not part text.
+        for nav in main.find_all("nav"):
+            nav.decompose()
+        for link in main.select("a.next"):
+            link.decompose()
 
     if kind == "chapter":
         header = main.find("header")
@@ -211,18 +229,22 @@ def to_markdown(main: BeautifulSoup) -> str:
 
 
 def render_frontmatter(page: dict, title: str, retrieved_at: str) -> str:
+    content_type = {
+        "introduction": "programme_introduction",
+        "part": "programme_part",
+        "chapter": "programme_chapter",
+    }[page["kind"]]
     data: dict = {
         "id": page["id"],
         "title": title,
         "document": DOCUMENT,
         "edition": EDITION,
-        "content_type": (
-            "programme_introduction" if page["kind"] == "introduction" else "programme_chapter"
-        ),
+        "content_type": content_type,
         "language": LANGUAGE,
     }
-    if page["kind"] == "chapter":
+    if page["kind"] in {"part", "chapter"}:
         data["part_number"] = page["part_number"]
+    if page["kind"] == "chapter":
         data["chapter_number"] = page["chapter_number"]
     data.update(
         {
@@ -275,11 +297,55 @@ def convert_page(page: dict, html: str, retrieved_at: str) -> ConversionResult:
     return ConversionResult(content=content, title=title, warnings=tuple(warnings))
 
 
-def _atomic_write(path: Path, text: str) -> None:
+def convert_part_page(page: dict, html: str) -> PartContent:
+    """Extract a part title and its source introduction paragraph(s)."""
+
+    main = extract_main(html, "part")
+    heading = main.find("h2")
+    if heading is None:
+        raise ConversionError("part content has no <h2> title")
+
+    title = clean_title(heading.get_text())
+    warnings: list[str] = []
+    manifest_title = clean_title(page["title"])
+    if title != manifest_title:
+        warnings.append(
+            f'page title differs from manifest title: "{title}" != "{manifest_title}"'
+        )
+
+    section = main.find("section")
+    if section is None:
+        raise ConversionError("part content has no <section> introduction")
+
+    intro = to_markdown(section).strip()
+    if not intro:
+        raise ConversionError("part introduction is empty")
+
+    missing = missing_text_blocks(section, intro)
+    if missing:
+        snippet = missing[0][:80]
+        raise ConversionError(
+            f"part introduction is missing source text ({len(missing)} block(s)); "
+            f"first: {snippet!r}"
+        )
+
+    return PartContent(title=title, intro=intro, warnings=tuple(warnings))
+
+
+def atomic_write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(text, encoding="utf-8", newline="\n")
     tmp.replace(path)
+
+
+def same_content_ignoring_retrieved_at(first: str, second: str) -> bool:
+    """Compare generated pages without treating a new fetch date as content."""
+
+    pattern = re.compile(r"(?m)^retrieved_at:.*$")
+    return pattern.sub("retrieved_at: <ignored>", first) == pattern.sub(
+        "retrieved_at: <ignored>", second
+    )
 
 
 def _retrieved_at(result, override: str | None) -> str:
@@ -389,7 +455,7 @@ def main(argv: list[str] | None = None) -> int:
         for page in manifest["pages"]:
             if page["kind"] == "part":
                 report.notes.append(
-                    f"skipped part page {page['id']}: generated as a README later"
+                    f"skipped part page {page['id']}: generated as a part page later"
                 )
     else:
         selected = []
@@ -432,27 +498,32 @@ def main(argv: list[str] | None = None) -> int:
 
         out_path = args.out_root / page["output_path"]
         existing = out_path.read_text(encoding="utf-8") if out_path.is_file() else None
+        content = converted.content
+        if existing is not None and same_content_ignoring_retrieved_at(existing, content):
+            # Keep the recorded retrieval date stable when only the fetch date
+            # changed. The source content itself is identical.
+            content = existing
 
         if args.check:
             if existing is None:
                 report.errors.append(f'{page["id"]}: missing output: {out_path}')
                 status = "missing"
-            elif existing != converted.content:
+            elif existing != content:
                 report.errors.append(f'{page["id"]}: output out of date: {out_path}')
                 status = "stale"
             else:
                 status = "current"
-        elif existing == converted.content:
+        elif existing == content:
             status = "unchanged"
         else:
-            _atomic_write(out_path, converted.content)
+            atomic_write(out_path, content)
             status = "written"
 
         report.rows.append(
             (
                 page["id"],
                 status,
-                len(converted.content.encode("utf-8")),
+                len(content.encode("utf-8")),
                 tuple(warnings),
             )
         )

@@ -35,18 +35,15 @@ Use this initial layout:
 ```text
 lfi-programme/
 ├── README.md
-├── INDEX.md
 ├── SOURCES.md
 ├── pyproject.toml
 ├── .gitignore
 │
 ├── programme/
-│   ├── README.md
 │   ├── index.md
 │   ├── introduction.md
 │   │
 │   ├── 01-<part-slug>/
-│   │   ├── README.md
 │   │   ├── index.md
 │   │   ├── 01-<chapter-slug>.md
 │   │   └── ...
@@ -68,15 +65,15 @@ The directory names should use stable numeric prefixes for ordering and readable
 ### Directory responsibilities
 
 - Root `README.md`: what the repository is, what it includes, source provenance, limitations, and how to update it.
-- Root `INDEX.md`: short navigation entry point.
 - `SOURCES.md`: inventory of official source pages, source URLs, retrieval dates, and known discrepancies.
-- `programme/README.md`: explains that this directory contains the converted official book.
-- `programme/index.md`: links to the introduction and all six parts.
-- Part `README.md`: describes the scope of the part using only source-derived information; avoid adding an interpretive summary.
-- Part `index.md`: chapter list in original reading order.
+- `programme/index.md`: explains the scope of the programme directory and links to the
+  introduction and all six parts.
+- Part `index.md`: describes the scope of the part using only source-derived information;
+  avoid adding an interpretive summary, then lists its chapters.
 - Chapter Markdown: one source page per file, converted without rewriting.
 
-A README is explanatory navigation metadata, not a substitute for the source text. Keep it concise.
+A generated part page is explanatory navigation metadata, not a substitute for the source
+text. Keep it concise.
 
 ## 4. Markdown page format
 
@@ -179,13 +176,13 @@ The root and part indexes should:
 - Avoid duplicating chapter content.
 - Be regenerated deterministically.
 
-Each part README should contain:
+Each part index should contain:
 
 1. Exact part title.
 2. A short description based on the official part introduction or source headings, where available.
 3. A list of chapters.
 4. A note that chapter text is transcribed from the official online book.
-5. Links to the part index and relevant source pages.
+5. Links to the programme index and relevant source pages.
 
 Do not generate speculative thematic taxonomies in this phase.
 
@@ -224,7 +221,7 @@ Use a small set of focused modules:
   - Convert the extracted HTML fragment to Markdown.
   - Add frontmatter.
 - `generate.py`
-  - Generate root indexes, part indexes, and directory READMEs.
+  - Generate part indexes and part pages.
 - `validate.py`
   - Check manifest/output coverage, metadata, links, order, and suspicious extraction results.
 - `update.py`
@@ -307,7 +304,7 @@ Keep future material in separate collections with separate source policies. Do n
 
 The design is correctly implemented when:
 
-- A reader can navigate the entire book from the root index.
+- A reader can navigate the entire book from the programme index.
 - Every chapter maps to exactly one official source page.
 - Every chapter has a stable ID and canonical URL.
 - Converted content preserves the source wording and hierarchy.

@@ -3,8 +3,8 @@
 A source-faithful Markdown edition of the official *L’Avenir en commun* programme book,
 published at [melenchon2027.fr](https://melenchon2027.fr/).
 
-Current scope: source discovery, the programme manifest, and proof-of-concept conversion of
-four sample pages. The full book is not converted yet.
+The repository contains the introduction, all six parts, all 23 chapters, and generated
+navigation. Start at [`programme/index.md`](programme/index.md).
 
 ## Development environment
 
@@ -26,57 +26,77 @@ nix run .#tests
 
 The same command runs from `.githooks/pre-commit` before each commit.
 
-## Generate the manifest
+## Update the book
 
-From the repository root, inside the dev shell:
+The one-command pipeline refreshes the manifest, converts every content page, generates
+part pages and navigation, and validates the result:
 
 ```sh
-python -m tools.discover
+python -m tools.update
 ```
 
-This reads the official table of contents and `llms.txt`, cross-checks them, writes
-`manifest.json`, and prints a Markdown report. Responses are cached in `.cache/sources/`,
-which is not committed.
+The first run fetches the official pages and caches them in `.cache/sources/`. Later runs
+use the cache, so they work offline and do not rewrite unchanged files:
+
+```sh
+python -m tools.update --offline
+```
+
+Use check mode in CI or before a commit. It writes nothing and fails if the manifest or any
+generated file is out of date:
+
+```sh
+python -m tools.update --check --offline
+```
 
 | Flag | Effect |
 | --- | --- |
-| `--manifest PATH` | Manifest output path (default `manifest.json`) |
-| `--report PATH` | Also write the Markdown report to a file |
+| `--manifest PATH` | Manifest path (default `manifest.json`) |
+| `--out-root PATH` | Output root (default the repository root) |
 | `--cache-dir PATH` | Source cache directory (default `.cache/sources`) |
-| `--refresh` | Ignore the cache and refetch the sources |
+| `--refresh` | Ignore the cache and refetch every source |
 | `--offline` | Read only from the cache; never touch the network |
-| `--check` | Do not write; fail if `manifest.json` is out of date |
-| `--quiet` | Do not print the report |
+| `--skip-discover` | Use the existing manifest without checking the table of contents |
+| `--check` | Do not write; fail if anything is missing or out of date |
+| `--quiet` | Do not print the per-step reports |
 
-Use `--check --offline` to verify that the committed manifest matches the cached source
-without modifying anything:
+### Individual steps
 
-```sh
-python -m tools.discover --check --offline
-```
-
-## Convert sample pages
-
-The Milestone 2 proof of concept converts the introduction, Part 1 Chapter 1, Part 5
-Chapter 3, and Part 6 Chapter 3:
+The pipeline is also available as four separate commands:
 
 ```sh
-python -m tools.convert \
-  --out-root /tmp/lfi-preview \
-  lfi-2027-book-introduction \
-  lfi-2027-book-part-01-chapter-01 \
-  lfi-2027-book-part-05-chapter-03 \
-  lfi-2027-book-part-06-chapter-03
+python -m tools.discover      # build or refresh manifest.json
+python -m tools.convert --all # convert the introduction and chapters
+python -m tools.generate      # generate part pages and navigation
+python -m tools.validate      # validate metadata, links, order, and content
 ```
 
-Output follows the manifest's `output_path` values under `--out-root`. Use `--check` to
-verify that existing output matches the source, and `--offline` to work from the cache.
-Conversion choices and known limitations are documented in
+`convert` writes the introduction and chapters. `generate` writes each part `index.md`,
+`programme/index.md`, and the root `INDEX.md`. All four commands
+support `--quiet`; `discover`, `convert`, and `generate` also support `--check`.
+
+## Source and output layout
+
+The manifest is the single source of truth for titles, order, source URLs, and local paths:
+
+```text
+manifest.json
+programme/
+├── index.md
+├── introduction.md
+├── 01-<part-slug>/
+│   ├── index.md
+│   ├── 01-<chapter-slug>.md
+│   └── ...
+└── ...
+```
+
+Conversion rules, known limitations, and fidelity guarantees are documented in
 [`docs/conversion.md`](docs/conversion.md).
 
 ## Documentation
 
 - [`docs/design.md`](docs/design.md): design goals, source policy, and quality gates.
 - [`docs/plan.md`](docs/plan.md): milestones and acceptance criteria.
-- [`docs/conversion.md`](docs/conversion.md): extraction, Markdown output, and limitations.
+- [`docs/conversion.md`](docs/conversion.md): extraction, Markdown output, generation, and limitations.
 - [`SOURCES.md`](SOURCES.md): source inventory, canonical URLs, and known discrepancies.

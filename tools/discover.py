@@ -257,7 +257,7 @@ def build_manifest(parts: list[TocPart]) -> dict:
                 "title": part.title,
                 "part_number": part.number,
                 "canonical_url": part.url,
-                "output_path": f"{part_dir}/README.md",
+                "output_path": f"{part_dir}/index.md",
                 "order": order,
             }
         )

@@ -54,14 +54,12 @@ Inspect the source HTML and converted Markdown for content fidelity, headings, l
 Create:
 
 - `README.md`: project purpose, scope, provenance principles, and quick navigation.
-- `INDEX.md`: top-level navigation to the programme and its parts.
 - `SOURCES.md`: source inventory, canonical URLs, retrieval information, and known source discrepancies.
-- `programme/README.md`: scope and organisation of the programme directory.
-- `programme/index.md`: introduction and part/chapter navigation.
+- `programme/index.md`: introduction, part and chapter navigation, and scope of the
+  programme directory.
 - `programme/introduction.md`: converted introduction.
 - One directory per programme part, each with:
-  - `README.md`: description of the part and its chapter contents.
-  - `index.md`: links to the chapters in reading order.
+  - `index.md`: the part page — source part title, source part introduction, chapter list, source note, and source link.
   - One Markdown file per chapter.
 - `tools/`: small, documented scripts for discovery, fetching, conversion, and validation.
 - `pyproject.toml`: Python project metadata and dependencies.
@@ -102,7 +100,7 @@ Implement a reproducible command that:
 4. Extracts the main article content.
 5. Converts it to Markdown.
 6. writes frontmatter and source metadata.
-7. Generates README and index files.
+7. Generates part pages and navigation files.
 8. Validates the result.
 9. Prints a concise report of added, changed, missing, redirected, and failed pages.
 
@@ -123,7 +121,7 @@ The validator should check at least:
 
 - Every page in the manifest has one output Markdown file.
 - Every output file has valid metadata and a source URL.
-- Every part directory has a README and index.
+- Every part directory has a part index and chapter files.
 - Every index link resolves.
 - Chapter ordering matches the official table of contents.
 - No output page is empty or suspiciously short.

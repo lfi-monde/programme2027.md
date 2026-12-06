@@ -24,7 +24,7 @@
       "title": "Partie 1 – Pour une bifurcation écologique et sociale",
       "part_number": 1,
       "canonical_url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale",
-      "output_path": "programme/01-pour-une-bifurcation-ecologique-et-sociale/README.md",
+      "output_path": "programme/01-pour-une-bifurcation-ecologique-et-sociale/index.md",
       "order": 2
     },
     {
@@ -63,7 +63,7 @@
       "title": "Partie 2 – Une économie au service des besoins",
       "part_number": 2,
       "canonical_url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins",
-      "output_path": "programme/02-une-economie-au-service-des-besoins/README.md",
+      "output_path": "programme/02-une-economie-au-service-des-besoins/index.md",
       "order": 6
     },
     {
@@ -102,7 +102,7 @@
       "title": "Partie 3 – Mettre en sécurité sociale",
       "part_number": 3,
       "canonical_url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale",
-      "output_path": "programme/03-mettre-en-securite-sociale/README.md",
+      "output_path": "programme/03-mettre-en-securite-sociale/index.md",
       "order": 10
     },
     {
@@ -151,7 +151,7 @@
       "title": "Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité",
       "part_number": 4,
       "canonical_url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite",
-      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/README.md",
+      "output_path": "programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/index.md",
       "order": 15
     },
     {
@@ -230,7 +230,7 @@
       "title": "Partie 5 – Fonder la 6e République",
       "part_number": 5,
       "canonical_url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique",
-      "output_path": "programme/05-fonder-la-6e-republique/README.md",
+      "output_path": "programme/05-fonder-la-6e-republique/index.md",
       "order": 23
     },
     {
@@ -269,7 +269,7 @@
       "title": "Partie 6 – Un monde ordonné",
       "part_number": 6,
       "canonical_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne",
-      "output_path": "programme/06-un-monde-ordonne/README.md",
+      "output_path": "programme/06-un-monde-ordonne/index.md",
       "order": 27
     },
     {

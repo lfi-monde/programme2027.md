@@ -70,6 +70,23 @@ INTRO_HTML = """<!doctype html>
 </html>
 """
 
+PART_HTML = """<!doctype html>
+<html lang="fr">
+<body>
+<main class="partie pour-une-bifurcation-ecologique-et-sociale">
+<h2><span class="icon"></span><span>Partie 1 – Pour une bifurcation écologique et sociale</span></h2>
+<section>
+<p class="wp-block-paragraph">La première tâche de la Nouvelle France est écologique.</p>
+</section>
+<nav class="tdm">
+<div class="chapitre"><h2><a href="/chapitre1">Chapitre 1 : Planification écologique</a></h2></div>
+</nav>
+<a class="next" href="/partie-2">Partie suivante</a>
+</main>
+</body>
+</html>
+"""
+
 
 def chapter_page() -> dict:
     return {
@@ -96,6 +113,22 @@ def introduction_page() -> dict:
         "title": "Introduction : Vers une nouvelle France",
         "canonical_url": "https://melenchon2027.fr/programme/livre/introduction",
         "output_path": "programme/introduction.md",
+    }
+
+
+def part_page() -> dict:
+    return {
+        "id": "lfi-2027-book-part-01",
+        "kind": "part",
+        "title": "Partie 1 – Pour une bifurcation écologique et sociale",
+        "part_number": 1,
+        "canonical_url": (
+            "https://melenchon2027.fr/programme/livre/"
+            "pour-une-bifurcation-ecologique-et-sociale"
+        ),
+        "output_path": (
+            "programme/01-pour-une-bifurcation-ecologique-et-sociale/index.md"
+        ),
     }
 
 
@@ -161,6 +194,35 @@ def test_convert_introduction_omits_part_and_chapter_numbers() -> None:
     assert body.startswith("\n# Introduction\n")
     assert "## La crise de la civilisation humaine" in body
     assert result.warnings and "differs from manifest title" in result.warnings[0]
+
+
+def test_convert_part_page_extracts_title_and_intro_without_navigation() -> None:
+    result = convert.convert_part_page(part_page(), PART_HTML)
+
+    assert result.title == "Partie 1 – Pour une bifurcation écologique et sociale"
+    assert result.intro == "La première tâche de la Nouvelle France est écologique."
+    assert "Chapitre 1" not in result.intro
+    assert "Partie suivante" not in result.intro
+    assert result.warnings == ()
+
+
+def test_convert_part_page_warns_when_title_differs_from_manifest() -> None:
+    page = {**part_page(), "title": "Autre titre"}
+
+    result = convert.convert_part_page(page, PART_HTML)
+
+    assert result.warnings
+    assert "differs from manifest title" in result.warnings[0]
+
+
+def test_same_content_ignoring_retrieved_at_keeps_a_stable_date() -> None:
+    first = "---\nretrieved_at: '2026-12-01'\ntitle: Test\n---\n\nBody\n"
+    second = "---\nretrieved_at: '2026-12-07'\ntitle: Test\n---\n\nBody\n"
+
+    assert convert.same_content_ignoring_retrieved_at(first, second)
+    assert not convert.same_content_ignoring_retrieved_at(
+        first, second.replace("Body", "Changed")
+    )
 
 
 def test_whitespace_only_inline_element_keeps_words_apart() -> None:
@@ -232,7 +294,7 @@ def test_extract_main_requires_a_supported_container() -> None:
         convert.extract_main("<main class='autre'><h1>x</h1></main>", "chapter")
 
     with pytest.raises(convert.ConversionError, match="unsupported page kind"):
-        convert.extract_main(CHAPTER_HTML, "part")
+        convert.extract_main(CHAPTER_HTML, "unknown")
 
 
 def test_convert_fails_without_a_title() -> None:

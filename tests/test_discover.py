@@ -115,7 +115,7 @@ def test_build_manifest_paths_ids_and_order() -> None:
 
     assert part["id"] == "lfi-2027-book-part-01"
     assert part["output_path"] == (
-        "programme/01-pour-une-bifurcation-ecologique-et-sociale/README.md"
+        "programme/01-pour-une-bifurcation-ecologique-et-sociale/index.md"
     )
 
     assert chapter1["id"] == "lfi-2027-book-part-01-chapter-01"

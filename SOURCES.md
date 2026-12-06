@@ -17,8 +17,9 @@ inventory and cross-check. Other programme-related pages listed in `llms.txt` �
 plans, comparators, and the `/programme/synthese-des-contributions/` chapters — are outside
 the book and are excluded.
 
-The three proof-of-concept pages returned HTTP 200 during inspection: the introduction,
-Part 1 Chapter 1, and Part 6 Chapter 3.
+The proof-of-concept pages returned HTTP 200 during inspection: the introduction,
+Part 1 Chapter 1, and Part 6 Chapter 3. The full conversion later fetched every page in
+the inventory, including all six part pages.
 
 ## Inventory
 
@@ -39,7 +40,7 @@ Part 1 Chapter 1, and Part 6 Chapter 3.
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 1 – Pour une bifurcation écologique et sociale | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale> | `programme/01-pour-une-bifurcation-ecologique-et-sociale/README.md` |
+| part | Partie 1 – Pour une bifurcation écologique et sociale | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale> | `programme/01-pour-une-bifurcation-ecologique-et-sociale/index.md` |
 | chapter | Chapitre 1 : Planification écologique | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1> | `programme/01-pour-une-bifurcation-ecologique-et-sociale/01-planification-ecologique.md` |
 | chapter | Chapitre 2 : Produire nous-mêmes pour répondre aux besoins | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre2> | `programme/01-pour-une-bifurcation-ecologique-et-sociale/02-produire-nous-memes-pour-repondre-aux-besoins.md` |
 | chapter | Chapitre 3 : Les grands chantiers de la bifurcation écologique | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3> | `programme/01-pour-une-bifurcation-ecologique-et-sociale/03-les-grands-chantiers-de-la-bifurcation-ecologique.md` |
@@ -48,7 +49,7 @@ Part 1 Chapter 1, and Part 6 Chapter 3.
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 2 – Une économie au service des besoins | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins> | `programme/02-une-economie-au-service-des-besoins/README.md` |
+| part | Partie 2 – Une économie au service des besoins | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins> | `programme/02-une-economie-au-service-des-besoins/index.md` |
 | chapter | Chapitre 1 : L’ère d’un nouveau collectivisme | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1> | `programme/02-une-economie-au-service-des-besoins/01-l-ere-d-un-nouveau-collectivisme.md` |
 | chapter | Chapitre 2 : Partager les richesses | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2> | `programme/02-une-economie-au-service-des-besoins/02-partager-les-richesses.md` |
 | chapter | Chapitre 3 : Un pacte productif pour répondre aux besoins | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre3> | `programme/02-une-economie-au-service-des-besoins/03-un-pacte-productif-pour-repondre-aux-besoins.md` |
@@ -57,7 +58,7 @@ Part 1 Chapter 1, and Part 6 Chapter 3.
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 3 – Mettre en sécurité sociale | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale> | `programme/03-mettre-en-securite-sociale/README.md` |
+| part | Partie 3 – Mettre en sécurité sociale | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale> | `programme/03-mettre-en-securite-sociale/index.md` |
 | chapter | Chapitre 1 : À chacun selon ses besoins | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1> | `programme/03-mettre-en-securite-sociale/01-a-chacun-selon-ses-besoins.md` |
 | chapter | Chapitre 2 : Une République de l’égalité réelle et des droits nouveaux | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2> | `programme/03-mettre-en-securite-sociale/02-une-republique-de-l-egalite-reelle-et-des-droits-nouveaux.md` |
 | chapter | Chapitre 3 : Entrer pleinement dans l’ère de l’émancipation des femmes | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre3> | `programme/03-mettre-en-securite-sociale/03-entrer-pleinement-dans-l-ere-de-l-emancipation-des-femmes.md` |
@@ -67,7 +68,7 @@ Part 1 Chapter 1, and Part 6 Chapter 3.
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/README.md` |
+| part | Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/index.md` |
 | chapter | Chapitre 1 : Les nouveaux droits de l’espèce : protéger les biens communs | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre1> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/01-les-nouveaux-droits-de-l-espece-proteger-les-biens-communs.md` |
 | chapter | Chapitre 2 : Élever le niveau d’éducation et de savoirs | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/02-elever-le-niveau-d-education-et-de-savoirs.md` |
 | chapter | Chapitre 3 : Humaniser par la culture et le sport | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre3> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/03-humaniser-par-la-culture-et-le-sport.md` |
@@ -80,7 +81,7 @@ Part 1 Chapter 1, and Part 6 Chapter 3.
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 5 – Fonder la 6e République | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique> | `programme/05-fonder-la-6e-republique/README.md` |
+| part | Partie 5 – Fonder la 6e République | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique> | `programme/05-fonder-la-6e-republique/index.md` |
 | chapter | Chapitre 1 : Le pouvoir au peuple | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1> | `programme/05-fonder-la-6e-republique/01-le-pouvoir-au-peuple.md` |
 | chapter | Chapitre 2 : Libertés publiques et sûreté | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2> | `programme/05-fonder-la-6e-republique/02-libertes-publiques-et-surete.md` |
 | chapter | Chapitre 3 : Une France sans déserts de droits | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3> | `programme/05-fonder-la-6e-republique/03-une-france-sans-deserts-de-droits.md` |
@@ -89,7 +90,7 @@ Part 1 Chapter 1, and Part 6 Chapter 3.
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 6 – Un monde ordonné | <https://melenchon2027.fr/programme/livre/un-monde-ordonne> | `programme/06-un-monde-ordonne/README.md` |
+| part | Partie 6 – Un monde ordonné | <https://melenchon2027.fr/programme/livre/un-monde-ordonne> | `programme/06-un-monde-ordonne/index.md` |
 | chapter | Chapitre 1 : Se libérer du libéralisme en Europe | <https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1> | `programme/06-un-monde-ordonne/01-se-liberer-du-liberalisme-en-europe.md` |
 | chapter | Chapitre 2 : Une France indépendante au service de la paix | <https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2> | `programme/06-un-monde-ordonne/02-une-france-independante-au-service-de-la-paix.md` |
 | chapter | Chapitre 3 : Les nouvelles coopérations de la diplomatie altermondialiste | <https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3> | `programme/06-un-monde-ordonne/03-les-nouvelles-cooperations-de-la-diplomatie-altermondialiste.md` |
@@ -120,5 +121,5 @@ Identifiers are derived from document position, not from mutable titles.
 
 ## Per-page metadata
 
-Each converted page will record its own `source_url` and `retrieved_at` in YAML
+Each converted page records its own `source_url` and `retrieved_at` in YAML
 frontmatter. The date above records the Milestone 1 discovery run, not a publication date.
