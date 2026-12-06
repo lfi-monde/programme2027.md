@@ -162,6 +162,28 @@ def test_validate_manifest_flags_non_sequential_chapter_numbers() -> None:
     assert any("chapter numbers are not sequential" in error for error in report.errors)
 
 
+def test_validate_manifest_flags_chapter_outside_its_part_url() -> None:
+    manifest = build_manifest()
+    chapter = next(page for page in manifest["pages"] if page["kind"] == "chapter")
+    chapter["canonical_url"] = (
+        "https://melenchon2027.fr/programme/livre/autre-partie/chapitre1"
+    )
+
+    report = discover.validate_manifest(manifest)
+
+    assert any("not under its part URL" in error for error in report.errors)
+
+
+def test_report_groups_chapters_under_part_titles() -> None:
+    text = discover.render_report(build_manifest(), discover.Report())
+
+    part1 = text.index("### Partie 1 – Pour une bifurcation écologique et sociale")
+    part2 = text.index("### Partie 2 – Fonder la 6e République")
+    chapter1 = text.index("Chapitre 1 : Planification écologique")
+
+    assert part1 < chapter1 < part2
+
+
 def test_validate_manifest_warns_when_expected_counts_change() -> None:
     report = discover.validate_manifest(build_manifest())
     assert any("expected 6 part page(s)" in warning for warning in report.warnings)

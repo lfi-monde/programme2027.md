@@ -126,12 +126,6 @@ def chapter_title_slug(title: str, number: int) -> str:
     return slugify(rest) or f"chapitre-{number}"
 
 
-def part_title_slug(title: str, number: int) -> str:
-    match = PART_RE.match(title)
-    rest = match.group(2) if match else title
-    return slugify(rest) or f"partie-{number}"
-
-
 # ---------------------------------------------------------------------------
 # Parsing
 # ---------------------------------------------------------------------------
@@ -391,6 +385,13 @@ def validate_manifest(manifest: dict) -> Report:
                 f"part {part['part_number']} chapter numbers are not sequential: "
                 f"{numbers} != {expected}"
             )
+        part_prefix = f'{part["canonical_url"]}/'
+        for chapter in part_chapters:
+            if not chapter["canonical_url"].startswith(part_prefix):
+                report.errors.append(
+                    f'{chapter["id"]}: URL is not under its part URL: '
+                    f'{chapter["canonical_url"]} (expected prefix {part_prefix})'
+                )
 
     for page in pages:
         kind = page.get("kind")
@@ -583,20 +584,34 @@ def render_report(manifest: dict, report: Report) -> str:
         lines.append(f"| {kind} | {counts.get(kind, 0)} |")
     lines.append(f"| **total** | **{len(pages)}** |")
 
-    lines.extend(
-        [
-            "",
-            "## Pages",
-            "",
-            "| # | Kind | Title | Output |",
-            "| ---: | --- | --- | --- |",
-        ]
-    )
-    for page in pages:
-        lines.append(
-            f"| {page['order']} | {page['kind']} | {page['title']} | "
-            f"`{page['output_path']}` |"
+    def table(rows: list[dict]) -> None:
+        lines.extend(
+            [
+                "| # | Kind | Title | Output |",
+                "| ---: | --- | --- | --- |",
+            ]
         )
+        for page in rows:
+            lines.append(
+                f"| {page['order']} | {page['kind']} | {page['title']} | "
+                f"`{page['output_path']}` |"
+            )
+
+    lines.extend(["", "## Pages", "", "### Introduction", ""])
+    introductions = [p for p in pages if p["kind"] == "introduction"]
+    if introductions:
+        table(introductions)
+    else:
+        lines.append("No introduction page.")
+
+    for part in (p for p in pages if p["kind"] == "part"):
+        chapters = [
+            p
+            for p in pages
+            if p["kind"] == "chapter" and p.get("part_number") == part["part_number"]
+        ]
+        lines.extend(["", f"### {part['title']}", ""])
+        table([part, *chapters])
 
     def section(title: str, entries: list[str], empty: str) -> None:
         lines.extend(["", f"## {title}", ""])
