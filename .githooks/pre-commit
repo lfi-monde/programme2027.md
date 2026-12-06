@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Run the unit tests before every commit.
+# Installed automatically by the dev shell via `core.hooksPath`.
+set -euo pipefail
+
+exec nix run .#tests

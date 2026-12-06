@@ -13,7 +13,7 @@ The user says a step is approved ("approved", "ship it", "commit", "ok"). If it 
 
 ## Procedure
 
-1. **Verify the tree passes.** Run `nix flake check --impure --no-write-lock-file` (the pre-commit hook runs the same command). If it fails, stop and tell the user; never commit a broken tree.
+1. **Verify the tree passes.** Run `nix run .#tests` (the pre-commit hook runs the same command). If it fails, stop and tell the user; never commit a broken tree.
 2. **Review what will be committed.** `git status --short`. Stage exactly the step's files with explicit paths (`git add <paths>`). Never `git add -A` or `git add .` — the user may have their own staged or unstaged changes that belong to them.
 3. **Commit** with the proposed message (or the user's edited version). Subject style: short imperative, matching `git log`. Never use `--no-verify` to skip the hook.
 4. **Report** the new hash (`git log --oneline -1`) and the remaining `git status`.
