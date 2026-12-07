@@ -210,16 +210,10 @@ def publication_readme_content(manifest: dict, publication: dict) -> str:
     if introductions:
         lines.append(f'- [Commencer par l’introduction]({link_from(base, introductions[0]["output_path"])})')
 
-    parts = [
-        page
-        for page in pages_for_publication(manifest, publication)
-        if page["kind"] == "part"
-    ]
     lines.extend(["", "## Contenu", ""])
-    if parts:
-        lines.extend(
-            f'- {page_link(part, base)}' for part in parts
-        )
+    content = tree_lines(manifest, publication, base)
+    if content:
+        lines.extend(content)
     else:
         lines.append("Aucune section convertie pour cette publication.")
 
@@ -304,13 +298,9 @@ def collection_readme_content(manifest: dict, collection: dict) -> str:
                 f'({link_from(base, introductions[0]["output_path"])})'
             )
         lines.extend(["", "## Contenu", ""])
-        parts = [
-            page
-            for page in pages_for_publication(manifest, publication)
-            if page["kind"] == "part"
-        ]
-        if parts:
-            lines.extend(f'- {page_link(part, base)}' for part in parts)
+        content = tree_lines(manifest, publication, base)
+        if content:
+            lines.extend(content)
         else:
             lines.append("Aucune section convertie pour cette publication.")
     else:

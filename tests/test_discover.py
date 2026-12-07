@@ -299,6 +299,11 @@ def test_main_writes_manifest_and_check_detects_drift(tmp_path, monkeypatch) -> 
         return FakeResult(TOC_HTML if "livre" in url else LLMS_TXT)
 
     monkeypatch.setattr(discover, "fetch_text", fake_fetch)
+    monkeypatch.setattr(
+        discover,
+        "load_supplementary_manifest",
+        lambda **kwargs: discover.SupplementaryManifest([], [], []),
+    )
     manifest_path = tmp_path / "manifest.json"
     argv = [
         "--manifest",
@@ -329,6 +334,11 @@ def test_main_does_not_write_an_invalid_manifest(tmp_path, monkeypatch) -> None:
         return FakeResult(bad_toc if "livre" in url else LLMS_TXT)
 
     monkeypatch.setattr(discover, "fetch_text", fake_fetch)
+    monkeypatch.setattr(
+        discover,
+        "load_supplementary_manifest",
+        lambda **kwargs: discover.SupplementaryManifest([], [], []),
+    )
     manifest_path = tmp_path / "manifest.json"
 
     assert (

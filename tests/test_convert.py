@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from bs4 import BeautifulSoup
 
 from tools import convert
 
@@ -521,3 +522,112 @@ def test_main_reports_unknown_and_unsupported_page_ids(tmp_path, monkeypatch) ->
 
 def test_main_requires_selection(tmp_path) -> None:
     assert convert.main(["--manifest", str(Path(tmp_path) / "missing.json")]) == 2
+
+
+SECTION_HTML = """<!doctype html>
+<html lang="fr">
+<body>
+<h1>Plan thématique de test</h1>
+<article>
+<div class="elementor-widget-theme-post-content">
+  <h4>Bilan</h4>
+  <ul><li>Un chiffre</li></ul>
+  <h2>I. Première section</h2>
+  <p>Premier paragraphe avec un <a href="https://example.org/source">lien</a>.</p>
+  <p>Deuxième paragraphe de la première section.</p>
+  <figure class="wp-block-table encart">
+    <table><tbody><tr><td>
+      <strong>Encart</strong>
+      <p>Texte de l’encart.</p>
+    </td></tr></tbody></table>
+  </figure>
+  <h2>II. Deuxième section</h2>
+  <p>Paragraphe de la deuxième section.</p>
+</div>
+</article>
+</body>
+</html>
+"""
+
+
+def section_page() -> dict:
+    return {
+        "id": "lfi-2027-thematic-test-section-01",
+        "kind": "section",
+        "content_type": "thematic_plan_section",
+        "title": "I. Première section",
+        "collection_id": "livrets-thematiques",
+        "publication_id": "lfi-2027-thematic-test",
+        "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/test/",
+        "document": "Plan thématique de test",
+        "section_number": 1,
+        "output_path": "programme/livrets-thematiques/test/01-premiere-section.md",
+    }
+
+
+def test_convert_section_page_uses_article_and_keeps_preamble() -> None:
+    result = convert.convert_page(section_page(), SECTION_HTML, "2026-12-07")
+    frontmatter, body = split_frontmatter(result.content)
+
+    assert frontmatter["content_type"] == "thematic_plan_section"
+    assert frontmatter["document"] == "Plan thématique de test"
+    assert frontmatter["section_number"] == 1
+    assert "part_number" not in frontmatter
+    assert body.startswith("\n# I. Première section\n")
+    assert "#### Bilan" in body
+    assert "- Un chiffre" in body
+    assert "Premier paragraphe" in body
+    assert "[lien](https://example.org/source)" in body
+    assert "> **Encart**" in body
+    assert "Texte de l’encart." in body
+    assert "Deuxième section" not in body
+
+
+def test_convert_section_page_rejects_a_missing_section() -> None:
+    page = {**section_page(), "section_number": 9}
+
+    with pytest.raises(convert.ConversionError, match="does not exist"):
+        convert.convert_page(page, SECTION_HTML, "2026-12-07")
+
+
+def test_section_nav_line_links_previous_and_next_in_order() -> None:
+    previous = {"title": "Section précédente", "output_path": "a/01-precedente.md"}
+    following = {"title": "Section suivante", "output_path": "a/03-suivante.md"}
+
+    nav = convert.section_nav_line(previous, following, "Publication")
+
+    assert nav.startswith("< [Section précédente](01-precedente.md) · ")
+    assert "^ [Publication](index.md)" in nav
+    assert nav.endswith("> [Section suivante](03-suivante.md)")
+
+
+def test_table_without_markup_header_uses_its_first_row_as_header() -> None:
+    html = (
+        "<table><tbody>"
+        "<tr><td>Axe</td><td>Montant</td></tr>"
+        "<tr><td>Ligne</td><td>1</td></tr>"
+        "</tbody></table>"
+    )
+    body = convert.to_markdown(BeautifulSoup(html, "html.parser"))
+
+    assert body.splitlines() == [
+        "| Axe | Montant |",
+        "| --- | --- |",
+        "| Ligne | 1 |",
+    ]
+
+
+def test_table_footer_stays_a_data_row() -> None:
+    html = (
+        "<table><thead><tr><th>Axe</th><th>Montant</th></tr></thead>"
+        "<tbody><tr><td>Ligne</td><td>1</td></tr></tbody>"
+        "<tfoot><tr><td>Total</td><td>2</td></tr></tfoot></table>"
+    )
+    body = convert.to_markdown(BeautifulSoup(html, "html.parser"))
+
+    assert body.splitlines() == [
+        "| Axe | Montant |",
+        "| --- | --- |",
+        "| Ligne | 1 |",
+        "| Total | 2 |",
+    ]

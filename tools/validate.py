@@ -151,7 +151,7 @@ def check_page(
     expected = {
         "id": page["id"],
         "source_url": page["canonical_url"],
-        "content_type": page.get("content_type", CONTENT_TYPES[page["kind"]]),
+        "content_type": page.get("content_type") or CONTENT_TYPES.get(page["kind"]),
         "collection_id": page.get("collection_id"),
         "publication_id": page.get("publication_id"),
     }
@@ -179,6 +179,11 @@ def check_page(
         if frontmatter.get("chapter_number") != page["chapter_number"]:
             report.errors.append(
                 f"{label}: frontmatter chapter_number does not match the manifest"
+            )
+    if page["kind"] == "section":
+        if frontmatter.get("section_number") != page["section_number"]:
+            report.errors.append(
+                f"{label}: frontmatter section_number does not match the manifest"
             )
 
     conversion = frontmatter.get("conversion")
@@ -215,7 +220,9 @@ def check_page(
         report.errors.append(f"{label}: expected exactly one level-1 heading, found {len(h1s)}")
     elif isinstance(title, str) and clean_title(h1s[0]) != clean_title(title):
         report.errors.append(f"{label}: level-1 heading does not match frontmatter title")
-    if not any(level > 1 for level, _ in headings):
+    # A source section may be a flat run of paragraphs under its H2; the page's
+    # own H1 is then the only heading. Book chapters are expected to nest.
+    if page["kind"] != "section" and not any(level > 1 for level, _ in headings):
         report.errors.append(f"{label}: no heading below level 1")
 
     stripped = body.strip()
@@ -326,7 +333,8 @@ def check_navigation(manifest: dict, root: Path, report: ValidationReport) -> No
                     )
         else:
             for publication in items:
-                target = f'{publication["output_path"]}/index.md'
+                full_target = f'{publication["output_path"]}/index.md'
+                target = posixpath.relpath(full_target, base)
                 if target not in targets:
                     report.errors.append(
                         f'collection index does not link to publication '

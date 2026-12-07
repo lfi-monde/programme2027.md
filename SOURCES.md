@@ -3,18 +3,19 @@
 This repository is a community-generated Markdown corpus of the official online
 *L’Avenir en commun* programme book and related official publications, published on
 [melenchon2027.fr](https://melenchon2027.fr/). The corpus is organised into four
-collections. Only `livre-principal` is currently converted; the supplementary publications
-are inventoried in [`docs/inventory.md`](docs/inventory.md) and await review.
-The website remains the authoritative source. This repository is not an official
-publication or an official transcript.
+collections. The main book and the 12 admitted HTML supplementary publications are
+converted; `autour-du-programme` admits no publication in this phase. The reviewed
+inventory is in [`docs/inventory.md`](docs/inventory.md). The website remains the
+authoritative source. This repository is not an official publication or an official
+transcript.
 
 ## Corpus collections
 
 | Collection | Contents | Inventory status |
 | --- | --- | --- |
 | `livre-principal` | *L’Avenir en commun*, the main programme book | 30 source pages converted |
-| `livrets-thematiques` | Official thematic plans | 9 publications inventoried; conversion pending |
-| `plans-investissement` | Official sectoral investment plans | 3 publications inventoried; conversion pending |
+| `livrets-thematiques` | Official thematic plans | 9 publications converted (28 section files) |
+| `plans-investissement` | Official sectoral investment plans | 3 publications converted (12 section files) |
 | `autour-du-programme` | Other official programme-related material | No publication admitted in this phase |
 
 A supplementary publication does not amend or replace the main book. Their inventories
@@ -39,9 +40,24 @@ the inventory, including all six part pages.
 ## Supplementary inventory
 
 The detailed Milestone 4 inventory is in [`docs/inventory.md`](docs/inventory.md). It
-records the official index URLs, exact titles, canonical URLs, formats, proposed IDs,
-output directories, source boundaries and the review decisions. No supplementary
-publication is added to `manifest.json` until that inventory is approved.
+records the official index URLs, exact titles, canonical URLs, formats, IDs, output
+directories, source boundaries and the review decisions. All 12 admitted publications are
+now recorded in `manifest.json` and converted, with one content file per top-level H2.
+
+| Publication ID | Collection | Title | Sections | Local directory |
+| --- | --- | --- | ---: | --- |
+| `lfi-2027-thematic-ruralites` | `livrets-thematiques` | Comment nous allons garantir l’égalité pour des ruralités où il fait bon vivre | 3 | `programme/livrets-thematiques/ruralites` |
+| `lfi-2027-thematic-esr` | `livrets-thematiques` | Comment nous allons refonder l’enseignement supérieur, la recherche et la formation continue | 4 | `programme/livrets-thematiques/esr` |
+| `lfi-2027-thematic-sante` | `livrets-thematiques` | Comment nous allons reconstruire notre système de santé | 3 | `programme/livrets-thematiques/sante` |
+| `lfi-2027-thematic-pauvrete` | `livrets-thematiques` | Comment nous allons abolir la pauvreté | 3 | `programme/livrets-thematiques/pauvrete` |
+| `lfi-2027-thematic-enfance` | `livrets-thematiques` | Comment nous allons garantir les droits des enfants | 3 | `programme/livrets-thematiques/enfance` |
+| `lfi-2027-thematic-mer` | `livrets-thematiques` | Comment nous allons redonner à la mer le goût du futur | 3 | `programme/livrets-thematiques/mer` |
+| `lfi-2027-thematic-feminisme` | `livrets-thematiques` | Comment nous allons construire une société féministe et émancipatrice | 3 | `programme/livrets-thematiques/feminisme` |
+| `lfi-2027-thematic-handicap` | `livrets-thematiques` | Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme | 3 | `programme/livrets-thematiques/handicap` |
+| `lfi-2027-thematic-eau` | `livrets-thematiques` | Comment nous allons faire de l’eau un bien commun | 3 | `programme/livrets-thematiques/eau` |
+| `lfi-2027-investment-btp-logement` | `plans-investissement` | BTP et logement | 4 | `programme/plans-investissement/btp-logement` |
+| `lfi-2027-investment-automobile` | `plans-investissement` | Automobile | 4 | `programme/plans-investissement/automobile` |
+| `lfi-2027-investment-textile` | `plans-investissement` | Textile | 4 | `programme/plans-investissement/textile` |
 
 ## Main-book inventory
 
@@ -126,8 +142,9 @@ publication is added to `manifest.json` until that inventory is approved.
 - Chapter M of part N: `lfi-2027-book-part-NN-chapter-MM`
 
 Identifiers are derived from document position, not from mutable titles. Existing
-main-book IDs are preserved after the move to `programme/livre-principal/`. Proposed
-supplementary publication IDs are listed in `docs/inventory.md`.
+main-book IDs are preserved after the move to `programme/livre-principal/`. Supplementary
+publication IDs and section IDs are recorded in `manifest.json` and listed in the table
+above.
 
 ## Known source discrepancies and notes
 

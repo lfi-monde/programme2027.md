@@ -196,11 +196,11 @@ id: lfi-2027-thematic-health-section-01
 title: "Titre exact de la section"
 publication_id: "lfi-2027-thematic-health"
 collection_id: "livrets-thematiques"
-content_type: "thematic_booklet_section"
+content_type: "thematic_plan_section"
 language: "fr"
 source_url: "https://melenchon2027.fr/programme/plans-thematiques/sante/"
 source_anchor: "an-anchor-if-present"
-section_order: 1
+section_number: 1
 retrieved_at: "YYYY-MM-DD"
 conversion:
   method: "html-to-markdown"
@@ -292,6 +292,12 @@ Reuse the existing fetch and HTML conversion pipeline where possible.
 - Remove only clearly unrelated site chrome.
 - Preserve meaningful footnotes, captions, references, tables and links.
 - Fail a page with a useful diagnostic if the main content cannot be identified confidently.
+- Split thematic and investment publications at their top-level H2 headings. A short summary
+  or notice before the first H2 stays with the first section rather than becoming a separate
+  file or being dropped.
+- Convert single-cell “encart” tables to blockquotes: they are callouts whose cells contain
+  paragraphs and lists, which Markdown tables cannot represent. Multi-cell data tables remain
+  tables.
 
 Use deterministic HTML-to-Markdown conversion. Do not use an LLM to rewrite or convert source content.
 

@@ -17,7 +17,6 @@ import argparse
 import json
 import re
 import sys
-import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -26,6 +25,8 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from bs4 import BeautifulSoup
 
 from .fetch import DEFAULT_CACHE_DIR, FetchError, fetch_text
+from .plans import PlanError, SupplementaryManifest, load_supplementary_manifest
+from .text import clean_title, slugify
 
 TOC_URL = "https://melenchon2027.fr/programme/livre/"
 LLMS_URL = "https://melenchon2027.fr/llms.txt"
@@ -105,6 +106,12 @@ PAGE_CONTENT_TYPES = {
     "chapter": "programme_chapter",
 }
 
+PLAN_DOCUMENT_TYPES = {"thematic_plan", "investment_plan"}
+PLAN_SECTION_TYPES = {
+    "thematic_plan_section",
+    "investment_plan_section",
+}
+
 PART_RE = re.compile(r"^Partie\s+(\d+)\s*[–—\-:]\s*(.+)$")
 CHAPTER_RE = re.compile(r"^Chapitre\s+(\d+)\s*[:\-–—]\s*(.+)$")
 LLMS_LINK_RE = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
@@ -139,25 +146,6 @@ def is_book_url(url: str) -> bool:
         and parts.netloc == "melenchon2027.fr"
         and (parts.path == BOOK_PATH or parts.path.startswith(f"{BOOK_PATH}/"))
     )
-
-
-def clean_title(text: str) -> str:
-    """Collapse source whitespace, including non-breaking spaces."""
-
-    text = text.replace("\u00a0", " ").replace("\u202f", " ")
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def slugify(text: str) -> str:
-    """Make an accent-free, lowercase, hyphenated slug."""
-
-    text = text.replace("œ", "oe").replace("Œ", "OE").replace("æ", "ae").replace("Æ", "AE")
-    text = unicodedata.normalize("NFKD", text)
-    text = "".join(char for char in text if not unicodedata.combining(char))
-    text = text.casefold()
-    text = re.sub(r"[’'«»“”„]", "-", text)
-    text = re.sub(r"[^a-z0-9]+", "-", text)
-    return text.strip("-")
 
 
 def url_slug(url: str) -> str:
@@ -281,7 +269,10 @@ def extract_llms_urls(text: str) -> list[str]:
 # ---------------------------------------------------------------------------
 
 
-def build_manifest(parts: list[TocPart]) -> dict:
+def build_manifest(
+    parts: list[TocPart],
+    supplementary: SupplementaryManifest | None = None,
+) -> dict:
     """Build the deterministic source manifest from parsed TOC entries."""
 
     pages: list[dict] = []
@@ -348,6 +339,16 @@ def build_manifest(parts: list[TocPart]) -> dict:
                 }
             )
 
+    publications = [dict(MAIN_PUBLICATION)]
+    if supplementary is not None:
+        publications.extend(supplementary.publications)
+        pages.extend(supplementary.pages)
+
+    # One global page order across every publication. Publication-local order
+    # remains available through the publication's own page list.
+    for position, page in enumerate(pages, start=1):
+        page["order"] = position
+
     return {
         "schema_version": 2,
         "book": dict(BOOK),
@@ -356,7 +357,7 @@ def build_manifest(parts: list[TocPart]) -> dict:
             "llms_txt": LLMS_URL,
         },
         "collections": [dict(collection) for collection in COLLECTIONS],
-        "publications": [dict(MAIN_PUBLICATION)],
+        "publications": publications,
         "pages": pages,
     }
 
@@ -572,6 +573,24 @@ def validate_manifest(manifest: dict) -> Report:
                 f'{label}: canonical URL is not HTTPS: {page["canonical_url"]}'
             )
 
+        if (
+            kind == "section"
+            and publication is not None
+            and publication.get("document_type") in PLAN_DOCUMENT_TYPES
+        ):
+            number = page.get("section_number")
+            if not isinstance(number, int) or number < 1:
+                report.errors.append(
+                    f"{label}: section_number must be a positive integer"
+                )
+            if not page.get("document"):
+                report.errors.append(f"{label}: section page is missing document")
+            if page.get("content_type") not in PLAN_SECTION_TYPES:
+                report.errors.append(
+                    f"{label}: unexpected section content_type: "
+                    f"{page.get('content_type')!r}"
+                )
+
         pages_by_publication.setdefault(page.get("publication_id", ""), []).append(page)
 
     book_pages = pages_by_publication.get(MAIN_PUBLICATION["id"], [])
@@ -648,6 +667,34 @@ def validate_manifest(manifest: dict) -> Report:
                 report.errors.append(
                     f'{chapter["id"]}: URL is not under its part URL: '
                     f'{chapter["canonical_url"]} (expected prefix {part_prefix})'
+                )
+
+    for publication in publications:
+        if publication.get("document_type") not in PLAN_DOCUMENT_TYPES:
+            continue
+        section_pages = [
+            page
+            for page in pages_by_publication.get(publication["id"], [])
+            if page.get("kind") == "section"
+        ]
+        if not section_pages:
+            report.errors.append(
+                f'{publication["id"]}: publication has no section pages'
+            )
+            continue
+        numbers = [page["section_number"] for page in section_pages]
+        expected_numbers = list(range(1, len(section_pages) + 1))
+        if numbers != expected_numbers:
+            report.errors.append(
+                f'{publication["id"]}: section numbers are not sequential: '
+                f"{numbers} != {expected_numbers}"
+            )
+        for page in section_pages:
+            if clean_title(page.get("document", "")) != clean_title(
+                publication.get("title", "")
+            ):
+                report.errors.append(
+                    f'{page["id"]}: document does not match its publication title'
                 )
 
     counts = Counter(page["kind"] for page in book_pages)
@@ -748,7 +795,7 @@ def render_report(manifest: dict, report: Report) -> str:
             "| --- | ---: |",
         ]
     )
-    for kind in ("introduction", "part", "chapter"):
+    for kind in ("introduction", "part", "chapter", "section"):
         lines.append(f"| {kind} | {counts.get(kind, 0)} |")
     lines.append(f"| **total** | **{len(pages)}** |")
 
@@ -780,6 +827,22 @@ def render_report(manifest: dict, report: Report) -> str:
         ]
         lines.extend(["", f"### {part['title']}", ""])
         table([part, *chapters])
+
+    supplementary_pages = [p for p in pages if p["kind"] == "section"]
+    if supplementary_pages:
+        lines.extend(["", "## Supplementary publications", ""])
+        for publication in manifest["publications"]:
+            if publication["id"] == MAIN_PUBLICATION["id"]:
+                continue
+            sections = [
+                p
+                for p in supplementary_pages
+                if p["publication_id"] == publication["id"]
+            ]
+            if not sections:
+                continue
+            lines.extend(["", f"### {publication['title']}", ""])
+            table(sections)
 
     def section(title: str, entries: list[str], empty: str) -> None:
         lines.extend(["", f"## {title}", ""])
@@ -863,13 +926,20 @@ def main(argv: list[str] | None = None) -> int:
             offline=args.offline,
         )
         parts = parse_toc(toc.text)
-    except DiscoveryError as exc:
+        supplementary = load_supplementary_manifest(
+            cache_dir=args.cache_dir,
+            offline=args.offline,
+            refresh=args.refresh,
+            fetch=fetch_text,
+        )
+    except (FetchError, PlanError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    manifest = build_manifest(parts)
+    manifest = build_manifest(parts, supplementary)
     report = validate_manifest(manifest)
     report.extend(cross_check(manifest, llms.text))
+    report.warnings.extend(supplementary.warnings)
 
     rendered = render_manifest(manifest)
     current = None

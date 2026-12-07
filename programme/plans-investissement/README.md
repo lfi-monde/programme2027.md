@@ -4,7 +4,9 @@ Plans d’investissement sectoriels officiels.
 
 ## Publications
 
-Aucune publication inventoriée pour cette collection.
+- [BTP et logement](btp-logement/README.md)
+- [Automobile](automobile/README.md)
+- [Textile](textile/README.md)
 
 ## Navigation
 

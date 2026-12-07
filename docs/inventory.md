@@ -123,7 +123,12 @@ boundary, keep it with its parent section instead.
 - The book converter currently requires a `<main>` element with book-specific classes.
   Thematic and investment pages use `<article>`. New source-type extractors are required.
 - The thematic and investment pages contain tables. The converter must preserve them or
-  fail visibly rather than silently dropping rows.
+  fail visibly rather than silently dropping rows. Single-cell “encart” callouts become
+  blockquotes because their cells contain paragraphs and lists; multi-cell data tables
+  remain Markdown tables.
+- Content before the first H2 (an investment “Bilan/Objectifs” summary or an accessibility
+  notice) stays with the first section page, so each publication has exactly one page per
+  H2 section.
 - No PDF extraction path is required or permitted. No extractor is needed for multiple
   sections sharing one URL, or for generic Elementor containers.
 - Source URLs use mixed prefixes: some thematic and investment pages are under

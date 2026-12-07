@@ -15,6 +15,8 @@ from bs4 import BeautifulSoup, NavigableString
 from markdownify import markdownify
 
 from .fetch import DEFAULT_CACHE_DIR, FetchError, fetch_text
+from .plans import PlanError, section_fragment
+from .text import clean_title
 
 DOCUMENT = "L’Avenir en commun"
 EDITION = "2027"
@@ -53,11 +55,6 @@ class ConversionReport:
     @property
     def ok(self) -> bool:
         return not self.errors
-
-
-def clean_title(text: str) -> str:
-    text = text.replace("\u00a0", " ").replace("\u202f", " ")
-    return re.sub(r"\s+", " ", text).strip()
 
 
 def extract_main(html: str, kind: str) -> BeautifulSoup:
@@ -125,6 +122,61 @@ def format_measure_blocks(main: BeautifulSoup) -> None:
         block.name = "blockquote"
 
 
+def format_callout_tables(main: BeautifulSoup) -> None:
+    """Turn single-cell ``encart`` tables into blockquotes.
+
+    The plans use a one-cell table as a callout box. Unlike a data table, the
+    cell can contain paragraphs and lists, which Markdown tables cannot hold.
+    Rendering it as a blockquote keeps every block and its reading order.
+    """
+
+    for figure in main.select("figure.wp-block-table.encart"):
+        table = figure.find("table")
+        if table is None:
+            continue
+        cells = table.find_all(["td", "th"])
+        if len(cells) != 1:
+            continue
+        blockquote = main.new_tag("blockquote")
+        for child in list(cells[0].children):
+            blockquote.append(child.extract())
+        figure.replace_with(blockquote)
+
+
+def wrap_orphan_list_items(main: BeautifulSoup) -> None:
+    """Wrap ``<li>`` elements nested directly inside another ``<li>``.
+
+    Some source lists omit the inner ``<ul>`` wrapper. Browsers repair this,
+    but the literal HTML nests items without a list boundary and the Markdown
+    converter can join two items on one line. Rebuilding the missing list
+    keeps the intended hierarchy.
+    """
+
+    for item in main.find_all("li"):
+        orphans = [
+            child for child in item.children if getattr(child, "name", None) == "li"
+        ]
+        if not orphans:
+            continue
+        nested = main.new_tag("ul")
+        item.append(nested)
+        for orphan in orphans:
+            nested.append(orphan.extract())
+
+
+def normalize_table_sections(main: BeautifulSoup) -> None:
+    """Fold ``<tfoot>`` into a body section before Markdown conversion.
+
+    The Markdown table converter treats a footer row as the first row of a
+    table and inserts an empty header and separator above it. A footer row is
+    an ordinary data row in Markdown, so renaming the section keeps it in place
+    without inventing an extra header.
+    """
+
+    for footer in main.find_all("tfoot"):
+        footer.name = "tbody"
+
+
 def flatten_empty_list_items(main: BeautifulSoup) -> None:
     """Attach lists wrapped in an empty ``<li>`` to the preceding item.
 
@@ -189,11 +241,87 @@ def markdown_plain_text(body: str) -> str:
 
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", body)
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
-    text = re.sub(r"(?m)^\s*(?:[-+*]|\d+[.)])\s+", "", text)
     text = re.sub(r"(?m)^\s*>\s?", "", text)
+    text = re.sub(r"(?m)^\s*(?:[-+*]|\d+[.)])\s+", "", text)
     text = re.sub(r"\\([\\`*_{}\[\]()#+\-.!>|])", r"\1", text)
     text = text.replace("*", "").replace("`", "")
     return normalize_text(text)
+
+
+BLOCK_TEXT_TAGS = {
+    "address",
+    "article",
+    "aside",
+    "blockquote",
+    "div",
+    "figcaption",
+    "figure",
+    "footer",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "header",
+    "hr",
+    "li",
+    "main",
+    "nav",
+    "ol",
+    "p",
+    "pre",
+    "section",
+    "table",
+    "tbody",
+    "td",
+    "tfoot",
+    "th",
+    "thead",
+    "tr",
+    "ul",
+}
+
+
+def source_text(block) -> str:
+    """Read a block as rendered text, separating nested block elements.
+
+    ``get_text()`` glues an inner list item directly to the text of its parent.
+    Walking with spaces at block boundaries keeps the words separate without
+    adding spaces inside inline markup such as ``<strong>``.
+    """
+
+    parts: list[str] = []
+
+    def walk(node) -> None:
+        for child in node.children:
+            if isinstance(child, NavigableString):
+                parts.append(str(child))
+            elif child.name == "br":
+                parts.append(" ")
+            elif child.name in BLOCK_TEXT_TAGS:
+                parts.append(" ")
+                walk(child)
+                parts.append(" ")
+            else:
+                walk(child)
+
+    walk(block)
+    return "".join(parts)
+
+
+def comparison_text(text: str) -> str:
+    """Normalize text for the fidelity check, ignoring typographic spacing.
+
+    French source text uses non-breaking spaces before ``; : ! ? »`` and after
+    ``«``. Markdown emphasis can lose a trailing space at an inline boundary.
+    Those differences are visual, not missing text, so they are collapsed.
+    """
+
+    text = normalize_text(text)
+    text = re.sub(r"\s+([,.;:!?»…])", r"\1", text)
+    text = re.sub(r"([«])\s+", r"\1", text)
+    return text
 
 
 def missing_text_blocks(main: BeautifulSoup, body: str) -> list[str]:
@@ -203,25 +331,42 @@ def missing_text_blocks(main: BeautifulSoup, body: str) -> list[str]:
     byte-for-byte comparison: markup such as emphasis and links is ignored.
     """
 
-    visible = markdown_plain_text(body)
+    visible = comparison_text(markdown_plain_text(body))
     missing = []
     for block in main.find_all(
         ["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "td", "th", "figcaption"]
     ):
-        text = normalize_text(block.get_text())
+        text = comparison_text(source_text(block))
         if text and text not in visible:
             missing.append(text)
     return missing
 
 
+def replace_line_breaks(main: BeautifulSoup) -> None:
+    """Turn source ``<br>`` line breaks into spaces.
+
+    The plans use ``<br>`` inside table cells and paragraphs to force a visual
+    line break without adding whitespace. Keeping it as raw HTML would make the
+    text hard to compare with the source and could glue words together.
+    """
+
+    for br in main.find_all("br"):
+        br.replace_with(" ")
+
+
 def to_markdown(main: BeautifulSoup) -> str:
     format_measure_blocks(main)
+    format_callout_tables(main)
+    normalize_table_sections(main)
+    wrap_orphan_list_items(main)
     flatten_empty_list_items(main)
     preserve_word_spacing(main)
+    replace_line_breaks(main)
     text = markdownify(
         str(main),
         heading_style="ATX",
         bullets="-",
+        table_infer_header=True,
     )
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = re.sub(r"\n{3,}", "\n\n", text)
@@ -239,6 +384,24 @@ def chapter_nav_line(
     entries.append(f"^ [{part_title}](index.md)")
     if following is not None:
         entries.append(f"> [{following['title']}]({Path(following['output_path']).name})")
+    return " · ".join(entries)
+
+
+def section_nav_line(
+    previous: dict | None, following: dict | None, publication_title: str
+) -> str:
+    """Build the single-line section navigation, scoped to its publication."""
+
+    entries: list[str] = []
+    if previous is not None:
+        entries.append(
+            f"< [{previous['title']}]({Path(previous['output_path']).name})"
+        )
+    entries.append(f"^ [{publication_title}](index.md)")
+    if following is not None:
+        entries.append(
+            f"> [{following['title']}]({Path(following['output_path']).name})"
+        )
     return " · ".join(entries)
 
 
@@ -299,6 +462,8 @@ def render_frontmatter(page: dict, title: str, retrieved_at: str) -> str:
         data["part_number"] = page["part_number"]
     if page["kind"] == "chapter":
         data["chapter_number"] = page["chapter_number"]
+    if page["kind"] == "section":
+        data["section_number"] = page["section_number"]
     data.update(
         {
             "source_url": page["canonical_url"],
@@ -320,7 +485,13 @@ def render_frontmatter(page: dict, title: str, retrieved_at: str) -> str:
 def convert_page(page: dict, html: str, retrieved_at: str) -> ConversionResult:
     """Extract and convert one page without writing anything."""
 
-    main = extract_main(html, page["kind"])
+    if page["kind"] == "section":
+        try:
+            main = section_fragment(html, page)
+        except PlanError as exc:
+            raise ConversionError(str(exc)) from exc
+    else:
+        main = extract_main(html, page["kind"])
     h1 = main.find("h1")
     if h1 is None:
         raise ConversionError("main content has no <h1> title")
@@ -500,11 +671,18 @@ def main(argv: list[str] | None = None) -> int:
     report = ConversionReport(rows=[], notes=[], errors=[])
 
     chapters_by_part: dict[int, list[dict]] = {}
+    sections_by_publication: dict[str, list[dict]] = {}
     part_titles: dict[int, str] = {}
     parts: list[dict] = []
+    publication_titles = {
+        publication["id"]: publication["title"]
+        for publication in manifest.get("publications", [])
+    }
     for page in manifest["pages"]:
         if page["kind"] == "chapter":
             chapters_by_part.setdefault(page["part_number"], []).append(page)
+        elif page["kind"] == "section":
+            sections_by_publication.setdefault(page["publication_id"], []).append(page)
         elif page["kind"] == "part":
             parts.append(page)
             if "part_number" in page:
@@ -514,7 +692,7 @@ def main(argv: list[str] | None = None) -> int:
         selected = [
             page
             for page in manifest["pages"]
-            if page["kind"] in {"introduction", "chapter"}
+            if page["kind"] in {"introduction", "chapter", "section"}
         ]
         for page in manifest["pages"]:
             if page["kind"] == "part":
@@ -527,7 +705,7 @@ def main(argv: list[str] | None = None) -> int:
             page = by_id.get(page_id)
             if page is None:
                 report.errors.append(f"unknown page ID: {page_id}")
-            elif page["kind"] not in {"introduction", "chapter"}:
+            elif page["kind"] not in {"introduction", "chapter", "section"}:
                 report.errors.append(
                     f"unsupported page kind for conversion: {page_id} ({page['kind']})"
                 )
@@ -579,6 +757,29 @@ def main(argv: list[str] | None = None) -> int:
         elif page["kind"] == "introduction":
             content = insert_nav(
                 content, introduction_nav_line(parts, page["output_path"])
+            )
+        elif page["kind"] == "section":
+            publication_sections = sections_by_publication[page["publication_id"]]
+            index = next(
+                i
+                for i, section in enumerate(publication_sections)
+                if section["id"] == page["id"]
+            )
+            previous = publication_sections[index - 1] if index > 0 else None
+            following = (
+                publication_sections[index + 1]
+                if index + 1 < len(publication_sections)
+                else None
+            )
+            content = insert_nav(
+                content,
+                section_nav_line(
+                    previous,
+                    following,
+                    publication_titles.get(
+                        page["publication_id"], "Sommaire de la publication"
+                    ),
+                ),
             )
 
         out_path = args.out_root / page["output_path"]
