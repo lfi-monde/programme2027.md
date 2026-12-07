@@ -8,7 +8,7 @@ The design prioritises:
 
 1. **Fidelity:** preserve the original French text and source document structure.
 2. **Traceability:** every content file identifies its official source.
-3. **Navigability:** the root README acts as a complete sitemap, with navigation at collection and publication level.
+3. **Navigability:** the corpus sitemap (`programme/SITEMAP.md`) is complete, with navigation at collection and publication level.
 4. **Stable identity:** documents and sections retain stable IDs when paths or titles change.
 5. **Reproducibility:** the existing update pipeline generates deterministic Markdown and indexes.
 6. **Simplicity:** Markdown, Git, the existing Python tooling and Nix workflow remain the storage and operating model.
@@ -17,7 +17,7 @@ This is a conversion, organisation and indexing project. It does not interpret, 
 
 ## 2. Corpus model and source authority
 
-The repository contains four collections. They are separate document collections, not four interchangeable sources of policy authority.
+The repository defines three active collections and one reserved collection. They are separate document collections, not interchangeable sources of policy authority.
 
 | Collection | Contents | How to use it |
 |---|---|---|
@@ -46,7 +46,7 @@ Do not crawl the entire campaign site indiscriminately. Record the inclusion rat
 
 ```text
 /
-├── README.md                         # Project overview + generated master sitemap
+├── README.md                         # Project overview + link to the corpus sitemap
 ├── SOURCES.md                         # Source inventory, provenance and discrepancies
 ├── manifest.json                      # Single corpus manifest
 ├── docs/
@@ -60,6 +60,7 @@ Do not crawl the entire campaign site indiscriminately. Record the inclusion rat
 ├── tools/
 ├── tests/
 └── programme/
+    ├── SITEMAP.md
     ├── index.md
     │
     ├── livre-principal/
@@ -95,35 +96,29 @@ Use stable, readable, accent-free slugs. Use numeric prefixes where ordering mat
 
 Navigation has four levels:
 
-1. **Root `README.md`:** project landing page and master sitemap.
+1. **Root `README.md`:** project landing page; links to the corpus sitemap at
+   `programme/SITEMAP.md` and to the repository documentation.
 2. **Corpus `programme/index.md`:** lists the active collections.
 3. **Collection `index.md`:** landing page for the collection; lists its publications.
 4. **Publication `index.md`:** landing page for the publication; carries its source metadata and lists its sections in source order.
 5. **Content Markdown files:** hold the converted source text.
 
-### Root README
+### Root README and corpus sitemap
 
-The root README is both a human-friendly entry point and the exhaustive sitemap.
+The root README is a human-friendly project landing page. The corpus sitemap lives in
+`programme/SITEMAP.md`, is generated in full from the manifest, and is not a delimited
+section of any hand-written file.
 
-It must include:
+The sitemap must include:
 
 - A short project description and provenance statement.
-- Prominent top-level links to the four collection landing pages.
-- A complete document list, grouped by collection and publication, with direct links to every content file.
+- Prominent top-level links to the active collection landing pages.
+- A **Complete document index** listing every publication and every content file, grouped by collection and publication, preserving source order.
 - Links to `SOURCES.md`, project documentation and the Agent Skill.
-- Existing setup, update and test instructions that remain valid.
 
 The complete list is generated from `manifest.json`; it is not maintained by hand.
 
-To preserve existing hand-written README content, the generator should update a delimited section rather than rewrite the entire file:
-
-```markdown
-<!-- BEGIN GENERATED SITEMAP -->
-...
-<!-- END GENERATED SITEMAP -->
-```
-
-The generated section should contain both the top-level collection links and the exhaustive nested lists. The text outside the markers remains hand-maintained. If the markers are absent, the generator should fail with an actionable message rather than silently replacing the README.
+The generated sitemap file should contain both the top-level collection links and the exhaustive nested lists. The text outside the generated file content remains repository-level prose. Generation must be deterministic and idempotent.
 
 ### Collection and publication navigation
 
@@ -219,7 +214,7 @@ Maintain one machine-readable `manifest.json` for the whole corpus. The current 
 
 The logical model has three levels:
 
-- **Collection:** one of the four repository collections.
+- **Collection:** one of the repository's active collections.
 - **Publication:** a source document belonging to one collection.
 - **Page/content file:** a Markdown file representing a source page, chapter or section.
 
@@ -304,7 +299,7 @@ than working around the restriction. Other non-HTML formats are likewise out of 
 
 The existing update pipeline remains the orchestration entry point. Extend its generation stage to create:
 
-- Root README sitemap section.
+- The corpus sitemap at `programme/SITEMAP.md`.
 - `programme/index.md`.
 - Collection `index.md` pages.
 - Publication `index.md` pages.
@@ -337,21 +332,25 @@ Do not add unsupported publication dates, authors, page counts or source claims.
 
 ## 11. Agent Skill behaviour
 
-The existing Agent Skill should be extended, not replaced.
+The existing Agent Skill is updated to cover the expanded corpus; its location and citation
+discipline remain unchanged.
 
 It should:
 
 - Search the relevant collection and its generated indexes before answering.
-- Treat `livre-principal` as the central source for formal programme commitments.
+- Treat `livre-principal` as the central source for formal programme commitments and overall structure.
 - Use thematic plans and investment plans for additional detail, while identifying which publication supports each claim.
-- Treat `autour-du-programme` according to each document's provenance and type; supporting material must not be represented automatically as official programme commitments.
+- Use investment plans for production targets, amounts and sectoral financing, preserving the unit and year stated in the source.
+- Treat `autour-du-programme` as reserved and empty: no document is admitted, and the collection is not generated.
 - Open the exact Markdown file and relevant section before quoting or making a source-specific claim.
 - Cite the publication title, section/chapter, local file path and official source URL.
+- State that a supplementary publication does not amend or replace the main book.
 - Distinguish verbatim quotation from paraphrase.
 - Surface contradictions between sources instead of silently resolving them.
-- Never invent a position, quotation, page number or publication date.
+- Never invent a position, quotation, figure, page number or publication date.
 
-The skill should describe the expanded corpus as the LFI 2027 programme and related official publications, not just the main book.
+The skill describes the corpus as the LFI 2027 programme and related official publications,
+not just the main book.
 
 ## 12. Validation and quality gates
 
@@ -374,8 +373,8 @@ The skill should describe the expanded corpus as the LFI 2027 programme and rela
 
 ### Navigation integrity
 
-- Every root README sitemap link resolves.
-- All four collection links are present.
+- Every corpus sitemap link resolves.
+- All active collection links are present.
 - Every publication and content file appears in the appropriate complete list.
 - Collection and publication indexes link to all children in source order.
 - All relative Markdown links resolve.
@@ -416,7 +415,8 @@ The design is implemented correctly when:
 - The active collections have clear, distinct roles under `programme/`.
 - The existing book is migrated to `programme/livre-principal/` with its IDs and source text preserved.
 - Publications are represented as coherent parent documents, with natural section-level files where appropriate.
-- The root README contains top-level collection links and a complete, generated list of publications and content files.
+- The root README links to the generated corpus sitemap, which provides top-level collection
+  links and a complete generated list of publications and content files.
 - Collection and publication `index.md` pages are generated from the single manifest.
 - Every content file is traceable to an official source.
 - The Agent Skill distinguishes the evidential roles of the collections and cites exact files and sources.

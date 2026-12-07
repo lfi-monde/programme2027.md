@@ -52,4 +52,4 @@ Le livre-programme officiel L’Avenir en commun.
 ## Navigation
 
 - [Toutes les collections](../index.md)
-- [Index du corpus](../../README.md)
+- [Index du corpus](../SITEMAP.md)

@@ -23,9 +23,7 @@ from .discover import validate_manifest
 from .generate import (
     PROGRAMME_DIR,
     PROGRAMME_INDEX,
-    ROOT_README,
-    SITEMAP_BEGIN,
-    SITEMAP_END,
+    PROGRAMME_SITEMAP,
     chapters_for,
     collections,
     pages_by_kind,
@@ -33,6 +31,8 @@ from .generate import (
     part_directory,
     publications,
 )
+
+ROOT_README = Path("README.md")
 
 DEFAULT_MANIFEST = Path("manifest.json")
 
@@ -264,7 +264,7 @@ def check_page(
 
 
 def expected_navigation_files(manifest: dict) -> set[str]:
-    expected = {str(PROGRAMME_INDEX)}
+    expected = {str(PROGRAMME_INDEX), str(PROGRAMME_SITEMAP)}
     for collection in collections(manifest):
         base = collection["output_path"]
         expected.add(f"{base}/index.md")
@@ -349,37 +349,30 @@ def check_navigation(manifest: dict, root: Path, report: ValidationReport) -> No
                     f'publication index does not link to content: {target}'
                 )
 
-    readme_path = root / ROOT_README
-    if not readme_path.is_file():
-        report.errors.append(f"missing root README: {ROOT_README}")
+    sitemap_path = root / PROGRAMME_SITEMAP
+    if not sitemap_path.is_file():
+        report.errors.append(f"missing generated sitemap: {PROGRAMME_SITEMAP}")
         return
-    readme = readme_path.read_text(encoding="utf-8")
-    begin = readme.find(SITEMAP_BEGIN)
-    end = readme.find(SITEMAP_END)
-    if begin == -1 or end == -1 or end < begin:
-        report.errors.append(
-            "root README is missing the generated sitemap markers"
-        )
-        return
-    sitemap = readme[begin + len(SITEMAP_BEGIN) : end]
-    targets = markdown_links(sitemap)
+    targets = markdown_links(sitemap_path.read_text(encoding="utf-8"))
     target_counts: dict[str, int] = {}
     for target in targets:
         target_counts[target] = target_counts.get(target, 0) + 1
 
     for collection in collections(manifest):
-        target = f'{collection["output_path"]}/index.md'
+        target = posixpath.relpath(
+            f'{collection["output_path"]}/index.md', str(PROGRAMME_DIR)
+        )
         if target_counts.get(target, 0) != 1:
             report.errors.append(
-                f"root sitemap must link collection {collection['id']} exactly once: "
+                f"sitemap must link collection {collection['id']} exactly once: "
                 f"{target}"
             )
 
     for page in manifest["pages"]:
-        target = posixpath.relpath(page["output_path"], ".")
+        target = posixpath.relpath(page["output_path"], str(PROGRAMME_DIR))
         if target_counts.get(target, 0) != 1:
             report.errors.append(
-                f"root sitemap must link content {page['id']} exactly once: {target}"
+                f"sitemap must link content {page['id']} exactly once: {target}"
             )
 
 

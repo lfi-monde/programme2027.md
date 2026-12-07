@@ -20,4 +20,4 @@ Publication officielle convertie en Markdown.
 ## Navigation
 
 - [Toutes les collections](../../index.md)
-- [Index du corpus](../../../README.md)
+- [Index du corpus](../../SITEMAP.md)

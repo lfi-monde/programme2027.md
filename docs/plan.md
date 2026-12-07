@@ -13,7 +13,7 @@ PDF documents are out of scope; the corpus covers HTML sources only.
 
 The repository remains a Markdown-first archive and index. Its purpose is to make the original documents easy to browse, search, cite and use as source material. It is not an interpretation or rewriting of the programme.
 
-The work includes a deliberate migration of the existing book from `programme/` into `programme/livre-principal/`, and a generated root `README.md` that acts as the complete repository sitemap.
+The work includes a deliberate migration of the existing book from `programme/` into `programme/livre-principal/`, and a generated corpus sitemap at `programme/SITEMAP.md`.
 
 ## 2. Scope and principles
 
@@ -25,7 +25,7 @@ The work includes a deliberate migration of the existing book from `programme/` 
 - Inventory official publications before converting them.
 - Convert publications into Markdown, splitting them at meaningful source chapter or section boundaries where appropriate.
 - Maintain one manifest for all collections and their content files.
-- Generate the root sitemap and collection-level navigation from that manifest.
+- Generate the corpus sitemap and collection-level navigation from that manifest.
 - Extend the existing update pipeline, validation and Agent Skill to cover the expanded corpus.
 - Keep all changes reviewable through Git.
 
@@ -52,7 +52,7 @@ The work includes a deliberate migration of the existing book from `programme/` 
 
 ```text
 /
-├── README.md                         # Project overview + generated master sitemap
+├── README.md                         # Project overview + link to the corpus sitemap
 ├── SOURCES.md                        # Source inventory and provenance
 ├── manifest.json                     # One corpus manifest
 ├── docs/
@@ -106,33 +106,24 @@ Use readable, accent-free slugs and numeric prefixes where ordering matters. Kee
 
 `Autour du programme` is a heterogeneous collection. Its contents should be classified by document type where that helps navigation. It currently admits no publications, so it has no directory; PDF documents are out of scope.
 
-## 4. Root README sitemap
+## 4. Corpus sitemap
 
-The root `README.md` must be useful as both the project landing page and the complete sitemap.
+The corpus `programme/SITEMAP.md` is the complete generated document index and must be
+useful as the exhaustive list of collections, publications and content files.
 
 It should contain:
 
-1. A concise project description and provenance note.
-2. A **Collections** section with prominent links to the four collection landing pages.
+1. A short project description and provenance note.
+2. A **Collections** section with prominent links to the active collection landing pages.
 3. A **Complete document index** listing every publication and every content file, grouped by collection and publication, preserving source order.
 4. Links to repository documentation, source methodology and the Agent Skill.
 5. The existing practical instructions for updating and testing the corpus, retained where still accurate.
 
 Generate the sitemap from `manifest.json`; do not maintain the exhaustive document list manually.
 
-To avoid overwriting hand-written project information, either:
-- have the generator update a clearly delimited generated section in `README.md`, leaving text outside the markers untouched; or
-- render the complete README from a maintained template.
+The sitemap is a generated Markdown file in full from the manifest; it is not a delimited section of the hand-written root `README.md`.
 
-Prefer the delimited generated section if the existing README already contains useful hand-written material. Use explicit markers such as:
-
-```markdown
-<!-- BEGIN GENERATED SITEMAP -->
-...
-<!-- END GENERATED SITEMAP -->
-```
-
-The generated section should include direct links to chapter files, not only publication landing pages. It must remain readable rather than becoming a raw dump of metadata.
+The generated file should include direct links to chapter files, not only publication landing pages. It must remain readable rather than becoming a raw dump of metadata.
 
 ## 5. Publication and chapter granularity
 
@@ -213,7 +204,8 @@ Before conversion, produce a reviewable inventory for each supplementary collect
 2. Preserve existing main-book records and IDs.
 3. Associate each content file with its collection and, where applicable, its parent publication.
 4. Support several section files originating from one source URL.
-5. Generate collection and publication `index.md` landing pages and the root README sitemap from the manifest.
+5. Generate collection and publication `index.md` landing pages and the corpus sitemap at
+   `programme/SITEMAP.md` from the manifest.
 6. Keep generation deterministic and compatible with the existing update workflow.
 
 **Exit criteria:** the main book can be represented and regenerated using the new model; root and collection navigation are generated correctly.
@@ -245,9 +237,9 @@ PDF documents are out of scope. Do not add a PDF extraction path or PDF dependen
 
 ### Milestone 6 — Update the Agent Skill and source documentation
 
-1. Extend the existing skill to search all four collections.
-2. Explain the different evidential roles of the main book, thematic plans, investment plans and supporting material.
-3. Require citations to identify the publication, section, local file and official source URL.
+1. Extend the existing skill to search all three active collections.
+2. Explain the different evidential roles of the main book, thematic plans and investment plans; keep `autour-du-programme` reserved and empty.
+3. Require citations to identify the publication, section or chapter, local file and official source URL.
 4. Make clear that a supplementary publication does not silently amend the main book.
 5. Update `SOURCES.md` and the repository documentation to reflect the expanded scope.
 
@@ -257,7 +249,7 @@ PDF documents are out of scope. Do not add a PDF extraction path or PDF dependen
 
 1. Run the full update pipeline and test suite.
 2. Validate every manifest record and generated path.
-3. Check all local Markdown links, including the root sitemap.
+3. Check all local Markdown links, including the corpus sitemap at `programme/SITEMAP.md`.
 4. Review representative pages from each collection and each source format.
 5. Inspect the Git diff for the migration and generated files.
 6. Confirm a second unchanged run produces no unnecessary changes.
@@ -328,10 +320,10 @@ The validator must cover the expanded corpus.
 
 - Every manifest content record has exactly one output file.
 - No unexpected generated content file is left untracked by the manifest.
-- Root README sitemap links resolve.
+- Corpus sitemap at `programme/SITEMAP.md` links resolve.
 - Collection and publication indexes link to all their children.
 - All relative links resolve.
-- The root sitemap includes every publication and content file exactly once in the appropriate hierarchy.
+- The corpus sitemap includes every publication and content file exactly once in the appropriate hierarchy.
 
 ### Conversion quality
 
@@ -350,12 +342,13 @@ Distinguish hard errors from warnings. A missing output file or duplicate ID is 
 The migration and expansion are complete when:
 
 - The original book exists under `programme/livre-principal/` with all existing IDs preserved.
-- The other three collection directories exist and have source-backed inventories.
+- The thematic and investment collection directories exist and have source-backed inventories.
 - Supplementary publications are represented at natural chapter/section granularity where the source supports it.
 - Every publication and content file is traceable to an official source.
-- The root README provides top-level collection links and a complete generated document list.
+- The root README links to the generated corpus sitemap, which provides top-level collection
+  links and a complete generated document list.
 - Collection and publication `index.md` pages provide local navigation.
 - The single manifest drives all generated navigation.
-- The Agent Skill can navigate all collections and distinguish their evidential roles.
+- The Agent Skill can navigate all active collections and distinguish their evidential roles.
 - Tests and validation pass, all links resolve, and an unchanged update run produces no unnecessary Git diff.
 - The corpus remains useful without an AI agent, database or hosted service.

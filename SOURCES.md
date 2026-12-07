@@ -2,13 +2,12 @@
 
 This repository is a community-generated Markdown corpus of the official online
 *L’Avenir en commun* programme book and related official publications, published on
-[melenchon2027.fr](https://melenchon2027.fr/). The corpus is organised into four
-collections. The main book and the 12 admitted HTML supplementary publications are
-converted. A fourth collection, `autour-du-programme`, is reserved but not generated
-while it has no admitted publication. The reviewed
-inventory is in [`docs/inventory.md`](docs/inventory.md). The website remains the
-authoritative source. This repository is not an official publication or an official
-transcript.
+[melenchon2027.fr](https://melenchon2027.fr/). The corpus has three active collections.
+The main book and the 12 admitted HTML supplementary publications are converted. A fourth
+collection, `autour-du-programme`, is reserved but not generated while it has no admitted
+publication. The reviewed inventory is in [`docs/inventory.md`](docs/inventory.md). The
+website remains the authoritative source. This repository is not an official publication
+or an official transcript.
 
 ## Corpus collections
 
@@ -21,6 +20,12 @@ transcript.
 
 A supplementary publication does not amend or replace the main book. Their inventories
 were built only from official collection pages and publication URLs.
+
+For citation, use the main book for formal programme commitments, thematic plans for
+thematic detail, and investment plans for production targets, amounts and sectoral
+financing. Each citation should name the publication, the section or chapter, the local
+file and the official source URL. `autour-du-programme` is reserved and empty: no
+document may be attributed to it.
 
 ## Discovery inputs
 

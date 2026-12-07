@@ -57,7 +57,7 @@ chapters of the main book, plus the generated collection and publication navigat
   metadata and their sections.
 - There is one `index.md` landing page per directory, not a README/index pair. Only the
   repository root uses `README.md`.
-- The root `README.md` contains a generated sitemap between explicit markers. It links the
+- The generated corpus sitemap at `programme/SITEMAP.md` links the
   active collections and every content file exactly once.
 - Every chapter page carries a one-line navigation at the top and bottom of its body:
   `< previous chapter · ^ part · > next chapter`, using the chapter and part titles as
@@ -84,7 +84,8 @@ chapters of the main book, plus the generated collection and publication navigat
 - no page contains known navigation, cookie, newsletter, or footer markers;
 - part indexes link to every chapter in their part, in manifest order;
 - collection and publication indexes link to all their children;
-- the root README sitemap links every collection and every content file exactly once;
+- the corpus sitemap at `programme/SITEMAP.md` links every collection and every content
+  file exactly once;
 - every local Markdown link resolves inside the repository;
 - no unexpected Markdown file sits under `programme/` untracked by the manifest.
 

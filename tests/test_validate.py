@@ -161,8 +161,7 @@ def build_tree(tmp_path: Path, monkeypatch) -> tuple[dict, Path]:
     root.mkdir()
     (root / "README.md").write_text(
         "# Dépôt\n\n"
-        f"{generate.SITEMAP_BEGIN}\n"
-        f"{generate.SITEMAP_END}\n",
+        "Le sommaire complet est dans [`programme/SITEMAP.md`](programme/SITEMAP.md).\n",
         encoding="utf-8",
     )
 
@@ -255,14 +254,14 @@ def test_validate_reports_the_wrong_chapter_order(tmp_path, monkeypatch) -> None
     assert any("chapter order does not match" in error for error in report.errors)
 
 
-def test_validate_reports_a_missing_root_sitemap_entry(tmp_path, monkeypatch) -> None:
+def test_validate_reports_a_missing_sitemap_entry(tmp_path, monkeypatch) -> None:
     data, root = build_tree(tmp_path, monkeypatch)
-    readme = root / "README.md"
-    text = readme.read_text(encoding="utf-8")
-    readme.write_text(
+    sitemap = root / "programme/SITEMAP.md"
+    text = sitemap.read_text(encoding="utf-8")
+    sitemap.write_text(
         text.replace(
             "[Chapitre 2 : Deuxième]"
-            "(programme/livre-principal/01-une-partie/02-deuxieme.md)",
+            "(livre-principal/01-une-partie/02-deuxieme.md)",
             "Chapitre 2",
         ),
         encoding="utf-8",
@@ -270,7 +269,7 @@ def test_validate_reports_a_missing_root_sitemap_entry(tmp_path, monkeypatch) ->
 
     report = validate.validate_tree(data, root)
 
-    assert any("root sitemap must link content" in error for error in report.errors)
+    assert any("sitemap must link content" in error for error in report.errors)
 
 
 def test_validate_reports_an_unexpected_markdown_file(tmp_path, monkeypatch) -> None:

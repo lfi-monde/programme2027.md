@@ -10,4 +10,4 @@ Corpus Markdown des publications officielles liées au programme 2027 de LFI.
 
 ## Navigation
 
-- [Index du corpus](../README.md)
+- [Index du corpus](SITEMAP.md)

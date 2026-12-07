@@ -74,7 +74,7 @@ Hard-coded paths and assumptions were updated in:
 
 - `tools/discover.py` — manifest construction and validation;
 - `tools/convert.py` — frontmatter collection/publication fields;
-- `tools/generate.py` — collection, publication and root sitemap generation;
+- `tools/generate.py` — collection, publication and corpus sitemap generation;
 - `tools/validate.py` — publication-aware validation and sitemap checks;
 - `tests/` — fixtures and expectations;
 - `README.md`, `SOURCES.md`, `docs/conversion.md`;

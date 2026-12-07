@@ -33,9 +33,7 @@ from .fetch import DEFAULT_CACHE_DIR, FetchError, fetch_text
 
 PROGRAMME_DIR = Path("programme")
 PROGRAMME_INDEX = PROGRAMME_DIR / "index.md"
-ROOT_README = Path("README.md")
-SITEMAP_BEGIN = "<!-- BEGIN GENERATED SITEMAP -->"
-SITEMAP_END = "<!-- END GENERATED SITEMAP -->"
+PROGRAMME_SITEMAP = PROGRAMME_DIR / "SITEMAP.md"
 
 
 @dataclass
@@ -226,7 +224,7 @@ def publication_index_content(manifest: dict, publication: dict) -> str:
             "## Navigation",
             "",
             f'- [Toutes les collections]({link_from(base, "programme/index.md")})',
-            f'- [Index du corpus]({link_from(base, "README.md")})',
+            f'- [Index du corpus]({link_from(base, "programme/SITEMAP.md")})',
             "",
         ]
     )
@@ -295,7 +293,7 @@ def collection_index_content(manifest: dict, collection: dict) -> str:
             "## Navigation",
             "",
             f'- [Toutes les collections]({link_from(base, "programme/index.md")})',
-            f'- [Index du corpus]({link_from(base, "README.md")})',
+            f'- [Index du corpus]({link_from(base, "programme/SITEMAP.md")})',
             "",
         ]
     )
@@ -317,16 +315,24 @@ def programme_index_content(manifest: dict) -> str:
             f'- [{collection["title"]}]({link_from("programme", target)}) — '
             f'{collection.get("description", "")}'
         )
-    lines.extend(["", "## Navigation", "", "- [Index du corpus](../README.md)", ""])
+    lines.extend(["", "## Navigation", "", "- [Index du corpus](SITEMAP.md)", ""])
     return "\n".join(lines)
 
 
-def root_sitemap_content(manifest: dict) -> str:
-    lines = ["## Collections", ""]
+def sitemap_content(manifest: dict) -> str:
+    lines = [
+        "# Sommaire du corpus",
+        "",
+        "Index complet généré depuis `manifest.json` : collections, publications et "
+        "fichiers de contenu.",
+        "",
+        "## Collections",
+        "",
+    ]
     for collection in collections(manifest):
         target = f'{collection["output_path"]}/index.md'
         lines.append(
-            f'- [{collection["title"]}]({link_from(".", target)}) — '
+            f'- [{collection["title"]}]({link_from("programme", target)}) — '
             f'{collection.get("description", "")}'
         )
 
@@ -344,30 +350,17 @@ def root_sitemap_content(manifest: dict) -> str:
                 lines.extend(
                     [
                         f'- [Sommaire de la publication]'
-                        f'({link_from(".", target)})',
+                        f'({link_from("programme", target)})',
                         "",
                     ]
                 )
-            tree = tree_lines(manifest, publication, ".")
+            tree = tree_lines(manifest, publication, "programme")
             if tree:
                 lines.extend(tree)
             else:
                 lines.append("_No content files yet._")
             lines.append("")
     return "\n".join(lines).rstrip() + "\n"
-
-
-def replace_sitemap(existing: str, generated: str) -> str:
-    begin = existing.find(SITEMAP_BEGIN)
-    end = existing.find(SITEMAP_END)
-    if begin == -1 or end == -1 or end < begin:
-        raise ValueError(
-            "README.md must contain the generated sitemap markers "
-            f"{SITEMAP_BEGIN!r} and {SITEMAP_END!r}"
-        )
-    prefix = existing[: begin + len(SITEMAP_BEGIN)]
-    suffix = existing[end:]
-    return f"{prefix}\n{generated.rstrip()}\n{suffix}"
 
 
 def part_readme_content(
@@ -587,21 +580,13 @@ def main(argv: list[str] | None = None) -> int:
         label=str(PROGRAMME_INDEX),
     )
 
-    readme_path = args.out_root / ROOT_README
-    try:
-        existing_readme = readme_path.read_text(encoding="utf-8")
-        sitemap = root_sitemap_content(manifest)
-        readme = replace_sitemap(existing_readme, sitemap)
-    except (OSError, ValueError) as exc:
-        report.errors.append(f"{ROOT_README}: {exc}")
-    else:
-        _write(
-            readme_path,
-            readme,
-            check=args.check,
-            report=report,
-            label=str(ROOT_README),
-        )
+    _write(
+        args.out_root / PROGRAMME_SITEMAP,
+        sitemap_content(manifest),
+        check=args.check,
+        report=report,
+        label=str(PROGRAMME_SITEMAP),
+    )
 
     if not args.quiet:
         print(render_report(report), end="")

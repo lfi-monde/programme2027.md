@@ -134,8 +134,7 @@ def write_root_readme(out_root: Path) -> None:
     out_root.mkdir(parents=True, exist_ok=True)
     (out_root / "README.md").write_text(
         "# Dépôt\n\n"
-        f"{generate.SITEMAP_BEGIN}\n"
-        f"{generate.SITEMAP_END}\n"
+        "Le sommaire complet est dans [`programme/SITEMAP.md`](programme/SITEMAP.md).\n"
         "\n## Développement\n",
         encoding="utf-8",
     )
@@ -222,7 +221,7 @@ def test_publication_index_content_carries_the_full_landing_page() -> None:
     assert "- Fichiers de contenu : 1" in content
     assert "- [I. Première section](01-premiere-section.md)" in content
     assert "- [Toutes les collections](../../index.md)" in content
-    assert "- [Index du corpus](../../../README.md)" in content
+    assert "- [Index du corpus](../../SITEMAP.md)" in content
 
 
 def test_programme_index_content_lists_all_collections() -> None:
@@ -231,39 +230,18 @@ def test_programme_index_content_lists_all_collections() -> None:
     assert "## Collections" in content
     assert "[Livre principal](livre-principal/index.md)" in content
     assert "[Livrets thématiques](livrets-thematiques/index.md)" in content
-    assert "- [Index du corpus](../README.md)" in content
+    assert "- [Index du corpus](SITEMAP.md)" in content
 
 
-def test_root_sitemap_content_lists_every_page_and_empty_collection() -> None:
-    content = generate.root_sitemap_content(manifest())
+def test_sitemap_content_lists_every_page_and_empty_collection() -> None:
+    content = generate.sitemap_content(manifest())
 
-    assert "[Livre principal](programme/livre-principal/index.md)" in content
-    assert (
-        "[Introduction](programme/livre-principal/introduction.md)" in content
-    )
-    assert "(programme/livre-principal/01-une-partie/01-premier.md)" in content
-    assert "[Livrets thématiques](programme/livrets-thematiques/index.md)" in content
+    assert content.startswith("# Sommaire du corpus\n")
+    assert "[Livre principal](livre-principal/index.md)" in content
+    assert "[Introduction](livre-principal/introduction.md)" in content
+    assert "(livre-principal/01-une-partie/01-premier.md)" in content
+    assert "[Livrets thématiques](livrets-thematiques/index.md)" in content
     assert "No publications inventoried yet." in content
-
-
-def test_replace_sitemap_preserves_hand_written_text() -> None:
-    existing = (
-        "# Projet\n\n"
-        f"{generate.SITEMAP_BEGIN}\nold\n{generate.SITEMAP_END}\n"
-        "\n## Manual section\n"
-    )
-
-    result = generate.replace_sitemap(existing, "## New sitemap\n")
-
-    assert "# Projet" in result
-    assert "## Manual section" in result
-    assert "old" not in result
-    assert "## New sitemap" in result
-
-
-def test_replace_sitemap_requires_markers() -> None:
-    with pytest.raises(ValueError, match="sitemap markers"):
-        generate.replace_sitemap("# Projet\n", "## New sitemap\n")
 
 
 def test_generate_writes_publication_pages_and_navigation(tmp_path, monkeypatch) -> None:
@@ -305,10 +283,13 @@ def test_generate_writes_publication_pages_and_navigation(tmp_path, monkeypatch)
     assert "01-une-partie/index.md" in index_text
     assert "  - [Chapitre 1 : Premier](01-une-partie/01-premier.md)" in index_text
 
+    sitemap_text = (out_root / "programme/SITEMAP.md").read_text(encoding="utf-8")
+    assert "## Complete document index" in sitemap_text
+    assert "livre-principal/introduction.md" in sitemap_text
+
     readme_text = (out_root / "README.md").read_text(encoding="utf-8")
-    assert "## Complete document index" in readme_text
-    assert "programme/livre-principal/introduction.md" in readme_text
     assert "## Développement" in readme_text
+    assert "BEGIN GENERATED SITEMAP" not in readme_text
 
     check_args = [
         "--manifest",

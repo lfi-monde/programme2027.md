@@ -17,4 +17,4 @@ Plans thématiques officiels associés au programme.
 ## Navigation
 
 - [Toutes les collections](../index.md)
-- [Index du corpus](../../README.md)
+- [Index du corpus](../SITEMAP.md)
