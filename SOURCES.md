@@ -4,7 +4,8 @@ This repository is a community-generated Markdown corpus of the official online
 *L’Avenir en commun* programme book and related official publications, published on
 [melenchon2027.fr](https://melenchon2027.fr/). The corpus is organised into four
 collections. The main book and the 12 admitted HTML supplementary publications are
-converted; `autour-du-programme` admits no publication in this phase. The reviewed
+converted. A fourth collection, `autour-du-programme`, is reserved but not generated
+while it has no admitted publication. The reviewed
 inventory is in [`docs/inventory.md`](docs/inventory.md). The website remains the
 authoritative source. This repository is not an official publication or an official
 transcript.
@@ -16,7 +17,7 @@ transcript.
 | `livre-principal` | *L’Avenir en commun*, the main programme book | 30 source pages converted |
 | `livrets-thematiques` | Official thematic plans | 9 publications converted (28 section files) |
 | `plans-investissement` | Official sectoral investment plans | 3 publications converted (12 section files) |
-| `autour-du-programme` | Other official programme-related material | No publication admitted in this phase |
+| `autour-du-programme` | Other official programme-related material | Reserved; not generated while empty |
 
 A supplementary publication does not amend or replace the main book. Their inventories
 were built only from official collection pages and publication URLs.

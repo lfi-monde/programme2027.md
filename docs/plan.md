@@ -96,13 +96,9 @@ The work includes a deliberate migration of the existing book from `programme/` 
     │       ├── README.md
     │       ├── index.md
     │       └── ...
-    │
-    └── autour-du-programme/
-        ├── README.md
-        └── index.md
 ```
 
-This is the target convention, not a claim that every illustrative subdirectory or publication has already been inventoried. Add only collections and documents supported by official sources.
+This is the target convention, not a claim that every illustrative subdirectory or publication has already been inventoried. Add only collections and documents supported by official sources. The `autour-du-programme` collection is reserved and is not generated while it has no admitted publication.
 
 Use readable, accent-free slugs and numeric prefixes where ordering matters. Keep exact French titles in frontmatter and headings.
 
@@ -113,9 +109,9 @@ Use readable, accent-free slugs and numeric prefixes where ordering matters. Kee
 | `livre-principal/` | The central programme book, *L'Avenir en commun* |
 | `livrets-thematiques/` | Official thematic plans |
 | `plans-investissement/` | Official sectoral investment plans |
-| `autour-du-programme/` | Other official programme-related supporting material |
+| `autour-du-programme/` | Reserved for other official programme-related supporting material; not generated while empty |
 
-`Autour du programme` is a heterogeneous collection. Its contents should be classified by document type where that helps navigation. It currently admits no publications; PDF documents are out of scope.
+`Autour du programme` is a heterogeneous collection. Its contents should be classified by document type where that helps navigation. It currently admits no publications, so it has no directory; PDF documents are out of scope.
 
 ## 4. Root README sitemap
 

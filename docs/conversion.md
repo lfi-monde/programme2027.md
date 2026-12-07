@@ -51,11 +51,10 @@ chapters of the main book, plus the generated collection and publication navigat
 - `programme/livre-principal/README.md` presents the publication and its source metadata.
 - `programme/livre-principal/index.md` lists the introduction, every part and every chapter
   in manifest order. It is generated from the manifest, not by scanning the output tree.
-- `programme/README.md` and `programme/index.md` list the four collections.
-- Every collection has a generated `README.md` and `index.md`. Empty collections state that
-  no publication has been inventoried yet.
+- `programme/README.md` and `programme/index.md` list the three active collections.
+- Every collection has a generated `README.md` and `index.md`.
 - The root `README.md` contains a generated sitemap between explicit markers. It links the
-  four collections and every content file exactly once.
+  active collections and every content file exactly once.
 - Every chapter page carries a one-line navigation at the top and bottom of its body:
   `< previous chapter · ^ part · > next chapter`, using the chapter and part titles as
   link text. The first chapter of a part has no `<` entry, the last has no `>` entry.

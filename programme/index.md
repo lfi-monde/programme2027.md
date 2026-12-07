@@ -29,9 +29,3 @@ Index des collections et publications du corpus 2027.
   - [BTP et logement](plans-investissement/btp-logement/index.md)
   - [Automobile](plans-investissement/automobile/index.md)
   - [Textile](plans-investissement/textile/index.md)
-
-## Autour du programme
-
-- [Présentation de la collection](autour-du-programme/README.md)
-- [Index de la collection](autour-du-programme/index.md)
-  - Aucune publication inventoriée.

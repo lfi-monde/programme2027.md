@@ -59,11 +59,11 @@ crawling the wider campaign site.
 | --- | ---: | --- | ---: |
 | `livrets-thematiques` | 9 | HTML | 28 |
 | `plans-investissement` | 3 | HTML | 12 |
-| `autour-du-programme` | 0 | — | 0 |
 | **total** | **12** | | **40** |
 
 The file counts are proposed section counts, not current repository files. They follow the
-source’s natural section boundaries.
+source’s natural section boundaries. `autour-du-programme` is reserved but has no admitted
+publication, so it is not included in this inventory and is not generated.
 
 ## Plans thématiques
 
@@ -99,8 +99,9 @@ commun*. Tables and lists occur in the source and must be preserved.
 
 ## Autour du programme
 
-No publication is admitted to `autour-du-programme` in this phase. The collection keeps
-its generated README and index but contains no content files.
+The collection is reserved for other official programme-related material but is not
+materialised while it has no admitted publication: no directory, README or index is
+generated. Add the collection definition back only when a first publication is admitted.
 
 - The two “Autour du programme” documents are PDFs. PDF is out of scope, so they are not
   fetched, extracted or converted.
@@ -146,8 +147,9 @@ Decided on 2026-12-07:
 4. The programmatic auditions page is excluded from this phase.
 5. The contributions synthesis is excluded from this phase.
 6. PDF documents are out of scope; no PDF fetching, extraction or conversion is supported.
-7. No publication is admitted to `autour-du-programme` in this phase.
+7. The `autour-du-programme` collection is reserved and not generated until it has an
+   admitted publication.
 8. The proposed publication IDs and output directories are accepted as listed above.
 
-The next step is to add the 12 admitted publications and their 40 section records to
-`manifest.json`, then extend the conversion pipeline for `<article>` pages.
+The 12 admitted publications and their 40 section records are now in `manifest.json`, and
+the conversion pipeline handles `<article>` sections.

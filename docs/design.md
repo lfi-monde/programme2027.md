@@ -24,7 +24,7 @@ The repository contains four collections. They are separate document collections
 | `livre-principal` | *L'Avenir en commun*, the main programme book | Primary source for the programme's formal structure and commitments |
 | `livrets-thematiques` | Official thematic plans | Additional detail and policy development on particular subjects |
 | `plans-investissement` | Official sectoral investment plans | Sector-specific production, investment and implementation detail |
-| `autour-du-programme` | Reserved for other official programme-related material; no publication is currently admitted | Supporting context; interpret according to the type and provenance of each document |
+| `autour-du-programme` | Reserved for other official programme-related material; no publication is currently admitted | Reserved; the directory is not generated while empty |
 
 A supplementary publication does not silently amend or replace the main book. If sources differ, preserve each source faithfully and make the discrepancy visible. Do not reconcile them by rewriting either source.
 
@@ -89,13 +89,12 @@ Do not crawl the entire campaign site indiscriminately. Record the inclusion rat
     │       ├── README.md
     │       ├── index.md
     │       └── ...
-    │
-    └── autour-du-programme/
-        ├── README.md
-        └── index.md
 ```
 
-The `autour-du-programme` collection currently admits no publications. PDF documents are out of scope. Do not add contributions, auditions or coalition pages unless a later decision explicitly admits them.
+The `autour-du-programme` collection is reserved but is not generated while it has no
+admitted publication: no directory, README or index is created. PDF documents are out of
+scope. Do not add contributions, auditions or coalition pages unless a later decision
+explicitly admits them.
 
 Use stable, readable, accent-free slugs. Use numeric prefixes where ordering matters. Keep exact source titles in headings and metadata.
 

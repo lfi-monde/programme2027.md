@@ -110,7 +110,6 @@ def test_build_manifest_paths_ids_and_order() -> None:
         "livre-principal",
         "livrets-thematiques",
         "plans-investissement",
-        "autour-du-programme",
     ]
     assert manifest["publications"][0]["id"] == "lfi-2027-book"
     assert manifest["publications"][0]["collection_id"] == "livre-principal"
@@ -168,26 +167,28 @@ def test_validate_manifest_flags_duplicate_ids() -> None:
 def test_validate_manifest_allows_sections_from_one_source_url() -> None:
     manifest = build_manifest()
     publication = {
-        "id": "lfi-2027-contributions",
-        "collection_id": "autour-du-programme",
-        "title": "Synthèse des contributions",
-        "source_url": "https://melenchon2027.fr/programme/synthese-des-contributions/",
+        "id": "lfi-2027-thematic-test",
+        "collection_id": "livrets-thematiques",
+        "title": "Plan thématique de test",
+        "source_url": "https://melenchon2027.fr/programme/plans-thematiques/test/",
         "source_format": "html",
-        "document_type": "contributions_summary",
-        "output_path": "programme/autour-du-programme/synthese-des-contributions",
-        "order": 1,
+        "document_type": "thematic_plan",
+        "output_path": "programme/livrets-thematiques/test",
+        "order": 2,
     }
     manifest["publications"].append(publication)
     for number in (1, 2):
         manifest["pages"].append(
             {
-                "id": f"lfi-2027-contributions-section-{number:02d}",
+                "id": f"lfi-2027-thematic-test-section-{number:02d}",
                 "kind": "section",
-                "content_type": "supporting_document_section",
+                "content_type": "thematic_plan_section",
                 "title": f"Section {number}",
-                "collection_id": "autour-du-programme",
+                "document": publication["title"],
+                "collection_id": "livrets-thematiques",
                 "publication_id": publication["id"],
                 "canonical_url": publication["source_url"],
+                "section_number": number,
                 "output_path": (
                     f'{publication["output_path"]}/{number:02d}-section.md'
                 ),

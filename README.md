@@ -4,9 +4,10 @@ A source-faithful Markdown corpus of the official LFI 2027 programme and related
 publications, starting with the *L’Avenir en commun* programme book published at
 [melenchon2027.fr](https://melenchon2027.fr/).
 
-The repository is organised into four collections under `programme/`. The main book and
-the 12 admitted HTML supplementary publications are converted. PDF documents are out of
-scope, and `autour-du-programme` admits no publication in this phase.
+The repository is organised into three active collections under `programme/`. A fourth
+collection, `autour-du-programme`, is reserved for other official material and is created
+only when a first publication is admitted. The main book and the 12 admitted HTML
+supplementary publications are converted; PDF documents are out of scope.
 
 <!-- BEGIN GENERATED SITEMAP -->
 ## Collections
@@ -14,7 +15,6 @@ scope, and `autour-du-programme` admits no publication in this phase.
 - [Livre principal](programme/livre-principal/README.md) · [index](programme/livre-principal/index.md) — Le livre-programme officiel L’Avenir en commun.
 - [Plans thématiques](programme/livrets-thematiques/README.md) · [index](programme/livrets-thematiques/index.md) — Plans thématiques officiels associés au programme.
 - [Plans d’investissement](programme/plans-investissement/README.md) · [index](programme/plans-investissement/index.md) — Plans d’investissement sectoriels officiels.
-- [Autour du programme](programme/autour-du-programme/README.md) · [index](programme/autour-du-programme/index.md) — Autres documents officiels liés au programme ; aucune publication admise à ce stade.
 
 ## Complete document index
 
@@ -156,10 +156,6 @@ scope, and `autour-du-programme` admits no publication in this phase.
 - [Les besoins productifs auxquels nous devons répondre et les objectifs associés](programme/plans-investissement/textile/02-les-besoins-productifs-auxquels-nous-devons-repondre-et-les-objectifs-associes.md)
 - [Les investissements à réaliser pour répondre aux besoins](programme/plans-investissement/textile/03-les-investissements-a-realiser-pour-repondre-aux-besoins.md)
 - [Principales mesures de l’Avenir en commun en lien avec ce plan d’investissement productif](programme/plans-investissement/textile/04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md)
-
-### Autour du programme
-
-_No publications inventoried yet._
 <!-- END GENERATED SITEMAP -->
 
 An agent skill for this corpus lives at
@@ -267,9 +263,6 @@ programme/
 ├── plans-investissement/
 │   ├── README.md
 │   └── index.md
-└── autour-du-programme/
-    ├── README.md
-    └── index.md
 ```
 
 The generated navigation is derived from `manifest.json`; the root `README.md` sitemap is

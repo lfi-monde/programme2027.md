@@ -76,14 +76,6 @@ COLLECTIONS = (
         "output_path": "programme/plans-investissement",
         "order": 3,
     },
-    {
-        "id": "autour-du-programme",
-        "title": "Autour du programme",
-        "description": "Autres documents officiels liés au programme ; aucune publication admise à ce stade.",
-        "collection_type": "supporting_material",
-        "output_path": "programme/autour-du-programme",
-        "order": 4,
-    },
 )
 
 MAIN_PUBLICATION = {

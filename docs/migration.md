@@ -59,8 +59,9 @@ it was not moved.
 ## Manifest migration
 
 - `schema_version` changed from `1` to `2`.
-- Added `collections`: `livre-principal`, `livrets-thematiques`, `plans-investissement`,
-  `autour-du-programme`.
+- Added `collections`: `livre-principal`, `livrets-thematiques`, `plans-investissement`.
+  `autour-du-programme` was initially listed but removed while it had no admitted
+  publication; it is added back only when one is admitted.
 - Added `publications`: `lfi-2027-book` in `livre-principal`.
 - Every page gained `collection_id`, `publication_id` and `content_type`.
 - Existing page IDs and canonical URLs were preserved.
