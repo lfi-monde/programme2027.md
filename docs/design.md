@@ -1,85 +1,177 @@
-# Design: LFI 2027 Programme Markdown Index
+# Design: LFI 2027 Programme and Publications Markdown Corpus
 
 ## 1. Design goals
 
-This project is a source-faithful Markdown edition of the official LFI 2027 programme book.
+This repository is a source-faithful Markdown corpus of the official LFI 2027 programme and selected official publications associated with it.
 
 The design prioritises:
 
-1. **Fidelity:** preserve the original French text and document structure.
-2. **Traceability:** every converted page identifies its official source URL.
-3. **Navigability:** a person or agent can browse from the repository root to any chapter.
-4. **Reproducibility:** the same source content produces the same Markdown output.
-5. **Simplicity:** Markdown files and Git are the storage and distribution mechanism; no database or service is required.
+1. **Fidelity:** preserve the original French text and source document structure.
+2. **Traceability:** every content file identifies its official source.
+3. **Navigability:** the root README acts as a complete sitemap, with navigation at collection and publication level.
+4. **Stable identity:** documents and sections retain stable IDs when paths or titles change.
+5. **Reproducibility:** the existing update pipeline generates deterministic Markdown and indexes.
+6. **Simplicity:** Markdown, Git, the existing Python tooling and Nix workflow remain the storage and operating model.
 
-This is a conversion and indexing project, not an interpretation of the programme.
+This is a conversion, organisation and indexing project. It does not interpret, evaluate or rewrite the programme.
 
-## 2. Source-of-truth policy
+## 2. Corpus model and source authority
 
-Use the following source hierarchy:
+The repository contains four collections. They are separate document collections, not four interchangeable sources of policy authority.
 
-| Source | Role | Authority |
+| Collection | Contents | How to use it |
 |---|---|---|
-| Individual official book page | Original page content | Canonical content |
-| Official book table of contents | Titles, hierarchy, reading order | Canonical structure |
-| Official `llms.txt` | URL discovery and supplementary descriptions | Discovery only |
+| `livre-principal` | *L'Avenir en commun*, the main programme book | Primary source for the programme's formal structure and commitments |
+| `livrets-thematiques` | Official thematic booklets | Additional detail and policy development on particular subjects |
+| `plans-investissement` | Official sectoral investment plans | Sector-specific production, investment and implementation detail |
+| `autour-du-programme` | Other official programme-related material, such as contributions, hearings or comparisons where admitted | Supporting context; interpret according to the type and provenance of each document |
 
-If the LLM index and table of contents disagree, prefer the current official table of contents for book structure. If a page's content or edition information is internally inconsistent, preserve the source wording and document the discrepancy; do not silently correct it.
+A supplementary publication does not silently amend or replace the main book. If sources differ, preserve each source faithfully and make the discrepancy visible. Do not reconcile them by rewriting either source.
 
-Do not combine the book with other campaign website content. Supplementary policy plans, investment plans, news articles, and other documents belong in a later, separately scoped collection.
+### Source discovery and authority
+
+For the main book:
+
+| Source | Role |
+|---|---|
+| Individual official book page | Canonical content |
+| Official book table of contents | Canonical titles, hierarchy and reading order |
+| Official `llms.txt` | URL discovery only |
+
+For supplementary collections, use official collection landing pages/indexes to discover candidate documents, and the individual official publication page or file as the canonical content source. `llms.txt` is a discovery aid, not proof that every listed URL belongs in this corpus.
+
+Do not crawl the entire campaign site indiscriminately. Record the inclusion rationale and document type for material admitted to `autour-du-programme`.
 
 ## 3. Repository layout
 
-Use this initial layout:
-
 ```text
-lfi-programme/
-├── README.md
-├── SOURCES.md
-├── pyproject.toml
-├── .gitignore
-│
-├── programme/
-│   ├── index.md
-│   ├── introduction.md
-│   │
-│   ├── 01-<part-slug>/
-│   │   ├── index.md
-│   │   ├── 01-<chapter-slug>.md
-│   │   └── ...
-│   ├── 02-<part-slug>/
+/
+├── README.md                         # Project overview + generated master sitemap
+├── SOURCES.md                         # Source inventory, provenance and discrepancies
+├── manifest.json                      # Single corpus manifest
+├── docs/
+│   ├── design.md
+│   ├── plan.md
 │   └── ...
-│
-└── tools/
-    ├── __init__.py
-    ├── discover.py
-    ├── fetch.py
-    ├── convert.py
-    ├── generate.py
-    ├── validate.py
-    └── update.py
+├── .agents/
+│   └── skills/
+│       └── programme-2027/
+│           └── SKILL.md
+├── tools/
+├── tests/
+└── programme/
+    ├── README.md
+    ├── index.md
+    │
+    ├── livre-principal/
+    │   ├── README.md
+    │   ├── index.md
+    │   ├── introduction.md
+    │   ├── partie-01/
+    │   │   ├── README.md
+    │   │   ├── index.md
+    │   │   └── chapitre-01.md
+    │   └── ...
+    │
+    ├── livrets-thematiques/
+    │   ├── README.md
+    │   ├── index.md
+    │   └── <publication-slug>/
+    │       ├── README.md
+    │       ├── index.md
+    │       ├── 01-<section-slug>.md
+    │       └── ...
+    │
+    ├── plans-investissement/
+    │   ├── README.md
+    │   ├── index.md
+    │   └── <publication-slug>/
+    │       ├── README.md
+    │       ├── index.md
+    │       └── ...
+    │
+    └── autour-du-programme/
+        ├── README.md
+        ├── index.md
+        ├── synthese-des-contributions/
+        ├── auditions-programmatiques/
+        ├── comparateurs/
+        └── ...
 ```
 
-The directory names should use stable numeric prefixes for ordering and readable, accent-free slugs. Human-readable French titles remain in Markdown headings and metadata. Do not put all chapters in one flat directory.
+The illustrative subdirectories under `autour-du-programme/` are document-type groupings, not a claim that all such material has been inventoried. Add only source-backed content. If another type is admitted, give it a clear type and place it in the appropriate collection.
 
-### Directory responsibilities
+Use stable, readable, accent-free slugs. Use numeric prefixes where ordering matters. Keep exact source titles in headings and metadata.
 
-- Root `README.md`: what the repository is, what it includes, source provenance, limitations, and how to update it.
-- `SOURCES.md`: inventory of official source pages, source URLs, retrieval dates, and known discrepancies.
-- `programme/index.md`: explains the scope of the programme directory and links to the
-  introduction, all six parts, and every chapter (nested under its part).
-- Part `index.md`: describes the scope of the part using only source-derived information;
-  avoid adding an interpretive summary, then lists its chapters.
-- Chapter Markdown: one source page per file, converted without rewriting.
+## 4. Navigation architecture
 
-A generated part page is explanatory navigation metadata, not a substitute for the source
-text. Keep it concise.
+Navigation has four levels:
 
-## 4. Markdown page format
+1. **Root `README.md`:** project landing page and master sitemap.
+2. **Collection `README.md` and `index.md`:** explain the collection and list its publications.
+3. **Publication `README.md` and `index.md`:** identify the source publication and list its sections in source order.
+4. **Content Markdown files:** hold the converted source text.
 
-Each converted page should begin with YAML frontmatter followed by the original title and content.
+### Root README
 
-Example:
+The root README is both a human-friendly entry point and the exhaustive sitemap.
+
+It must include:
+
+- A short project description and provenance statement.
+- Prominent top-level links to the four collection landing pages.
+- A complete document list, grouped by collection and publication, with direct links to every content file.
+- Links to `SOURCES.md`, project documentation and the Agent Skill.
+- Existing setup, update and test instructions that remain valid.
+
+The complete list is generated from `manifest.json`; it is not maintained by hand.
+
+To preserve existing hand-written README content, the generator should update a delimited section rather than rewrite the entire file:
+
+```markdown
+<!-- BEGIN GENERATED SITEMAP -->
+...
+<!-- END GENERATED SITEMAP -->
+```
+
+The generated section should contain both the top-level collection links and the exhaustive nested lists. The text outside the markers remains hand-maintained. If the markers are absent, the generator should fail with an actionable message rather than silently replacing the README.
+
+### Collection and publication navigation
+
+Each collection has a concise README and generated index. Each publication has a README identifying its title, collection, official source URL and available source metadata, plus an index of its sections.
+
+Indexes are navigation, not summaries. Any descriptive text must be source-derived and clearly distinguish navigation metadata from source content.
+
+Generate all navigation from the manifest in source order. Do not discover corpus structure by scanning arbitrary output filenames.
+
+## 5. Publication and content-file granularity
+
+A publication is the parent source document. Its Markdown representation may consist of one file or several section files.
+
+### When to split
+
+Split a thematic booklet or investment plan when its source has meaningful chapters or major sections. Use the source's own hierarchy and ordering.
+
+- One publication = one directory.
+- One natural chapter or substantial section = one Markdown file.
+- Preserve section titles, heading hierarchy and sequence.
+- Use numeric filename prefixes for deterministic ordering.
+- Record source anchors or page references when they are available and useful.
+- Keep a publication-level README and index.
+
+Do not split by arbitrary length, page count or paragraph count. Do not invent section titles or boundaries. A short publication or a source with no meaningful internal structure should remain one content file.
+
+The existing main book retains its current page granularity: the existing introduction and chapter pages are moved, not arbitrarily repartitioned.
+
+### Multiple files from one source
+
+A single HTML page or PDF may produce multiple Markdown section files. This is valid. Each section must identify its parent publication and source URL, and should record an anchor, heading path or page range when available. The validator must not assume every content file has a globally unique source URL.
+
+## 6. Content-file metadata
+
+Use YAML frontmatter on converted source files. Preserve existing fields where possible and add only metadata supported by the source or manifest.
+
+Example for an existing main-book chapter:
 
 ```yaml
 ---
@@ -91,6 +183,7 @@ content_type: "programme_chapter"
 language: "fr"
 part_number: 1
 chapter_number: 1
+collection_id: "livre-principal"
 source_url: "https://melenchon2027.fr/programme/livre/..."
 retrieved_at: "YYYY-MM-DD"
 conversion:
@@ -99,216 +192,237 @@ conversion:
 ---
 ```
 
-For the introduction, use `content_type: programme_introduction`, omit part and chapter numbers, and give it its own stable ID.
+Example for a section of a thematic publication:
+
+```yaml
+---
+id: lfi-2027-thematic-health-section-01
+title: "Titre exact de la section"
+publication_id: "lfi-2027-thematic-health"
+collection_id: "livrets-thematiques"
+content_type: "thematic_booklet_section"
+language: "fr"
+source_url: "https://melenchon2027.fr/programme/plans-thematiques/sante/"
+source_anchor: "an-anchor-if-present"
+section_order: 1
+retrieved_at: "YYYY-MM-DD"
+conversion:
+  method: "html-to-markdown"
+  reviewed: false
+---
+```
+
+The examples are illustrative. Do not invent `source_anchor`, page numbers, publication dates or other fields when the source does not provide them.
 
 Rules:
 
-- IDs are stable and derived from document position, not from mutable titles.
-- Preserve the exact title as published.
-- Keep the canonical source URL.
-- `retrieved_at` is the date the page was fetched, not the publication date.
-- Do not invent publication dates or page numbers.
-- `reviewed: false` until a human has checked the converted page against the source.
-- Do not add unsupported metadata fields merely to make the schema look complete.
+- Preserve all existing main-book IDs.
+- IDs are stable and must not be derived solely from mutable titles or filenames.
+- `retrieved_at` means retrieval date, not publication date.
+- `reviewed` remains false until a human has checked the conversion.
+- Keep canonical source URLs.
+- If the source redirects, retain the canonical URL and record the final retrieval URL separately where the existing metadata model supports it.
+- Do not claim that the Markdown conversion is an official publication or official transcript.
 
-## 5. HTML extraction and Markdown conversion
+## 7. Manifest and data model
 
-### 5.1 Fetching
+Maintain one machine-readable `manifest.json` for the whole corpus. The current repository uses schema version 1 with a `pages` array. Extend this model deliberately, with a new schema version, rather than introducing per-collection manifests.
 
-- Fetch pages over HTTPS.
-- Use a clear, descriptive User-Agent.
-- Set reasonable timeouts and retry transient failures with bounded retries.
-- Respect site access rules and avoid aggressive concurrency.
-- Follow redirects, but record the final URL and retain the canonical URL separately if they differ.
-- Cache raw HTML locally during development.
-- Record HTTP status, retrieval timestamp, final URL, and relevant response metadata.
+The logical model has three levels:
 
-### 5.2 Content extraction
+- **Collection:** one of the four repository collections.
+- **Publication:** a source document belonging to one collection.
+- **Page/content file:** a Markdown file representing a source page, chapter or section.
 
-Prefer the site's semantic article/main container. Inspect the actual HTML before selecting CSS selectors.
+A possible top-level shape is:
 
-Remove only page chrome that is clearly not part of the book:
-
-- Site header and navigation.
-- Breadcrumbs if they are navigational rather than book content.
-- Sidebars and unrelated widgets.
-- Cookie notices.
-- Footer and global site links.
-- Repeated share buttons or social widgets.
-
-Do not remove elements simply because they look visually unusual. Check whether they contain actual programme text, footnotes, captions, source references, or meaningful tables.
-
-If a page's main content cannot be identified confidently, fail that page with a useful diagnostic rather than converting the entire page.
-
-### 5.3 Markdown conversion
-
-Preserve:
-
-- Heading hierarchy.
-- Paragraph order and wording.
-- Ordered and unordered lists.
-- Bold and italic emphasis where semantically meaningful.
-- Links and their destinations.
-- Tables when present and meaningful.
-- Footnotes, captions, and substantive notes.
-- Accents, apostrophes, French quotation marks, and punctuation.
-
-Do not:
-
-- Summarise, paraphrase, translate, or simplify.
-- Correct grammar or political wording.
-- Invent headings.
-- Reorder content.
-- Replace links with unlinked plain text when the destination is useful.
-- Treat navigation text as book content.
-
-Use a deterministic converter configuration. Avoid LLM-based conversion.
-
-## 6. Navigation and directory descriptions
-
-Generate navigation from the source manifest, not by scanning arbitrary output filenames.
-
-The root and part indexes should:
-
-- Preserve the original book order.
-- Use exact French titles.
-- Link to local Markdown paths.
-- Avoid duplicating chapter content.
-- Be regenerated deterministically.
-
-Each part index should contain:
-
-1. Exact part title.
-2. A short description based on the official part introduction or source headings, where available.
-3. A list of chapters.
-4. A note that chapter text is transcribed from the official online book.
-5. Links to the programme index and relevant source pages.
-
-Do not generate speculative thematic taxonomies in this phase.
-
-## 7. Source manifest and internal data model
-
-Maintain one machine-readable manifest as the source for generation. JSON or YAML is acceptable; choose one and document it. A suggested logical record:
-
-```yaml
-- id: lfi-2027-book-part-01-chapter-01
-  title: "Titre exact"
-  kind: chapter
-  part_number: 1
-  chapter_number: 1
-  canonical_url: "https://melenchon2027.fr/..."
-  output_path: "programme/01-part-slug/01-chapter-slug.md"
-  order: 1
+```json
+{
+  "schema_version": 2,
+  "collections": [],
+  "publications": [],
+  "pages": []
+}
 ```
 
-The manifest should be derived from and checked against the official table of contents. It should not be a hand-maintained second source of truth for content.
+The exact fields should fit the current code. At minimum:
 
-Keep source discovery separate from content extraction. A URL appearing in `llms.txt` is not automatically a valid book entry.
+**Collection**
+- stable ID
+- title
+- collection type
+- output directory
+- order
 
-## 8. Suggested Python components
+**Publication**
+- stable ID
+- collection ID
+- exact title
+- canonical source URL
+- source format, when known
+- output directory
+- document type
+- source order
+- optional publication metadata supported by the source
 
-Use a small set of focused modules:
+**Page/content file**
+- stable ID
+- publication ID, where applicable
+- collection ID
+- exact title
+- content type
+- canonical source URL
+- output path
+- source order
+- optional source anchor, heading path or page range
 
-- `discover.py`
-  - Fetch and parse `llms.txt`.
-  - Fetch and parse the official table of contents.
-  - Build and validate the programme page manifest.
-- `fetch.py`
-  - Download source HTML.
-  - Handle timeouts, retries, redirects, caching, and fetch metadata.
-- `convert.py`
-  - Extract the main content container.
-  - Convert the extracted HTML fragment to Markdown.
-  - Add frontmatter.
-- `generate.py`
-  - Generate part indexes and part pages.
-- `validate.py`
-  - Check manifest/output coverage, metadata, links, order, and suspicious extraction results.
-- `update.py`
-  - Orchestrate the update pipeline and produce a human-readable report.
+Existing book records and IDs must be preserved. Their output paths change to `programme/livre-principal/...`; do not create new IDs just because of the migration.
 
-Potential dependencies:
+The manifest is the source for repository structure and navigation, not a second store of document text. Source discovery should remain separate from content extraction.
 
-- `httpx` for HTTP.
-- `beautifulsoup4` for HTML parsing.
-- `markdownify` for HTML fragment conversion.
-- `PyYAML` for YAML.
-- `typer` only if a useful CLI warrants it.
+Validation should enforce unique IDs and output paths. Do not enforce global uniqueness of source URLs because several section files may come from one publication URL.
 
-Keep dependencies minimal. Do not introduce a database, browser automation, framework, or LLM SDK unless a demonstrated technical requirement makes it necessary.
+## 8. Fetching, extraction and conversion
 
-## 9. Determinism and change detection
+Reuse the existing fetch and HTML conversion pipeline where possible.
 
-The update process should be idempotent.
+### HTML sources
 
-- Normalise line endings.
-- Use stable frontmatter key ordering.
-- Use deterministic file naming and index ordering.
-- Avoid embedding volatile values such as the current time in generated content where they cause meaningless diffs.
-- Store retrieval timestamps only where useful; if they change on every run, separate fetch metadata from content files or update them only when the source content changes.
-- Compare normalized extracted content or a content hash to detect actual source changes.
-- Do not rewrite unchanged Markdown files.
+- Fetch over HTTPS with a descriptive User-Agent.
+- Use bounded timeouts and retries; avoid aggressive concurrency.
+- Follow redirects and record relevant retrieval metadata.
+- Cache raw source material locally so converter changes can be tested without refetching.
+- Prefer semantic article/main containers after inspecting actual HTML.
+- Remove only clearly unrelated site chrome.
+- Preserve meaningful footnotes, captions, references, tables and links.
+- Fail a page with a useful diagnostic if the main content cannot be identified confidently.
 
-When a source page changes, report the affected page and let Git show the textual diff. Do not silently overwrite a manually reviewed correction without making the change visible.
+Use deterministic HTML-to-Markdown conversion. Do not use an LLM to rewrite or convert source content.
 
-## 10. Validation and quality gates
+### PDF and other formats
 
-The pipeline should fail or clearly report:
+Some supplementary publications may not be HTML. Do not work on them, issue a warning.
 
-- A table-of-contents entry with no URL.
-- A URL with no corresponding output page.
-- Duplicate source URLs or duplicate stable IDs.
-- Missing or invalid frontmatter.
-- Broken local navigation links.
-- Empty or suspiciously short extracted content.
-- Missing expected title or heading structure.
-- Extraction containing obvious site navigation or footer text.
-- Unexpected redirects or HTTP errors.
-- Material differences between source text and normalized Markdown text.
+## 9. Generation and determinism
 
-A successful HTTP response is not proof of a successful extraction.
+The existing update pipeline remains the orchestration entry point. Extend its generation stage to create:
 
-Validation should distinguish errors from warnings. For example, a missing page is an error; an unusual table conversion may be a warning requiring manual review.
+- Root README sitemap section.
+- `programme/README.md` and `programme/index.md`.
+- Collection READMEs and indexes.
+- Publication READMEs and indexes.
+- Converted content files.
 
-## 11. Source fidelity and review
+Generation must be deterministic:
 
-The original website remains the authoritative source. The Markdown is a derived representation.
+- Stable frontmatter key order.
+- Stable collection, publication and section order.
+- Normalised line endings.
+- Stable file naming.
+- No volatile timestamps in generated navigation.
+- Do not rewrite unchanged files.
+- Do not change reviewed content silently when the source changes.
 
-For every page:
+A source change should be reported with the affected publication/section and remain visible in Git diff. Preserve the existing review/change-gate workflow.
 
-- Keep the canonical URL.
-- Preserve the page's exact substantive wording.
-- Mark generated conversion as not human-reviewed until checked.
-- Retain raw HTML in a local development cache, not necessarily in Git.
-- Make corrections to the converter rather than hand-editing generated Markdown whenever possible.
-- If a manual correction is unavoidable, document it and ensure the next update does not erase it silently.
+## 10. Source documentation
 
-Do not claim that the Markdown is an official publication or an official transcript. Describe it as a community-generated conversion of the official online book.
+`SOURCES.md` records the corpus provenance and inventory. It should distinguish:
 
-## 12. Future extensions (explicitly out of scope)
+- Main programme book pages.
+- Thematic booklets.
+- Investment plans.
+- Supporting material under `autour-du-programme`.
 
-The structure should leave room for future collections, but do not implement them now:
+For each publication/page, record the official title, canonical URL, source format and retrieval information where available. Record known discrepancies, redirects, unavailable sources and conversion limitations.
 
-- Official thematic plans and investment plans.
-- Individual measure extraction.
-- Thematic cross-reference indexes.
-- Public statements, speeches, interviews, and transcripts.
-- Parliamentary records and votes.
-- Chronologies and position evolution.
-- Agent Skill packaging.
-- Full-text, BM25, or semantic retrieval.
+Do not add unsupported publication dates, authors, page counts or source claims.
 
-Keep future material in separate collections with separate source policies. Do not mix it into the book conversion.
+## 11. Agent Skill behaviour
 
-## 13. Design acceptance criteria
+The existing Agent Skill should be extended, not replaced.
 
-The design is correctly implemented when:
+It should:
 
-- A reader can navigate the entire book from the programme index.
-- Every chapter maps to exactly one official source page.
-- Every chapter has a stable ID and canonical URL.
-- Converted content preserves the source wording and hierarchy.
-- The generator is repeatable and produces clean Git diffs.
-- The validator identifies missing pages and extraction failures.
-- The project works offline after source pages have been fetched, for browsing and validation.
-- No external LLM, vector database, or hosted service is required.
+- Search the relevant collection and its generated indexes before answering.
+- Treat `livre-principal` as the central source for formal programme commitments.
+- Use thematic booklets and investment plans for additional detail, while identifying which publication supports each claim.
+- Treat `autour-du-programme` according to each document's provenance and type; contributions or comparisons must not be represented automatically as official programme commitments.
+- Open the exact Markdown file and relevant section before quoting or making a source-specific claim.
+- Cite the publication title, section/chapter, local file path and official source URL.
+- Distinguish verbatim quotation from paraphrase.
+- Surface contradictions between sources instead of silently resolving them.
+- Never invent a position, quotation, page number or publication date.
+
+The skill should describe the expanded corpus as the LFI 2027 programme and related official publications, not just the main book.
+
+## 12. Validation and quality gates
+
+### Manifest integrity
+
+- Every collection, publication and content file has a unique stable ID.
+- Every publication references an existing collection.
+- Every content file references a valid collection and, where applicable, publication.
+- Output paths are unique and remain within the repository.
+- Required titles, source URLs and output paths are present.
+- Ordering is explicit and deterministic.
+- Multiple section files may share one source URL.
+
+### Migration integrity
+
+- Every existing main-book ID remains present.
+- Every former book output path maps to exactly one new `programme/livre-principal/` path.
+- No old main-book path remains in active links, tests, docs, generated files or skill instructions.
+- No duplicate legacy copy remains after migration.
+
+### Navigation integrity
+
+- Every root README sitemap link resolves.
+- All four collection links are present.
+- Every publication and content file appears in the appropriate complete list.
+- Collection and publication indexes link to all children in source order.
+- All relative Markdown links resolve.
+- Generated navigation is reproducible.
+
+### Content integrity
+
+- Valid frontmatter and source URL.
+- Exact source title and expected heading hierarchy.
+- No empty or suspiciously short output.
+- No obvious site navigation, footer or cookie-banner text.
+- Meaningful tables, lists, footnotes, captions, references and links are retained.
+- Recorded anchors/page references correspond to the source.
+- Conversion differences are reported for review.
+
+Distinguish errors from warnings. Missing files, duplicate IDs and broken local links are errors. Unusual table conversion or uncertain OCR may be warnings requiring human review.
+
+## 13. Existing tools and operating model
+
+Keep the existing Python tooling, tests and Nix development environment. Extend rather than replace them without a clear reason.
+
+The repository currently documents:
+
+- `python -m tools.update`
+- `python -m tools.update --offline`
+- `python -m tools.update --check`
+- `python -m tools.update --refresh`
+- `nix run .#tests`
+
+Verify the actual implementation and flags before changing documentation. Preserve the existing local cache and offline workflow.
+
+No database, hosted service, external LLM API or vector index is required.
+
+## 14. Design acceptance criteria
+
+The design is implemented correctly when:
+
+- The four collections have clear, distinct roles under `programme/`.
+- The existing book is migrated to `programme/livre-principal/` with its IDs and source text preserved.
+- Publications are represented as coherent parent documents, with natural section-level files where appropriate.
+- The root README contains top-level collection links and a complete, generated list of publications and content files.
+- Collection and publication navigation is generated from the single manifest.
+- Every content file is traceable to an official source.
+- The Agent Skill distinguishes the evidential roles of the collections and cites exact files and sources.
+- The update process is deterministic, idempotent and reviewable.
+- Validation catches missing content, broken navigation and migration omissions.
+- The corpus remains useful without an AI agent, database or hosted service.
