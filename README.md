@@ -6,6 +6,10 @@ published at [melenchon2027.fr](https://melenchon2027.fr/).
 The repository contains the introduction, all six parts, all 23 chapters, and generated
 navigation. Start at [`programme/index.md`](programme/index.md).
 
+An agent skill for this corpus lives at
+[`.agents/skills/programme-2027/SKILL.md`](.agents/skills/programme-2027/SKILL.md): it
+tells any agent where to look and how to cite a part or chapter without hallucination.
+
 ## Development environment
 
 The project requires Nix with flakes enabled. The dev shell provides Python, HTTP and HTML
