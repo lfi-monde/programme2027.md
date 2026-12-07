@@ -9,6 +9,8 @@ Evolve the existing repository into a source-faithful, navigable Markdown corpus
 3. Official investment plans.
 4. Other official material directly related to the programme, collected under **Autour du programme**.
 
+PDF documents are out of scope; the corpus covers HTML sources only.
+
 The repository remains a Markdown-first archive and index. Its purpose is to make the original documents easy to browse, search, cite and use as source material. It is not an interpretation or rewriting of the programme.
 
 The work includes a deliberate migration of the existing book from `programme/` into `programme/livre-principal/`, and a generated root `README.md` that acts as the complete repository sitemap.
@@ -97,9 +99,7 @@ The work includes a deliberate migration of the existing book from `programme/` 
     │
     └── autour-du-programme/
         ├── README.md
-        ├── index.md
-        ├── pole-public-bancaire/
-        └── comptes-publics/
+        └── index.md
 ```
 
 This is the target convention, not a claim that every illustrative subdirectory or publication has already been inventoried. Add only collections and documents supported by official sources.
@@ -115,7 +115,7 @@ Use readable, accent-free slugs and numeric prefixes where ordering matters. Kee
 | `plans-investissement/` | Official sectoral investment plans |
 | `autour-du-programme/` | Other official programme-related supporting material |
 
-`Autour du programme` is a heterogeneous collection. Its contents should be classified by document type where that helps navigation. The current inventory admits only the two supporting PDFs; do not imply that they have the same status as formal programme commitments.
+`Autour du programme` is a heterogeneous collection. Its contents should be classified by document type where that helps navigation. It currently admits no publications; PDF documents are out of scope.
 
 ## 4. Root README sitemap
 
@@ -242,14 +242,15 @@ Before conversion, produce a reviewable inventory for each supplementary collect
 
 ### Milestone 5 — Convert supplementary publications
 
-1. Inspect the source format for each publication (HTML, PDF or other).
+1. Inspect the HTML source for each publication.
 2. Reuse the current HTML conversion pipeline where appropriate.
-3. Add a PDF extraction path only where needed; preserve page references when available and useful.
-4. Identify natural chapter/section boundaries from the source.
-5. Split only at those boundaries.
-6. Preserve exact wording, heading order, tables, lists, links, notes and references.
-7. Generate publication landing pages and section indexes.
-8. Mark conversions as unreviewed until checked.
+3. Identify natural chapter/section boundaries from the source.
+4. Split only at those boundaries.
+5. Preserve exact wording, heading order, tables, lists, links, notes and references.
+6. Generate publication landing pages and section indexes.
+7. Mark conversions as unreviewed until checked.
+
+PDF documents are out of scope. Do not add a PDF extraction path or PDF dependency.
 
 **Exit criteria:** each inventoried publication has a traceable Markdown representation, with sensible section granularity and no unexplained extraction loss.
 

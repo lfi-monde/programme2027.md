@@ -1,6 +1,6 @@
 # Index — Autour du programme
 
-Autres documents officiels liés au programme.
+Autres documents officiels liés au programme ; aucune publication admise à ce stade.
 
 ## Publications
 

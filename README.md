@@ -5,8 +5,8 @@ publications, starting with the *L’Avenir en commun* programme book published 
 [melenchon2027.fr](https://melenchon2027.fr/).
 
 The repository is organised into four collections under `programme/`. Only the main book
-currently contains converted content; the supplementary publications are inventoried and
-await conversion.
+currently contains converted content; the HTML supplementary publications are inventoried
+and await conversion. PDF documents are out of scope.
 
 <!-- BEGIN GENERATED SITEMAP -->
 ## Collections
@@ -14,7 +14,7 @@ await conversion.
 - [Livre principal](programme/livre-principal/README.md) · [index](programme/livre-principal/index.md) — Le livre-programme officiel L’Avenir en commun.
 - [Plans thématiques](programme/livrets-thematiques/README.md) · [index](programme/livrets-thematiques/index.md) — Plans thématiques officiels associés au programme.
 - [Plans d’investissement](programme/plans-investissement/README.md) · [index](programme/plans-investissement/index.md) — Plans d’investissement sectoriels officiels.
-- [Autour du programme](programme/autour-du-programme/README.md) · [index](programme/autour-du-programme/index.md) — Autres documents officiels liés au programme.
+- [Autour du programme](programme/autour-du-programme/README.md) · [index](programme/autour-du-programme/index.md) — Autres documents officiels liés au programme ; aucune publication admise à ce stade.
 
 ## Complete document index
 

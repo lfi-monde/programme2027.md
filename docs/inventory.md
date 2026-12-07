@@ -25,8 +25,7 @@ collections.
 
 - The nine publications listed on the official thematic-plans index.
 - The three publications listed on the official investment-plans index.
-- The two PDF documents listed under “Autour du programme” on the official programme
-  landing page.
+- No publication is admitted to `autour-du-programme` in this phase.
 
 A supplementary publication does not amend the main book. Its type and provenance must be
 visible in navigation and citation.
@@ -38,6 +37,8 @@ visible in navigation and citation.
 - News posts, communiqués, event and meeting pages, campaign material, and the
   `comment-a-ete-concu-le-programme/` explanatory page.
 - Images, cover files, logos and other page assets.
+- PDF documents. PDF is out of scope: no PDF fetching, extraction or conversion is
+  supported. This includes the two “Autour du programme” PDFs.
 - The contributions synthesis page. It summarises citizen contributions and is not an
   adopted programme publication; it is excluded from this phase.
 - The programmatic auditions page. It contains official summaries only, with no transcript
@@ -58,12 +59,11 @@ crawling the wider campaign site.
 | --- | ---: | --- | ---: |
 | `livrets-thematiques` | 9 | HTML | 28 |
 | `plans-investissement` | 3 | HTML | 12 |
-| `autour-du-programme` | 2 | PDF | 11 |
-| **total** | **14** | | **51** |
+| `autour-du-programme` | 0 | — | 0 |
+| **total** | **12** | | **40** |
 
 The file counts are proposed section counts, not current repository files. They follow the
-source’s natural section boundaries. PDF introductions are separate files; cover pages and
-tables of contents are not counted.
+source’s natural section boundaries.
 
 ## Plans thématiques
 
@@ -99,23 +99,11 @@ commun*. Tables and lists occur in the source and must be preserved.
 
 ## Autour du programme
 
-| Publication ID | Exact title | Canonical URL | Format | Source structure | Proposed output directory |
-| --- | --- | --- | --- | --- | --- |
-| `lfi-2027-public-banking-pole` | Pour un pôle public bancaire au service des besoins | <https://melenchon2027.fr/wp-content/uploads/2026/10/DP-POLE-PUBLIC-BANCAIRE_ST.pdf> | PDF | 16 pages: unnumbered introduction, 4 numbered sections; embedded text layer | `programme/autour-du-programme/pole-public-bancaire` |
-| `lfi-2027-public-accounts` | Comment nous allons remettre de l'ordre dans les comptes publics | <https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf> | PDF | 24 pages: unnumbered introduction, 5 numbered sections; embedded text layer | `programme/autour-du-programme/comptes-publics` |
+No publication is admitted to `autour-du-programme` in this phase. The collection keeps
+its generated README and index but contains no content files.
 
-### Notes on `autour-du-programme`
-
-- The two PDFs are the only admitted documents in this collection for this phase. They are
-  linked from the official “Autour du programme” section and have text layers, so OCR is
-  not required. They still need a PDF extraction path.
-- Both PDFs have an unnumbered introduction before their first numbered section (banking
-  pages 4–6, public accounts pages 4–7). It is a real section boundary and must not be
-  dropped or merged silently into section 1. Cover pages and tables of contents are not
-  content sections.
-- PDF footnotes stay with the section they refer to, as in the source. The empty “Notes”
-  page in the public-accounts PDF does not require a separate file unless conversion finds
-  content there.
+- The two “Autour du programme” documents are PDFs. PDF is out of scope, so they are not
+  fetched, extracted or converted.
 - The contributions synthesis, the auditions summaries and the coalition agreements were
   inspected but are excluded from this phase. They must not be converted until a later
   decision explicitly admits them.
@@ -126,8 +114,6 @@ commun*. Tables and lists occur in the source and must be preserved.
 | --- | --- | ---: |
 | Thematic plan | One file per top-level H2 section, in source order | 28 |
 | Investment plan | One file per top-level H2 section, in source order | 12 |
-| Public banking PDF | One file for the unnumbered introduction, then one file per numbered top-level section | 5 |
-| Public accounts PDF | One file for the unnumbered introduction, then one file per numbered top-level section | 6 |
 
 Do not split by word count. If conversion shows that a section is not a real document
 boundary, keep it with its parent section instead.
@@ -138,9 +124,8 @@ boundary, keep it with its parent section instead.
   Thematic and investment pages use `<article>`. New source-type extractors are required.
 - The thematic and investment pages contain tables. The converter must preserve them or
   fail visibly rather than silently dropping rows.
-- The PDFs require a text extraction path and page-reference metadata where useful. They
-  must not be treated as HTML pages. The admitted set does not require an extractor for
-  multiple sections sharing one URL, or a generic Elementor extractor.
+- No PDF extraction path is required or permitted. No extractor is needed for multiple
+  sections sharing one URL, or for generic Elementor containers.
 - Source URLs use mixed prefixes: some thematic and investment pages are under
   `/programme/...`, others under `/...`. Keep the exact canonical URL from the official
   index rather than normalising the prefix.
@@ -155,7 +140,9 @@ Decided on 2026-12-07:
 3. The historical `/programme/2022-2025/comparateur-*` pages remain excluded.
 4. The programmatic auditions page is excluded from this phase.
 5. The contributions synthesis is excluded from this phase.
-6. The proposed publication IDs and output directories are accepted as listed above.
+6. PDF documents are out of scope; no PDF fetching, extraction or conversion is supported.
+7. No publication is admitted to `autour-du-programme` in this phase.
+8. The proposed publication IDs and output directories are accepted as listed above.
 
-The next step is to add the 14 admitted publications and their 51 section records to
-`manifest.json`, then extend the conversion pipeline for `<article>` pages and PDFs.
+The next step is to add the 12 admitted publications and their 40 section records to
+`manifest.json`, then extend the conversion pipeline for `<article>` pages.

@@ -24,7 +24,7 @@ The repository contains four collections. They are separate document collections
 | `livre-principal` | *L'Avenir en commun*, the main programme book | Primary source for the programme's formal structure and commitments |
 | `livrets-thematiques` | Official thematic plans | Additional detail and policy development on particular subjects |
 | `plans-investissement` | Official sectoral investment plans | Sector-specific production, investment and implementation detail |
-| `autour-du-programme` | Other official programme-related material where admitted | Supporting context; interpret according to the type and provenance of each document |
+| `autour-du-programme` | Reserved for other official programme-related material; no publication is currently admitted | Supporting context; interpret according to the type and provenance of each document |
 
 A supplementary publication does not silently amend or replace the main book. If sources differ, preserve each source faithfully and make the discrepancy visible. Do not reconcile them by rewriting either source.
 
@@ -92,12 +92,10 @@ Do not crawl the entire campaign site indiscriminately. Record the inclusion rat
     │
     └── autour-du-programme/
         ├── README.md
-        ├── index.md
-        ├── pole-public-bancaire/
-        └── comptes-publics/
+        └── index.md
 ```
 
-The `autour-du-programme` tree currently contains only the two admitted PDF publications. Do not add contributions, auditions or coalition pages unless a later decision explicitly admits them.
+The `autour-du-programme` collection currently admits no publications. PDF documents are out of scope. Do not add contributions, auditions or coalition pages unless a later decision explicitly admits them.
 
 Use stable, readable, accent-free slugs. Use numeric prefixes where ordering matters. Keep exact source titles in headings and metadata.
 
@@ -163,7 +161,7 @@ The existing main book retains its current page granularity: the existing introd
 
 ### Multiple files from one source
 
-A single HTML page or PDF may produce multiple Markdown section files. This is valid. Each section must identify its parent publication and source URL, and should record an anchor, heading path or page range when available. The validator must not assume every content file has a globally unique source URL.
+A single HTML page may produce multiple Markdown section files. This is valid. Each section must identify its parent publication and source URL, and should record an anchor or heading path when available. The validator must not assume every content file has a globally unique source URL.
 
 ## 6. Content-file metadata
 
@@ -299,7 +297,9 @@ Use deterministic HTML-to-Markdown conversion. Do not use an LLM to rewrite or c
 
 ### PDF and other formats
 
-Some supplementary publications may not be HTML. Do not work on them, issue a warning.
+PDF is out of scope. Do not fetch, extract or convert PDF documents, and do not add a PDF
+dependency. If a publication is only available as a PDF, record it as out of scope rather
+than working around the restriction. Other non-HTML formats are likewise out of scope.
 
 ## 9. Generation and determinism
 

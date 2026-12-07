@@ -15,7 +15,7 @@ publication or an official transcript.
 | `livre-principal` | *L’Avenir en commun*, the main programme book | 30 source pages converted |
 | `livrets-thematiques` | Official thematic plans | 9 publications inventoried; conversion pending |
 | `plans-investissement` | Official sectoral investment plans | 3 publications inventoried; conversion pending |
-| `autour-du-programme` | Other official programme-related material | 2 publications inventoried; conversion pending |
+| `autour-du-programme` | Other official programme-related material | No publication admitted in this phase |
 
 A supplementary publication does not amend or replace the main book. Their inventories
 were built only from official collection pages and publication URLs.
@@ -156,6 +156,8 @@ supplementary publication IDs are listed in `docs/inventory.md`.
 9. **Supporting pages excluded from this phase.** The contributions synthesis, the
    auditions page and the coalition agreements page were inspected but are not admitted
    to the corpus. See `docs/inventory.md` for the inclusion boundary and the reasons.
+10. **PDF documents are out of scope.** No PDF fetching, extraction or conversion is
+    supported, including for the two “Autour du programme” PDFs.
 
 ## Per-page metadata
 
