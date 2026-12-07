@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 2 : Produire nous-mêmes pour répondre aux besoins](02-produire-nous-memes-pour-repondre-aux-besoins.md) · ^ [Partie 1 – Pour une bifurcation écologique et sociale](index.md)
+
 # Chapitre 3 : Les grands chantiers de la bifurcation écologique
 
 ### Planifier l’adaptation au changement climatique
@@ -173,3 +175,5 @@ La France n’est plus souveraine sur sa production alimentaire. Pour la premiè
 - Plafonner le prix des produits alimentaires en fixant des coefficients multiplicateurs et en encadrant les marges des industries agroalimentaires et de la grande distribution
 - Développer les circuits courts pour réduire le transport des marchandises et le suremballage
 - Protéger nos produits du terroir de la concurrence internationale en sanctuarisant les moyens d’action de l’Institut national de l’origine et de la qualité (INAO), qui délivre l’appellation d’origine protégée (AOP) et l’indication géographique protégée (IGP)
+
+< [Chapitre 2 : Produire nous-mêmes pour répondre aux besoins](02-produire-nous-memes-pour-repondre-aux-besoins.md) · ^ [Partie 1 – Pour une bifurcation écologique et sociale](index.md)

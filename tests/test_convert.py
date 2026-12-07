@@ -344,6 +344,77 @@ def test_main_writes_output_and_check_detects_staleness(tmp_path, monkeypatch) -
     assert convert.main([*argv, "--check"]) == 1
 
 
+def test_insert_nav_is_idempotent() -> None:
+    content = "---\nid: x\n---\n\n# Titre\n\nCorps.\n"
+    nav = "^ [Partie 1](index.md)"
+
+    once = convert.insert_nav(content, nav)
+    assert convert.insert_nav(once, nav) == once
+    assert once.count(nav) == 2
+
+
+def test_main_adds_chapter_navigation(tmp_path, monkeypatch) -> None:
+    class FakeResult:
+        url = "https://melenchon2027.fr/programme/livre/x"
+        final_url = url
+        fetched_at = "2026-12-07T10:00:00+00:00"
+
+        def __init__(self, text: str) -> None:
+            self.text = text
+
+    monkeypatch.setattr(
+        convert, "fetch_text", lambda url, **kwargs: FakeResult(CHAPTER_HTML)
+    )
+
+    chapter2 = {
+        **chapter_page(),
+        "id": "lfi-2027-book-part-01-chapter-02",
+        "title": "Chapitre 2 : Deuxième",
+        "chapter_number": 2,
+        "canonical_url": (
+            "https://melenchon2027.fr/programme/livre/"
+            "pour-une-bifurcation-ecologique-et-sociale/chapitre2"
+        ),
+        "output_path": (
+            "programme/01-pour-une-bifurcation-ecologique-et-sociale/"
+            "02-deuxieme.md"
+        ),
+    }
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(
+        json.dumps({"pages": [part_page(), chapter_page(), chapter2]}),
+        encoding="utf-8",
+    )
+    out_root = tmp_path / "out"
+    argv = [
+        "--manifest",
+        str(manifest_path),
+        "--out-root",
+        str(out_root),
+        "--cache-dir",
+        str(tmp_path / ".cache"),
+        "--quiet",
+        "--all",
+    ]
+
+    assert convert.main(argv) == 0
+
+    part_title = "Partie 1 – Pour une bifurcation écologique et sociale"
+    first = (out_root / chapter_page()["output_path"]).read_text(encoding="utf-8")
+    second = (out_root / chapter2["output_path"]).read_text(encoding="utf-8")
+
+    assert f"^ [{part_title}](index.md)" in first
+    assert first.count(f"^ [{part_title}](index.md)") == 2
+    assert "[Chapitre 2 : Deuxième](02-deuxieme.md)" in first
+    assert (
+        "[Chapitre 1 : Planification écologique](01-planification-ecologique.md)"
+        not in first
+    )
+
+    assert "< [Chapitre 1 : Planification écologique](01-planification-ecologique.md)" in second
+    assert "[Chapitre 2 : Deuxième](02-deuxieme.md)" not in second
+
+
 def test_main_reports_unknown_and_unsupported_page_ids(tmp_path, monkeypatch) -> None:
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(

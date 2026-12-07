@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 1 : Le pouvoir au peuple](01-le-pouvoir-au-peuple.md) · ^ [Partie 5 – Fonder la 6e République](index.md) · > [Chapitre 3 : Une France sans déserts de droits](03-une-france-sans-deserts-de-droits.md)
+
 # Chapitre 2 : Libertés publiques et sûreté
 
 ### Sortir de l’état d’urgence permanent
@@ -100,3 +102,5 @@ En république, la justice est rendue au nom du peuple. Mais la justice n’a pl
 - Renforcer les droits de la défense, inscrire le droit à une défense dans la Constitution, renforcer la place de l’avocat et limiter le recours à la visioconférence, qui déshumanise la justice
 - Garantir la gratuité des procédures les plus courantes (le divorce, par exemple) et supprimer la taxe de 50 euros pour les citoyens qui veulent saisir la justice
 - Garantir des sessions de formation (histoire, géographie et enjeux locaux) pour les magistrats en poste dans les Outre-mer et qui n’en sont pas originaires
+
+< [Chapitre 1 : Le pouvoir au peuple](01-le-pouvoir-au-peuple.md) · ^ [Partie 5 – Fonder la 6e République](index.md) · > [Chapitre 3 : Une France sans déserts de droits](03-une-france-sans-deserts-de-droits.md)

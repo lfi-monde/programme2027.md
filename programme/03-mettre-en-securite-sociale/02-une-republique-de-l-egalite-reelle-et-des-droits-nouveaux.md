@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 1 : À chacun selon ses besoins](01-a-chacun-selon-ses-besoins.md) · ^ [Partie 3 – Mettre en sécurité sociale](index.md) · > [Chapitre 3 : Entrer pleinement dans l’ère de l’émancipation des femmes](03-entrer-pleinement-dans-l-ere-de-l-emancipation-des-femmes.md)
+
 # Chapitre 2 : Une République de l’égalité réelle et des droits nouveaux
 
 ### Une nouvelle étape des libertés et de l’émancipation individuelle
@@ -153,3 +155,5 @@ En France, une personne sur quatre se sent seule quotidiennement, une sur dix es
 
 - Développer, partout, la prescription sociale pour permettre aux professionnels de santé de diriger les personnes se sentant seules vers des structures d’accompagnement non médical gratuites et dédiées à la création de liens sociaux, comme des associations ou des collectifs à l’échelle communale
 - Créer et généraliser à l’école, à l’université, au travail et pendant la conscription citoyenne, au même titre que les formations premiers secours, des formations de lutte contre l’isolement social agréées par l’État pour identifier, comprendre et savoir orienter collectivement les personnes concernées
+
+< [Chapitre 1 : À chacun selon ses besoins](01-a-chacun-selon-ses-besoins.md) · ^ [Partie 3 – Mettre en sécurité sociale](index.md) · > [Chapitre 3 : Entrer pleinement dans l’ère de l’émancipation des femmes](03-entrer-pleinement-dans-l-ere-de-l-emancipation-des-femmes.md)

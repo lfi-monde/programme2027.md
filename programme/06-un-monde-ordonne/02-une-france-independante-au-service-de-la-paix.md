@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 1 : Se libérer du libéralisme en Europe](01-se-liberer-du-liberalisme-en-europe.md) · ^ [Partie 6 – Un monde ordonné](index.md) · > [Chapitre 3 : Les nouvelles coopérations de la diplomatie altermondialiste](03-les-nouvelles-cooperations-de-la-diplomatie-altermondialiste.md)
+
 # Chapitre 2 : Une France indépendante au service de la paix
 
 ### Assumer l’indépendance de la France dans le monde
@@ -109,3 +111,5 @@ La crise écologique ne connaît pas les frontières administratives. Ce qu’un
 - Soutenir le projet d’un traité de non-prolifération des énergies fossiles
 - Défendre la gestion des pôles arctique et antarctique comme des biens communs de l’humanité, protégés des activités militaires et économiques, qui pourraient détruire leur écosystème par le pillage de leurs ressources
 - Entamer, dans le cadre de l’ONU, des négociations en vue d’aboutir à un traité encadrant les usages de l’intelligence artificielle
+
+< [Chapitre 1 : Se libérer du libéralisme en Europe](01-se-liberer-du-liberalisme-en-europe.md) · ^ [Partie 6 – Un monde ordonné](index.md) · > [Chapitre 3 : Les nouvelles coopérations de la diplomatie altermondialiste](03-les-nouvelles-cooperations-de-la-diplomatie-altermondialiste.md)

@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 1 : L’ère d’un nouveau collectivisme](01-l-ere-d-un-nouveau-collectivisme.md) · ^ [Partie 2 – Une économie au service des besoins](index.md) · > [Chapitre 3 : Un pacte productif pour répondre aux besoins](03-un-pacte-productif-pour-repondre-aux-besoins.md)
+
 # Chapitre 2 : Partager les richesses
 
 ### Créer un état d’urgence sociale
@@ -76,3 +78,5 @@ Alors que les revenus de certains dirigeants explosent de manière indécente, u
 - Revaloriser le traitement des fonctionnaires
 - Interdire les parachutes dorés et les retraites chapeaux
 - Supprimer les stock-options et le versement d’actions gratuites aux dirigeants
+
+< [Chapitre 1 : L’ère d’un nouveau collectivisme](01-l-ere-d-un-nouveau-collectivisme.md) · ^ [Partie 2 – Une économie au service des besoins](index.md) · > [Chapitre 3 : Un pacte productif pour répondre aux besoins](03-un-pacte-productif-pour-repondre-aux-besoins.md)

@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+^ [Partie 3 – Mettre en sécurité sociale](index.md) · > [Chapitre 2 : Une République de l’égalité réelle et des droits nouveaux](02-une-republique-de-l-egalite-reelle-et-des-droits-nouveaux.md)
+
 # Chapitre 1 : À chacun selon ses besoins
 
 ### Éradiquer la pauvreté
@@ -151,3 +153,5 @@ Le monde du travail est si instable et précaire qu’il est difficile de progre
 - Garantir le maintien du revenu en cas de reconversion ou de formation
 - Donner à chaque salarié le droit à 36 heures de formation par an, librement utilisables dans le domaine de son choix
 - Intégrer les périodes de stages et d’apprentissage dans la Sécurité sociale professionnelle (ancienneté, congés, formation, retraite)
+
+^ [Partie 3 – Mettre en sécurité sociale](index.md) · > [Chapitre 2 : Une République de l’égalité réelle et des droits nouveaux](02-une-republique-de-l-egalite-reelle-et-des-droits-nouveaux.md)

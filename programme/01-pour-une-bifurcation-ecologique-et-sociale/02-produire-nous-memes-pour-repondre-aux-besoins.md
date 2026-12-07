@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 1 : Planification écologique](01-planification-ecologique.md) · ^ [Partie 1 – Pour une bifurcation écologique et sociale](index.md) · > [Chapitre 3 : Les grands chantiers de la bifurcation écologique](03-les-grands-chantiers-de-la-bifurcation-ecologique.md)
+
 # Chapitre 2 : Produire nous-mêmes pour répondre aux besoins
 
 ### Réindustrialiser et relocaliser pour assurer notre indépendance
@@ -72,3 +74,5 @@ En mettant les usines françaises en concurrence avec celles de pays aux normes 
 - Établir des critères de localisation de l’activité pour la commande publique nationale et locale ainsi que pour l’accord des aides aux entreprises
 - Rendre effectives les peines de réquisition d’intérêt général pour toute délocalisation ou fermeture d’activité
 - Renégocier le cadre de l’Organisation mondiale du commerce (OMC)
+
+< [Chapitre 1 : Planification écologique](01-planification-ecologique.md) · ^ [Partie 1 – Pour une bifurcation écologique et sociale](index.md) · > [Chapitre 3 : Les grands chantiers de la bifurcation écologique](03-les-grands-chantiers-de-la-bifurcation-ecologique.md)

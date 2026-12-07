@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 2 : Une République de l’égalité réelle et des droits nouveaux](02-une-republique-de-l-egalite-reelle-et-des-droits-nouveaux.md) · ^ [Partie 3 – Mettre en sécurité sociale](index.md) · > [Chapitre 4 : Faire triompher l’égalité contre le racisme et les discriminations](04-faire-triompher-l-egalite-contre-le-racisme-et-les-discriminations.md)
+
 # Chapitre 3 : Entrer pleinement dans l’ère de l’émancipation des femmes
 
 ### Atteindre l’égalité salariale
@@ -78,3 +80,5 @@ Tant que les femmes auront une charge totale de travail, activité domestique co
 - Répondre à la pénurie de professionnelles qualifiées par l’augmentation des salaires et des moyens globaux dédiés à la petite enfance, valoriser ces métiers et offrir des possibilités d’évolution de carrière
 - Renforcer la formation initiale et continue des professionnelles, en particulier sur le développement affectif et relationnel de l’enfant, le respect de son intégrité physique et psychique, la prévention des violences, ainsi que l’accompagnement à la parentalité
 - Fixer des normes d’encadrement plus ambitieuses pour aller vers un ratio moyen d’encadrement de 5 enfants d’âges mélangés par adulte
+
+< [Chapitre 2 : Une République de l’égalité réelle et des droits nouveaux](02-une-republique-de-l-egalite-reelle-et-des-droits-nouveaux.md) · ^ [Partie 3 – Mettre en sécurité sociale](index.md) · > [Chapitre 4 : Faire triompher l’égalité contre le racisme et les discriminations](04-faire-triompher-l-egalite-contre-le-racisme-et-les-discriminations.md)

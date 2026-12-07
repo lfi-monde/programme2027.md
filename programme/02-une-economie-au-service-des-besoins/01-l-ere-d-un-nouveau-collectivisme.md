@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+^ [Partie 2 – Une économie au service des besoins](index.md) · > [Chapitre 2 : Partager les richesses](02-partager-les-richesses.md)
+
 # Chapitre 1 : L’ère d’un nouveau collectivisme
 
 ### Mettre fin au pillage économique de la Nation
@@ -72,3 +74,5 @@ Face à la prédation de la finance et à la dictature des actionnaires, une aut
 - Garantir les libertés associatives
 - Reconnaître et valoriser le bénévolat comme une force d’émancipation, d’éducation populaire et d’expérimentation collective, contribuant pleinement à la vie sociale, démocratique et économique
 - Développer les coopératives d’activités et d’emploi (CAE), afin de lutter contre l’autoentrepreneuriat subi et de développer des formes de travail en commun
+
+^ [Partie 2 – Une économie au service des besoins](index.md) · > [Chapitre 2 : Partager les richesses](02-partager-les-richesses.md)

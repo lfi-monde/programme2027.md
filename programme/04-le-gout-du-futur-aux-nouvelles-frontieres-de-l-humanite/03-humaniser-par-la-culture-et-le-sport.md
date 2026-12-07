@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 2 : Élever le niveau d’éducation et de savoirs](02-elever-le-niveau-d-education-et-de-savoirs.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 4 : Faire de la santé un enjeu global](04-faire-de-la-sante-un-enjeu-global.md)
+
 # Chapitre 3 : Humaniser par la culture et le sport
 
 ### La bifurcation dans les arts et la culture : pour un service public du progrès humain
@@ -72,3 +74,5 @@ Le sport et la culture sont des leviers majeurs d’émancipation et de construc
 - Assurer un financement pérenne de la filière des sciences et techniques des activités physiques et sportives (STAPS) pour garantir des conditions d’études et de recherche décentes en formation publique
 - Donner aux écoles supérieures d’art, tous domaines confondus, les moyens adéquats pour assurer la spécificité de leurs enseignements, revenir sur les récentes fermetures d’établissements, harmoniser les statuts des personnels de l’enseignement artistique
 - Garantir aux étudiants d’écoles d’art les mêmes droits que dans le reste de l’enseignement supérieur
+
+< [Chapitre 2 : Élever le niveau d’éducation et de savoirs](02-elever-le-niveau-d-education-et-de-savoirs.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 4 : Faire de la santé un enjeu global](04-faire-de-la-sante-un-enjeu-global.md)

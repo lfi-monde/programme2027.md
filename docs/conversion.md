@@ -41,8 +41,10 @@ chapters, plus the generated navigation files.
 
 - Each part `index.md` contains the source part title, the source part introduction, a
   chapter list in manifest order, a source link, and the official source URL.
-- `programme/index.md`, and the root `INDEX.md` are generated from the
-  manifest, not by scanning the output tree.
+- `programme/index.md` is generated from the manifest, not by scanning the output tree.
+- Every chapter page carries a one-line navigation at the top and bottom of its body:
+  `< previous chapter · ^ part · > next chapter`, using the chapter and part titles as
+  link text. The first chapter of a part has no `<` entry, the last has no `>` entry.
 - Navigation files contain no book content beyond the source part introduction. They are
   explanatory metadata and a reading path, not a substitute for the chapters.
 - A part page keeps its existing `retrieved_at` date when the source content has not

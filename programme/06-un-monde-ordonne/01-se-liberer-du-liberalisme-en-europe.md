@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+^ [Partie 6 – Un monde ordonné](index.md) · > [Chapitre 2 : Une France indépendante au service de la paix](02-une-france-independante-au-service-de-la-paix.md)
+
 # Chapitre 1 : Se libérer du libéralisme en Europe
 
 Depuis bientôt quarante ans, l’Union européenne (UE) a réduit son projet aux principes libéraux : concurrence libre et non faussée, liberté totale de circulation des marchandises et des capitaux, politiques budgétaires austéritaires et banque centrale indépendante. Ces règles ont déjà été rejetées par le peuple français, qui s’est exprimé sur ce texte par référendum en 2005. Ce vote a été tenu pour nul puisque, deux ans plus tard, le Parlement français, réuni en congrès, adoptait le traité de Lisbonne, reprenant l’essentiel des dispositions contre lesquelles le peuple avait voté. Depuis, l’UE a pu se permettre tous les abus de pouvoirs, comme par exemple avec la mise sous tutelle, durant la décennie 2010, d’un État membre, la Grèce, dont le peuple a été martyrisé. Elle a pu passer sans discussion de « l’Europe de la paix » à l’Europe de la défense et de l’économie d’armement. Avant cela, elle a pu abroger sa Charte sociale et la remplacer par un texte lourdement régressif. L’Europe que nous avons sous les yeux est une construction sans rapport avec le projet initial qu’elle annonçait.
@@ -82,3 +84,5 @@ La France proposera aussi une nouvelle étape pour l’Europe, en rupture avec d
 Notre logique est simple. Tant qu’un accord de changement des traités n’est pas acquis, nous négocions avec nos partenaires et désobéissons aux règles bloquantes en parallèle. En cas d’accord, il sera soumis à un référendum.
 
 Depuis soixante ans, l’UE n’est pas une construction figée : c’est un espace politique fondé sur des rapports de force et des coopérations à géométrie variable. Contrairement aux gouvernements français précédents, nous n’hésiterons pas à utiliser tout le poids politique et économique de la France pour appliquer notre programme.
+
+^ [Partie 6 – Un monde ordonné](index.md) · > [Chapitre 2 : Une France indépendante au service de la paix](02-une-france-independante-au-service-de-la-paix.md)

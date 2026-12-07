@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+^ [Partie 1 – Pour une bifurcation écologique et sociale](index.md) · > [Chapitre 2 : Produire nous-mêmes pour répondre aux besoins](02-produire-nous-memes-pour-repondre-aux-besoins.md)
+
 # Chapitre 1 : Planification écologique
 
 ### La bifurcation écologique pour une société de l’harmonie
@@ -53,3 +55,5 @@ Les Outre-mer seront les pilotes de la planification écologique et du progrès 
 - Généraliser et faciliter les prélèvements et analyses des sols des « jardins créoles » des particuliers (notamment en Martinique et Guadeloupe) afin d’encourager les pratiques agro­écologiques déjà à l’œuvre
 - Engager un plan spécifique de développement des transports collectifs en Outre-mer sur le modèle du projet de tram-train à La Réunion
 - Lutter contre la pêche illégale dans les eaux territoriales françaises
+
+^ [Partie 1 – Pour une bifurcation écologique et sociale](index.md) · > [Chapitre 2 : Produire nous-mêmes pour répondre aux besoins](02-produire-nous-memes-pour-repondre-aux-besoins.md)

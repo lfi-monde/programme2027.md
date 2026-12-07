@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 2 : Une France indépendante au service de la paix](02-une-france-independante-au-service-de-la-paix.md) · ^ [Partie 6 – Un monde ordonné](index.md)
+
 # Chapitre 3 : Les nouvelles coopérations de la diplomatie altermondialiste
 
 ### Refuser le libre-échange, instaurer un protectionnisme écologique et la coopération économique entre les États
@@ -122,3 +124,5 @@ La langue française est la troisième langue la plus parlée au monde. Son cent
 - Participer à la création d’une revue scientifique francophone de premier plan au niveau mondial
 - Créer une université francophone de l’espace proposant un cursus universitaire commun d’accès à tous les métiers relatifs au secteur aérospatial
 - Recréer des espaces d’expressions culturelles francophones (les scènes nationales, par exemple)
+
+< [Chapitre 2 : Une France indépendante au service de la paix](02-une-france-independante-au-service-de-la-paix.md) · ^ [Partie 6 – Un monde ordonné](index.md)

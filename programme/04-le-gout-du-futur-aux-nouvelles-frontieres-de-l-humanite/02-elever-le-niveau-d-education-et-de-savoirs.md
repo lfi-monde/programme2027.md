@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 1 : Les nouveaux droits de l’espèce : protéger les biens communs](01-les-nouveaux-droits-de-l-espece-proteger-les-biens-communs.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 3 : Humaniser par la culture et le sport](03-humaniser-par-la-culture-et-le-sport.md)
+
 # Chapitre 2 : Élever le niveau d’éducation et de savoirs
 
 ### Éradiquer l’illettrisme et développer l’alphabétisation
@@ -160,3 +162,5 @@ Le service national universel (SNU), mis en place par Emmanuel Macron, a été a
 - Intégrer dans cette conscription un bilan de santé et une évaluation des capacités d’écriture, de lecture et de calcul, avec mise à niveau si nécessaire. Elle comprendra aussi une formation gratuite à la conduite et le passage de l’examen du permis de conduire
 - Abroger le service militaire volontaire
 - Créer une garde nationale et régionale sous commandement civil, composée de la réserve de sécurité nationale, de la réserve de sécurité civile, de la réserve citoyenne et des jeunes en service citoyen obligatoire ayant souhaité intégrer l’une de ces réserves
+
+< [Chapitre 1 : Les nouveaux droits de l’espèce : protéger les biens communs](01-les-nouveaux-droits-de-l-espece-proteger-les-biens-communs.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 3 : Humaniser par la culture et le sport](03-humaniser-par-la-culture-et-le-sport.md)

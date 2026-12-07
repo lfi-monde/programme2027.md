@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 4 : Faire de la santé un enjeu global](04-faire-de-la-sante-un-enjeu-global.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 6 : Mettre le spatial au service de l’intérêt général humain](06-mettre-le-spatial-au-service-de-l-interet-general-humain.md)
+
 # Chapitre 5 : Entrer en mer sans saccage
 
 ### Protéger les mers et océans
@@ -73,3 +75,5 @@ L’Océan mondial relève de l’intérêt général humain. Il ne sépare pas 
 - Développer une culture de la mer dans toute la société en s’assurant, notamment, que chaque enfant participe à une « classe de mer » au moins une fois au cours de sa scolarité
 - Développer la formation professionnelle dans le domaine des nouvelles techniques de pêche, d’aquaculture et d’algoculture durables au service de la bifurcation écologique et renforcer la formation de marins français
 - Proposer la construction de la première station sous-­marine permanente dérivante sur le modèle de la station spatiale internationale
+
+< [Chapitre 4 : Faire de la santé un enjeu global](04-faire-de-la-sante-un-enjeu-global.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 6 : Mettre le spatial au service de l’intérêt général humain](06-mettre-le-spatial-au-service-de-l-interet-general-humain.md)

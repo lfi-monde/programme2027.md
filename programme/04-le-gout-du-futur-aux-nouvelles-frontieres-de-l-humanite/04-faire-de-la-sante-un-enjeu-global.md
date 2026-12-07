@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 3 : Humaniser par la culture et le sport](03-humaniser-par-la-culture-et-le-sport.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 5 : Entrer en mer sans saccage](05-entrer-en-mer-sans-saccage.md)
+
 # Chapitre 4 : Faire de la santé un enjeu global
 
 ### S’organiser pour faire face aux maladies écologiques
@@ -128,3 +130,5 @@ Alcool et tabac sont les deux premiers facteurs connus de cancers en France. La 
 - Accroître les moyens de police et des douanes à des fins d’investigation et de remontées des filières du crime organisé dans ce domaine
 - Renforcer et développer les coopérations judiciaires (magistrats de liaison, attachés douaniers et attachés de sécurité intérieure) en particulier avec les pays de production et d’exportation de drogues
 - Viser une jeunesse « zéro tabac » : déployer la prévention avant les premiers usages, renforcer l’accès aux traitements de substitution et à l’accompagnement pour sortir de l’addiction, lutter contre les multinationales qui organisent elles-mêmes le trafic de cigarettes
+
+< [Chapitre 3 : Humaniser par la culture et le sport](03-humaniser-par-la-culture-et-le-sport.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 5 : Entrer en mer sans saccage](05-entrer-en-mer-sans-saccage.md)

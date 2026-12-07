@@ -228,6 +228,40 @@ def to_markdown(main: BeautifulSoup) -> str:
     return text.strip() + "\n"
 
 
+def chapter_nav_line(
+    previous: dict | None, following: dict | None, part_title: str
+) -> str:
+    """Build the single-line chapter navigation: < previous · ^ part · > next."""
+
+    entries: list[str] = []
+    if previous is not None:
+        entries.append(f"< [{previous['title']}]({Path(previous['output_path']).name})")
+    entries.append(f"^ [{part_title}](index.md)")
+    if following is not None:
+        entries.append(f"> [{following['title']}]({Path(following['output_path']).name})")
+    return " · ".join(entries)
+
+
+def insert_nav(content: str, nav_line: str) -> str:
+    """Insert a navigation line at the top and bottom of a page body.
+
+    Idempotent: a navigation line already present is removed first, so the
+    result does not depend on how many times the pipeline has run.
+    """
+
+    left, right = content.split("\n---\n", 1)
+    frontmatter = left[len("---\n") :]
+    body = right[1:]
+    lead = f"{nav_line}\n\n"
+    trail = f"\n\n{nav_line}\n"
+    if body.startswith(lead):
+        body = body[len(lead) :]
+    if body.endswith(trail):
+        body = body[: -len(trail)]
+    body = body.rstrip("\n")
+    return f"---\n{frontmatter}\n---\n\n{nav_line}\n\n{body}\n\n{nav_line}\n"
+
+
 def render_frontmatter(page: dict, title: str, retrieved_at: str) -> str:
     content_type = {
         "introduction": "programme_introduction",
@@ -446,6 +480,14 @@ def main(argv: list[str] | None = None) -> int:
     by_id = {page["id"]: page for page in manifest["pages"]}
     report = ConversionReport(rows=[], notes=[], errors=[])
 
+    chapters_by_part: dict[int, list[dict]] = {}
+    part_titles: dict[int, str] = {}
+    for page in manifest["pages"]:
+        if page["kind"] == "chapter":
+            chapters_by_part.setdefault(page["part_number"], []).append(page)
+        elif page["kind"] == "part" and "part_number" in page:
+            part_titles[page["part_number"]] = page["title"]
+
     if args.all:
         selected = [
             page
@@ -496,9 +538,25 @@ def main(argv: list[str] | None = None) -> int:
                 f"final URL differs from canonical URL: {result.final_url}"
             )
 
+        content = converted.content
+        if page["kind"] == "chapter":
+            part_chapters = chapters_by_part[page["part_number"]]
+            index = next(
+                i for i, chapter in enumerate(part_chapters) if chapter["id"] == page["id"]
+            )
+            previous = part_chapters[index - 1] if index > 0 else None
+            following = (
+                part_chapters[index + 1] if index + 1 < len(part_chapters) else None
+            )
+            part_title = part_titles.get(
+                page["part_number"], f"Partie {page['part_number']}"
+            )
+            content = insert_nav(
+                content, chapter_nav_line(previous, following, part_title)
+            )
+
         out_path = args.out_root / page["output_path"]
         existing = out_path.read_text(encoding="utf-8") if out_path.is_file() else None
-        content = converted.content
         if existing is not None and same_content_ignoring_retrieved_at(existing, content):
             # Keep the recorded retrieval date stable when only the fetch date
             # changed. The source content itself is identical.

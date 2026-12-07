@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 2 : Partager les richesses](02-partager-les-richesses.md) · ^ [Partie 2 – Une économie au service des besoins](index.md)
+
 # Chapitre 3 : Un pacte productif pour répondre aux besoins
 
 ### Mettre au pas la finance
@@ -97,3 +99,5 @@ Loin du récit imposé par le Mouvement des entreprises de France (Medef), le pa
 - Mettre à disposition des TPE-PME un outil public et gratuit pour la gestion des factures électroniques
 - Réserver une partie des marchés publics aux productions locales
 - Encadrer la sous-traitance en garantissant, par la loi, la responsabilité des donneurs d’ordre vis-à-vis de leurs sous-traitants et en la limitant à un seul niveau
+
+< [Chapitre 2 : Partager les richesses](02-partager-les-richesses.md) · ^ [Partie 2 – Une économie au service des besoins](index.md)

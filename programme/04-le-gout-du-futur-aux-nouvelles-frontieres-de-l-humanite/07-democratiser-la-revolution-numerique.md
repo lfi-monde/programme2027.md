@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 6 : Mettre le spatial au service de l’intérêt général humain](06-mettre-le-spatial-au-service-de-l-interet-general-humain.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md)
+
 # Chapitre 7 : Démocratiser la révolution numérique
 
 ### Affirmer le caractère d’intérêt général de la révolution numérique
@@ -83,3 +85,5 @@ Si l’intelligence artificielle (IA) pose problème aujourd’hui, c’est avan
 - Obliger les fournisseurs de systèmes d’IA à détecter et corriger les éventuels biais discriminatoires de leurs systèmes
 - Obliger à signaler toute intervention d’une IA sur ses productions (textes, images)
 - Interdire certains usages de l’IA et du « big data » qui vont à l’encontre des droits individuels et sociaux : identification biométrique, surveillance pour l’évaluation des droits sociaux, gestion des flux migratoires, notation des individus pour l’attribution de crédits et la tarification des assurances, police prédictive, etc.
+
+< [Chapitre 6 : Mettre le spatial au service de l’intérêt général humain](06-mettre-le-spatial-au-service-de-l-interet-general-humain.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md)

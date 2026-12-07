@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 5 : Entrer en mer sans saccage](05-entrer-en-mer-sans-saccage.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 7 : Démocratiser la révolution numérique](07-democratiser-la-revolution-numerique.md)
+
 # Chapitre 6 : Mettre le spatial au service de l’intérêt général humain
 
 ### Assurer la souveraineté spatiale française
@@ -56,3 +58,5 @@ Alors que l’espace, par ses grands traités, a été pensé comme une nouvelle
 - Se retirer des accords Artemis et inviter d’autres signataires à en faire de même
 - Planifier la bifurcation écologique de l’industrie spatiale
 - Promouvoir un programme international de dépollution de l’orbite basse, porté par les Nations unies
+
+< [Chapitre 5 : Entrer en mer sans saccage](05-entrer-en-mer-sans-saccage.md) · ^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 7 : Démocratiser la révolution numérique](07-democratiser-la-revolution-numerique.md)

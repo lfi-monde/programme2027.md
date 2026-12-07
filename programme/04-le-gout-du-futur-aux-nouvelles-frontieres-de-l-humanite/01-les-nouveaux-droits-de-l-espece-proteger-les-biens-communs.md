@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 2 : Élever le niveau d’éducation et de savoirs](02-elever-le-niveau-d-education-et-de-savoirs.md)
+
 # Chapitre 1 : Les nouveaux droits de l’espèce : protéger les biens communs
 
 ### Pollutions : désempoisonner le monde
@@ -90,3 +92,5 @@ L’activité humaine est responsable de la sixième extinction de masse. La bio
 - Refuser les organismes génétiquement modifiés (OGM et nouvelles techniques génomiques), mettre fin aux accords commerciaux internationaux dont les conséquences affectent le climat et la biodiversité
 - Soutenir les accords internationaux organisant la gestion des biens communs planétaires (traité sur la haute mer, moratoire sur l’exploitation minière des grands fonds marins, traité sur l’interdiction des plastiques)
 - Organiser un ambitieux plan national de restauration des écosystèmes pour assurer la conservation de la biodiversité, le stockage du carbone, et l’adaptation au changement climatique
+
+^ [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](index.md) · > [Chapitre 2 : Élever le niveau d’éducation et de savoirs](02-elever-le-niveau-d-education-et-de-savoirs.md)

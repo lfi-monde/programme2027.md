@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 3 : Entrer pleinement dans l’ère de l’émancipation des femmes](03-entrer-pleinement-dans-l-ere-de-l-emancipation-des-femmes.md) · ^ [Partie 3 – Mettre en sécurité sociale](index.md)
+
 # Chapitre 4 : Faire triompher l’égalité contre le racisme et les discriminations
 
 ### Éradiquer les agressions racistes
@@ -73,3 +75,5 @@ L’universalité des droits n’est pas négociable en république. Pourtant, l
 - Instaurer des pôles spécialisés au sein des services publics et des cours d’appel
 - Abroger les amendes forfaitaires délictuelles, qui remplacent les procès par des jugements arbitraires immédiats des policiers
 - Créer un référent discriminations dans chaque hôpital et développer l’interprétariat médical public
+
+< [Chapitre 3 : Entrer pleinement dans l’ère de l’émancipation des femmes](03-entrer-pleinement-dans-l-ere-de-l-emancipation-des-femmes.md) · ^ [Partie 3 – Mettre en sécurité sociale](index.md)

@@ -71,8 +71,8 @@ python -m tools.generate      # generate part pages and navigation
 python -m tools.validate      # validate metadata, links, order, and content
 ```
 
-`convert` writes the introduction and chapters. `generate` writes each part `index.md`,
-`programme/index.md`, and the root `INDEX.md`. All four commands
+`convert` writes the introduction and chapters, including their navigation lines. `generate`
+writes each part `index.md` and `programme/index.md`. All four commands
 support `--quiet`; `discover`, `convert`, and `generate` also support `--check`.
 
 ## Source and output layout

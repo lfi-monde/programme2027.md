@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+< [Chapitre 2 : Libertés publiques et sûreté](02-libertes-publiques-et-surete.md) · ^ [Partie 5 – Fonder la 6e République](index.md)
+
 # Chapitre 3 : Une France sans déserts de droits
 
 ### Une République affirmant le rôle central des communes
@@ -114,3 +116,5 @@ Les Outre-mer sont maintenus dans un système de dépendance économique et de m
 - Instaurer un principe de faveur, de manière à garantir 50 % de recrutements locaux dans tous les corps de la fonction publique, et privilégier l’accès à l’emploi de cadre en direction des locaux
 - Contrôler le prix des billets d’avion entre les Outre-mer et l’Hexagone, lancer un audit relatif à la situation oligopolistique du secteur aérien
 - Aligner les prestations sociales et le droit du travail à Mayotte sur l’Hexagone
+
+< [Chapitre 2 : Libertés publiques et sûreté](02-libertes-publiques-et-surete.md) · ^ [Partie 5 – Fonder la 6e République](index.md)

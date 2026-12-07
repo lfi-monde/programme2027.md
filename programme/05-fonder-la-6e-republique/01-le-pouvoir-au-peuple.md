@@ -14,6 +14,8 @@ conversion:
   reviewed: false
 ---
 
+^ [Partie 5 – Fonder la 6e République](index.md) · > [Chapitre 2 : Libertés publiques et sûreté](02-libertes-publiques-et-surete.md)
+
 # Chapitre 1 : Le pouvoir au peuple
 
 ### Une République de la souveraineté populaire permanente
@@ -126,3 +128,5 @@ L’essentiel du paysage médiatique est aujourd’hui concentré dans les mains
 - Renforcer la liberté des journalistes en luttant contre les « procédures bâillons », empêcher les procédures relatives à la liberté de la presse d’être jugées devant des tribunaux de commerce
 - Protéger les journalistes couvrant les manifestations contre les violences pour leur permettre d’exercer leur droit à informer
 - Interdire les sondages politiques avant que les candidats à une élection soient connus, les interdire également dans les jours précédant les élections et renforcer leur transparence en rendant obligatoire la publication des colonnes de redressement et des intervalles
+
+^ [Partie 5 – Fonder la 6e République](index.md) · > [Chapitre 2 : Libertés publiques et sûreté](02-libertes-publiques-et-surete.md)
