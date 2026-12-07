@@ -23,49 +23,95 @@ PART_HTML = """<!doctype html>
 
 def manifest() -> dict:
     return {
+        "schema_version": 2,
+        "collections": [
+            {
+                "id": "livre-principal",
+                "title": "Livre principal",
+                "description": "Le livre-programme.",
+                "collection_type": "programme_book",
+                "output_path": "programme/livre-principal",
+                "order": 1,
+            },
+            {
+                "id": "livrets-thematiques",
+                "title": "Livrets thématiques",
+                "description": "Livrets thématiques.",
+                "collection_type": "thematic_booklets",
+                "output_path": "programme/livrets-thematiques",
+                "order": 2,
+            },
+        ],
+        "publications": [
+            {
+                "id": "lfi-2027-book",
+                "collection_id": "livre-principal",
+                "title": "L’Avenir en commun",
+                "document": "L’Avenir en commun",
+                "edition": "2027",
+                "language": "fr",
+                "source_url": "https://melenchon2027.fr/programme/livre",
+                "source_format": "html",
+                "document_type": "programme_book",
+                "output_path": "programme/livre-principal",
+                "order": 1,
+            }
+        ],
         "pages": [
             {
                 "id": "lfi-2027-book-introduction",
                 "kind": "introduction",
+                "content_type": "programme_introduction",
                 "title": "Introduction : Vers une nouvelle France",
+                "collection_id": "livre-principal",
+                "publication_id": "lfi-2027-book",
                 "canonical_url": "https://melenchon2027.fr/programme/livre/introduction",
-                "output_path": "programme/introduction.md",
+                "output_path": "programme/livre-principal/introduction.md",
                 "order": 1,
             },
             {
                 "id": "lfi-2027-book-part-01",
                 "kind": "part",
+                "content_type": "programme_part",
                 "title": "Partie 1 – Une partie",
+                "collection_id": "livre-principal",
+                "publication_id": "lfi-2027-book",
                 "part_number": 1,
                 "canonical_url": "https://melenchon2027.fr/programme/livre/une-partie",
-                "output_path": "programme/01-une-partie/index.md",
+                "output_path": "programme/livre-principal/01-une-partie/index.md",
                 "order": 2,
             },
             {
                 "id": "lfi-2027-book-part-01-chapter-01",
                 "kind": "chapter",
+                "content_type": "programme_chapter",
                 "title": "Chapitre 1 : Premier",
+                "collection_id": "livre-principal",
+                "publication_id": "lfi-2027-book",
                 "part_number": 1,
                 "chapter_number": 1,
                 "canonical_url": (
                     "https://melenchon2027.fr/programme/livre/une-partie/chapitre1"
                 ),
-                "output_path": "programme/01-une-partie/01-premier.md",
+                "output_path": "programme/livre-principal/01-une-partie/01-premier.md",
                 "order": 3,
             },
             {
                 "id": "lfi-2027-book-part-01-chapter-02",
                 "kind": "chapter",
+                "content_type": "programme_chapter",
                 "title": "Chapitre 2 : Deuxième",
+                "collection_id": "livre-principal",
+                "publication_id": "lfi-2027-book",
                 "part_number": 1,
                 "chapter_number": 2,
                 "canonical_url": (
                     "https://melenchon2027.fr/programme/livre/une-partie/chapitre2"
                 ),
-                "output_path": "programme/01-une-partie/02-deuxieme.md",
+                "output_path": "programme/livre-principal/01-une-partie/02-deuxieme.md",
                 "order": 4,
             },
-        ]
+        ],
     }
 
 
@@ -84,8 +130,10 @@ def page_frontmatter(page: dict) -> dict:
         "title": page["title"],
         "document": "L’Avenir en commun",
         "edition": "2027",
-        "content_type": validate.CONTENT_TYPES[page["kind"]],
+        "content_type": page["content_type"],
         "language": "fr",
+        "collection_id": page["collection_id"],
+        "publication_id": page["publication_id"],
         "source_url": page["canonical_url"],
         "retrieved_at": "2026-12-07",
         "conversion": {"method": "html-to-markdown", "reviewed": False},
@@ -110,6 +158,13 @@ def build_tree(tmp_path: Path, monkeypatch) -> tuple[dict, Path]:
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(json.dumps(data), encoding="utf-8")
     root = tmp_path / "out"
+    root.mkdir()
+    (root / "README.md").write_text(
+        "# Dépôt\n\n"
+        f"{generate.SITEMAP_BEGIN}\n"
+        f"{generate.SITEMAP_END}\n",
+        encoding="utf-8",
+    )
 
     monkeypatch.setattr(generate, "fetch_text", lambda url, **kwargs: FakeResult(PART_HTML))
     assert (
@@ -144,7 +199,6 @@ def build_tree(tmp_path: Path, monkeypatch) -> tuple[dict, Path]:
             f"# {page['title']}\n\n## Une section\n\n" + "Texte du chapitre. " * 40 + "\n",
         )
 
-    (root / "README.md").write_text("# Dépôt\n", encoding="utf-8")
     return data, root
 
 
@@ -158,7 +212,7 @@ def test_validate_accepts_a_complete_tree(tmp_path, monkeypatch) -> None:
 
 def test_validate_reports_a_missing_page(tmp_path, monkeypatch) -> None:
     data, root = build_tree(tmp_path, monkeypatch)
-    (root / "programme/01-une-partie/01-premier.md").unlink()
+    (root / "programme/livre-principal/01-une-partie/01-premier.md").unlink()
 
     report = validate.validate_tree(data, root)
 
@@ -167,7 +221,7 @@ def test_validate_reports_a_missing_page(tmp_path, monkeypatch) -> None:
 
 def test_validate_reports_a_broken_local_link(tmp_path, monkeypatch) -> None:
     data, root = build_tree(tmp_path, monkeypatch)
-    (root / "programme/introduction.md").unlink()
+    (root / "programme/livre-principal/introduction.md").unlink()
 
     report = validate.validate_tree(data, root)
 
@@ -190,7 +244,7 @@ def test_validate_reports_a_stale_frontmatter_title(tmp_path, monkeypatch) -> No
 
 def test_validate_reports_the_wrong_chapter_order(tmp_path, monkeypatch) -> None:
     data, root = build_tree(tmp_path, monkeypatch)
-    index = root / "programme/01-une-partie/index.md"
+    index = root / "programme/livre-principal/01-une-partie/index.md"
     text = index.read_text(encoding="utf-8")
     first = "- [Chapitre 1 : Premier](01-premier.md)"
     second = "- [Chapitre 2 : Deuxième](02-deuxieme.md)"
@@ -199,3 +253,40 @@ def test_validate_reports_the_wrong_chapter_order(tmp_path, monkeypatch) -> None
     report = validate.validate_tree(data, root)
 
     assert any("chapter order does not match" in error for error in report.errors)
+
+
+def test_validate_reports_a_missing_root_sitemap_entry(tmp_path, monkeypatch) -> None:
+    data, root = build_tree(tmp_path, monkeypatch)
+    readme = root / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    readme.write_text(
+        text.replace(
+            "[Chapitre 2 : Deuxième]"
+            "(programme/livre-principal/01-une-partie/02-deuxieme.md)",
+            "Chapitre 2",
+        ),
+        encoding="utf-8",
+    )
+
+    report = validate.validate_tree(data, root)
+
+    assert any("root sitemap must link content" in error for error in report.errors)
+
+
+def test_validate_reports_an_unexpected_markdown_file(tmp_path, monkeypatch) -> None:
+    data, root = build_tree(tmp_path, monkeypatch)
+    stray = root / "programme/livre-principal/ancien-chapitre.md"
+    stray.write_text("# Ancien\n", encoding="utf-8")
+
+    report = validate.validate_tree(data, root)
+
+    assert any("unexpected Markdown file" in error for error in report.errors)
+
+
+def test_validate_reports_a_missing_collection_page(tmp_path, monkeypatch) -> None:
+    data, root = build_tree(tmp_path, monkeypatch)
+    (root / "programme/livrets-thematiques/README.md").unlink()
+
+    report = validate.validate_tree(data, root)
+
+    assert any("missing generated navigation file" in error for error in report.errors)

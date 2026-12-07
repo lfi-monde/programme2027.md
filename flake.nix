@@ -1,5 +1,5 @@
 {
-  description = "Source-faithful Markdown edition of the LFI 2027 programme book";
+  description = "Source-faithful Markdown corpus of the LFI 2027 programme and related publications";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

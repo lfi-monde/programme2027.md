@@ -8,19 +8,27 @@ description: À utiliser pour toute question sur le programme présidentiel 2027
 Le corpus est le programme officiel 2027 de LFI (« L'Avenir en commun »), converti page
 par page en Markdown. C'est la seule source de vérité pour toute question sur son contenu.
 
+Le dépôt est organisé en quatre collections sous `programme/` : `livre-principal`,
+`livrets-thematiques`, `plans-investissement` et `autour-du-programme`. Seule
+`livre-principal` contient actuellement des textes convertis. Les autres collections sont
+en place mais leurs publications officielles restent à inventorier : ne jamais supposer
+qu'un thème y figure.
+
 ## Où regarder
 
 - Dépôt : `https://github.com/lfi-monde/programme2027.md` (branche `main`)
-- Sommaire : `programme/index.md` — l'introduction, les 6 parties et les 23 chapitres
-  (imbriqués sous chaque partie, avec les références de fichiers)
-- Page de partie : `programme/<NN-slug>/index.md` — titre de la partie, introduction de
-  la partie, liste des chapitres, lien vers la source officielle
-- Chapitre : `programme/<NN-slug>/<NN>-<slug-chapitre>.md` — frontmatter (`id`, `title`,
-  `source_url`, `part_number`, `chapter_number`) suivi du corps fidèle de la page source
-- Index lisible par machine : `manifest.json` — `id`, `title`, `part_number`,
-  `chapter_number`, `canonical_url`, `output_path` pour chaque page
+- Sommaire du livre : `programme/livre-principal/index.md` — l'introduction, les 6 parties
+  et les 23 chapitres (imbriqués sous chaque partie, avec les références de fichiers)
+- Page de partie : `programme/livre-principal/<NN-slug>/index.md` — titre de la partie,
+  introduction de la partie, liste des chapitres, lien vers la source officielle
+- Chapitre : `programme/livre-principal/<NN-slug>/<NN>-<slug-chapitre>.md` — frontmatter
+  (`id`, `title`, `source_url`, `collection_id`, `publication_id`, `part_number`,
+  `chapter_number`) suivi du corps fidèle de la page source
+- Index du corpus : `programme/index.md` — les quatre collections et leurs publications
+- Index lisible par machine : `manifest.json` — collections, publications et pages avec
+  `id`, `title`, `collection_id`, `publication_id`, `canonical_url`, `output_path`
 - À distance, sans copie locale :
-  `https://raw.githubusercontent.com/lfi-monde/programme2027.md/main/programme/...`
+  `https://raw.githubusercontent.com/lfi-monde/programme2027.md/main/programme/livre-principal/...`
 
 Structure : une introduction, 6 parties, 3 ou 4 chapitres chacune. Les numéros de partie et
 de chapitre viennent des noms de fichiers et du frontmatter — jamais de la mémoire.
@@ -70,7 +78,7 @@ Le corpus `programme/` n'est pas forcément dans le répertoire courant. Dans l'
 Chaque citation comporte trois éléments : titre, chemin du fichier, URL du site source.
 
 > Partie 5 – Fonder la 6e République, chapitre 2 : Libertés publiques et sûreté
-> Fichier : `programme/05-fonder-la-6e-republique/02-libertes-publiques-et-surete.md`
+> Fichier : `programme/livre-principal/05-fonder-la-6e-republique/02-libertes-publiques-et-surete.md`
 > Source : `https://melenchon2027.fr/programme/livre/...`
 
 Lire l'URL du site source dans le champ frontmatter `source_url` du fichier cité — jamais

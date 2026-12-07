@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import posixpath
 import re
 import sys
 from dataclasses import dataclass, field
@@ -22,9 +23,16 @@ from .discover import validate_manifest
 from .generate import (
     PROGRAMME_DIR,
     PROGRAMME_INDEX,
+    PROGRAMME_README,
+    ROOT_README,
+    SITEMAP_BEGIN,
+    SITEMAP_END,
     chapters_for,
+    collections,
     pages_by_kind,
+    pages_for_publication,
     part_directory,
+    publications,
 )
 
 DEFAULT_MANIFEST = Path("manifest.json")
@@ -94,8 +102,9 @@ def local_target(source: Path, target: str) -> Path | None:
 def check_links(root: Path, report: ValidationReport) -> None:
     root = root.resolve()
     files = sorted((root / PROGRAMME_DIR).rglob("*.md"))
-    if (root / PROGRAMME_INDEX).is_file():
-        files.append(root / PROGRAMME_INDEX)
+    root_readme = root / ROOT_README
+    if root_readme.is_file():
+        files.append(root_readme)
 
     for source in files:
         text = source.read_text(encoding="utf-8")
@@ -131,16 +140,31 @@ def check_page(
         report.rows.append((label, "invalid"))
         return
 
+    publication = next(
+        (
+            item
+            for item in manifest.get("publications", [])
+            if item["id"] == page.get("publication_id")
+        ),
+        None,
+    )
     expected = {
         "id": page["id"],
         "source_url": page["canonical_url"],
-        "document": "L’Avenir en commun",
-        "edition": "2027",
-        "language": "fr",
-        "content_type": CONTENT_TYPES[page["kind"]],
+        "content_type": page.get("content_type", CONTENT_TYPES[page["kind"]]),
+        "collection_id": page.get("collection_id"),
+        "publication_id": page.get("publication_id"),
     }
+    if publication is not None:
+        expected.update(
+            {
+                "document": publication.get("document", publication["title"]),
+                "edition": publication.get("edition"),
+                "language": publication.get("language"),
+            }
+        )
     for key, value in expected.items():
-        if frontmatter.get(key) != value:
+        if value is not None and frontmatter.get(key) != value:
             report.errors.append(
                 f"{label}: frontmatter {key} is {frontmatter.get(key)!r}, "
                 f"expected {value!r}"
@@ -209,58 +233,174 @@ def check_page(
         report.errors.append(f"{label}: page contains a raw navigation/script tag")
 
     if page["kind"] == "part":
+        part_chapters = chapters_for(
+            manifest,
+            page["part_number"],
+            publication_id=page["publication_id"],
+        )
         chapter_names = {
-            Path(chapter["output_path"]).name
-            for chapter in chapters_for(manifest, page["part_number"])
+            Path(chapter["output_path"]).name for chapter in part_chapters
         }
-        linked = {Path(target).name for target in markdown_links(body)}
-        missing = sorted(chapter_names - linked)
+        linked = [Path(target).name for target in markdown_links(body)]
+        missing = sorted(chapter_names - set(linked))
         if missing:
             report.errors.append(
                 f"{label}: part index does not link to chapter(s): {', '.join(missing)}"
+            )
+        expected_order = [Path(chapter["output_path"]).name for chapter in part_chapters]
+        actual_order = [name for name in linked if name in chapter_names]
+        if actual_order != expected_order:
+            report.errors.append(
+                f"{label}: chapter order does not match the manifest"
             )
 
     report.rows.append((label, "ok"))
 
 
-def check_navigation(manifest: dict, root: Path, report: ValidationReport) -> None:
-    parts = pages_by_kind(manifest, "part")
-    introduction = pages_by_kind(manifest, "introduction")
+def expected_navigation_files(manifest: dict) -> set[str]:
+    expected = {str(PROGRAMME_README), str(PROGRAMME_INDEX)}
+    for collection in collections(manifest):
+        base = collection["output_path"]
+        expected.add(f"{base}/README.md")
+        expected.add(f"{base}/index.md")
+        for publication in publications(manifest, collection["id"]):
+            if publication["output_path"] == base:
+                continue
+            expected.add(f'{publication["output_path"]}/README.md')
+            expected.add(f'{publication["output_path"]}/index.md')
+    return expected
 
-    index_path = root / PROGRAMME_INDEX
-    if not index_path.is_file():
-        report.errors.append(f"missing programme index: {PROGRAMME_INDEX}")
-    else:
-        targets = markdown_links(index_path.read_text(encoding="utf-8"))
-        if introduction and "introduction.md" not in targets:
-            report.errors.append("programme index does not link to the introduction")
-        for part in parts:
-            expected = f"{part_directory(part).name}/index.md"
-            if expected not in targets:
+
+def page_targets_from(base_dir: str, pages: list[dict]) -> list[str]:
+    return [posixpath.relpath(page["output_path"], base_dir) for page in pages]
+
+
+def check_navigation(manifest: dict, root: Path, report: ValidationReport) -> None:
+    expected_files = expected_navigation_files(manifest)
+    for relative in sorted(expected_files):
+        if not (root / relative).is_file():
+            report.errors.append(f"missing generated navigation file: {relative}")
+
+    programme_index = root / PROGRAMME_INDEX
+    if programme_index.is_file():
+        targets = set(markdown_links(programme_index.read_text(encoding="utf-8")))
+        for collection in collections(manifest):
+            target = posixpath.relpath(
+                f'{collection["output_path"]}/index.md', "programme"
+            )
+            if target not in targets:
                 report.errors.append(
-                    f"programme index does not link to part {part['part_number']}: {expected}"
+                    f"programme index does not link to collection {collection['id']}: "
+                    f"{target}"
                 )
 
-    for part in parts:
-        part_index = root / part_directory(part) / "index.md"
-        if not part_index.is_file():
-            report.errors.append(
-                f"missing part index: {part_directory(part) / 'index.md'}"
+    programme_readme = root / PROGRAMME_README
+    if programme_readme.is_file():
+        targets = set(markdown_links(programme_readme.read_text(encoding="utf-8")))
+        for collection in collections(manifest):
+            target = posixpath.relpath(
+                f'{collection["output_path"]}/README.md', "programme"
             )
+            if target not in targets:
+                report.errors.append(
+                    f"programme README does not link to collection {collection['id']}: "
+                    f"{target}"
+                )
+
+    for collection in collections(manifest):
+        collection_index = root / collection["output_path"] / "index.md"
+        if not collection_index.is_file():
             continue
-        targets = [
-            Path(target).name
-            for target in markdown_links(part_index.read_text(encoding="utf-8"))
-        ]
-        expected = [
-            Path(chapter["output_path"]).name
-            for chapter in chapters_for(manifest, part["part_number"])
-        ]
-        actual = [name for name in targets if name in expected]
-        if actual != expected:
+        base = collection["output_path"]
+        targets = set(markdown_links(collection_index.read_text(encoding="utf-8")))
+        items = publications(manifest, collection["id"])
+        combined = len(items) == 1 and items[0]["output_path"] == base
+        if combined:
+            publication = items[0]
+            for target in page_targets_from(
+                base, pages_for_publication(manifest, publication)
+            ):
+                if target not in targets:
+                    report.errors.append(
+                        f"collection index does not link to content: {target}"
+                    )
+        else:
+            for publication in items:
+                target = f'{publication["output_path"]}/index.md'
+                if target not in targets:
+                    report.errors.append(
+                        f'collection index does not link to publication '
+                        f'{publication["id"]}: {target}'
+                    )
+
+    for publication in manifest.get("publications", []):
+        collection = next(
+            (
+                item
+                for item in manifest["collections"]
+                if item["id"] == publication["collection_id"]
+            ),
+            None,
+        )
+        if collection is None or publication["output_path"] == collection["output_path"]:
+            continue
+        index_path = root / publication["output_path"] / "index.md"
+        if not index_path.is_file():
+            continue
+        targets = set(markdown_links(index_path.read_text(encoding="utf-8")))
+        for target in page_targets_from(
+            publication["output_path"],
+            pages_for_publication(manifest, publication),
+        ):
+            if target not in targets:
+                report.errors.append(
+                    f'publication index does not link to content: {target}'
+                )
+
+    readme_path = root / ROOT_README
+    if not readme_path.is_file():
+        report.errors.append(f"missing root README: {ROOT_README}")
+        return
+    readme = readme_path.read_text(encoding="utf-8")
+    begin = readme.find(SITEMAP_BEGIN)
+    end = readme.find(SITEMAP_END)
+    if begin == -1 or end == -1 or end < begin:
+        report.errors.append(
+            "root README is missing the generated sitemap markers"
+        )
+        return
+    sitemap = readme[begin + len(SITEMAP_BEGIN) : end]
+    targets = markdown_links(sitemap)
+    target_counts: dict[str, int] = {}
+    for target in targets:
+        target_counts[target] = target_counts.get(target, 0) + 1
+
+    for collection in collections(manifest):
+        target = f'{collection["output_path"]}/README.md'
+        if target_counts.get(target, 0) != 1:
             report.errors.append(
-                f"part {part['part_number']} index chapter order does not match the manifest"
+                f"root sitemap must link collection {collection['id']} exactly once: "
+                f"{target}"
             )
+
+    for page in manifest["pages"]:
+        target = posixpath.relpath(page["output_path"], ".")
+        if target_counts.get(target, 0) != 1:
+            report.errors.append(
+                f"root sitemap must link content {page['id']} exactly once: {target}"
+            )
+
+
+def check_unexpected_files(manifest: dict, root: Path, report: ValidationReport) -> None:
+    expected = {
+        page["output_path"] for page in manifest["pages"]
+    } | expected_navigation_files(manifest)
+    actual = {
+        path.relative_to(root).as_posix()
+        for path in (root / PROGRAMME_DIR).rglob("*.md")
+    }
+    for relative in sorted(actual - expected):
+        report.errors.append(f"unexpected Markdown file: {relative}")
 
 
 def validate_tree(manifest: dict, root: Path = Path(".")) -> ValidationReport:
@@ -274,6 +414,7 @@ def validate_tree(manifest: dict, root: Path = Path(".")) -> ValidationReport:
         check_page(page, manifest, root, report)
 
     check_navigation(manifest, root, report)
+    check_unexpected_files(manifest, root, report)
     check_links(root, report)
     return report
 

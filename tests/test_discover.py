@@ -104,23 +104,36 @@ def test_build_manifest_paths_ids_and_order() -> None:
     manifest = build_manifest()
     pages = manifest["pages"]
 
-    assert manifest["schema_version"] == 1
+    assert manifest["schema_version"] == 2
     assert manifest["book"]["title"] == "L’Avenir en commun"
+    assert [collection["id"] for collection in manifest["collections"]] == [
+        "livre-principal",
+        "livrets-thematiques",
+        "plans-investissement",
+        "autour-du-programme",
+    ]
+    assert manifest["publications"][0]["id"] == "lfi-2027-book"
+    assert manifest["publications"][0]["collection_id"] == "livre-principal"
     assert [page["order"] for page in pages] == [1, 2, 3, 4, 5, 6]
 
     intro, part, chapter1, chapter2, part2, chapter5 = pages
 
     assert intro["id"] == "lfi-2027-book-introduction"
-    assert intro["output_path"] == "programme/introduction.md"
+    assert intro["collection_id"] == "livre-principal"
+    assert intro["publication_id"] == "lfi-2027-book"
+    assert intro["content_type"] == "programme_introduction"
+    assert intro["output_path"] == "programme/livre-principal/introduction.md"
 
     assert part["id"] == "lfi-2027-book-part-01"
     assert part["output_path"] == (
-        "programme/01-pour-une-bifurcation-ecologique-et-sociale/index.md"
+        "programme/livre-principal/"
+        "01-pour-une-bifurcation-ecologique-et-sociale/index.md"
     )
 
     assert chapter1["id"] == "lfi-2027-book-part-01-chapter-01"
     assert chapter1["output_path"] == (
-        "programme/01-pour-une-bifurcation-ecologique-et-sociale/"
+        "programme/livre-principal/"
+        "01-pour-une-bifurcation-ecologique-et-sociale/"
         "01-planification-ecologique.md"
     )
     assert chapter2["output_path"].endswith(
@@ -152,6 +165,42 @@ def test_validate_manifest_flags_duplicate_ids() -> None:
     assert any("duplicate id" in error for error in report.errors)
 
 
+def test_validate_manifest_allows_sections_from_one_source_url() -> None:
+    manifest = build_manifest()
+    publication = {
+        "id": "lfi-2027-contributions",
+        "collection_id": "autour-du-programme",
+        "title": "Synthèse des contributions",
+        "source_url": "https://melenchon2027.fr/programme/synthese-des-contributions/",
+        "source_format": "html",
+        "document_type": "contributions_summary",
+        "output_path": "programme/autour-du-programme/synthese-des-contributions",
+        "order": 1,
+    }
+    manifest["publications"].append(publication)
+    for number in (1, 2):
+        manifest["pages"].append(
+            {
+                "id": f"lfi-2027-contributions-section-{number:02d}",
+                "kind": "section",
+                "content_type": "supporting_document_section",
+                "title": f"Section {number}",
+                "collection_id": "autour-du-programme",
+                "publication_id": publication["id"],
+                "canonical_url": publication["source_url"],
+                "output_path": (
+                    f'{publication["output_path"]}/{number:02d}-section.md'
+                ),
+                "order": 100 + number,
+            }
+        )
+
+    report = discover.validate_manifest(manifest)
+
+    assert not any("duplicate canonical URL" in error for error in report.errors)
+    assert report.errors == []
+
+
 def test_validate_manifest_flags_non_sequential_chapter_numbers() -> None:
     manifest = build_manifest()
     chapter = next(page for page in manifest["pages"] if page["kind"] == "chapter")
@@ -160,6 +209,16 @@ def test_validate_manifest_flags_non_sequential_chapter_numbers() -> None:
     report = discover.validate_manifest(manifest)
 
     assert any("chapter numbers are not sequential" in error for error in report.errors)
+
+
+def test_validate_manifest_flags_content_colliding_with_navigation() -> None:
+    manifest = build_manifest()
+    introduction = manifest["pages"][0]
+    introduction["output_path"] = "programme/livre-principal/index.md"
+
+    report = discover.validate_manifest(manifest)
+
+    assert any("collides with generated navigation" in error for error in report.errors)
 
 
 def test_validate_manifest_flags_chapter_outside_its_part_url() -> None:

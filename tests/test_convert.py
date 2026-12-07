@@ -92,7 +92,10 @@ def chapter_page() -> dict:
     return {
         "id": "lfi-2027-book-part-01-chapter-01",
         "kind": "chapter",
+        "content_type": "programme_chapter",
         "title": "Chapitre 1 : Planification écologique",
+        "collection_id": "livre-principal",
+        "publication_id": "lfi-2027-book",
         "part_number": 1,
         "chapter_number": 1,
         "canonical_url": (
@@ -100,7 +103,7 @@ def chapter_page() -> dict:
             "pour-une-bifurcation-ecologique-et-sociale/chapitre1"
         ),
         "output_path": (
-            "programme/01-pour-une-bifurcation-ecologique-et-sociale/"
+            "programme/livre-principal/01-pour-une-bifurcation-ecologique-et-sociale/"
             "01-planification-ecologique.md"
         ),
     }
@@ -110,9 +113,12 @@ def introduction_page() -> dict:
     return {
         "id": "lfi-2027-book-introduction",
         "kind": "introduction",
+        "content_type": "programme_introduction",
         "title": "Introduction : Vers une nouvelle France",
+        "collection_id": "livre-principal",
+        "publication_id": "lfi-2027-book",
         "canonical_url": "https://melenchon2027.fr/programme/livre/introduction",
-        "output_path": "programme/introduction.md",
+        "output_path": "programme/livre-principal/introduction.md",
     }
 
 
@@ -120,14 +126,17 @@ def part_page() -> dict:
     return {
         "id": "lfi-2027-book-part-01",
         "kind": "part",
+        "content_type": "programme_part",
         "title": "Partie 1 – Pour une bifurcation écologique et sociale",
+        "collection_id": "livre-principal",
+        "publication_id": "lfi-2027-book",
         "part_number": 1,
         "canonical_url": (
             "https://melenchon2027.fr/programme/livre/"
             "pour-une-bifurcation-ecologique-et-sociale"
         ),
         "output_path": (
-            "programme/01-pour-une-bifurcation-ecologique-et-sociale/index.md"
+            "programme/livre-principal/01-pour-une-bifurcation-ecologique-et-sociale/index.md"
         ),
     }
 
@@ -158,6 +167,8 @@ def test_convert_chapter_writes_frontmatter_and_keeps_structure() -> None:
         "edition": "2027",
         "content_type": "programme_chapter",
         "language": "fr",
+        "collection_id": "livre-principal",
+        "publication_id": "lfi-2027-book",
         "part_number": 1,
         "chapter_number": 1,
         "source_url": chapter_page()["canonical_url"],
@@ -376,7 +387,7 @@ def test_main_adds_chapter_navigation(tmp_path, monkeypatch) -> None:
             "pour-une-bifurcation-ecologique-et-sociale/chapitre2"
         ),
         "output_path": (
-            "programme/01-pour-une-bifurcation-ecologique-et-sociale/"
+            "programme/livre-principal/01-pour-une-bifurcation-ecologique-et-sociale/"
             "02-deuxieme.md"
         ),
     }
@@ -434,7 +445,7 @@ def test_main_adds_introduction_navigation(tmp_path, monkeypatch) -> None:
         "title": "Partie 2 – Une économie au service des besoins",
         "part_number": 2,
         "canonical_url": "https://melenchon2027.fr/programme/livre/une-economie",
-        "output_path": "programme/02-une-economie-au-service-des-besoins/index.md",
+        "output_path": "programme/livre-principal/02-une-economie-au-service-des-besoins/index.md",
     }
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(

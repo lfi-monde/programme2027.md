@@ -1,7 +1,13 @@
 # Conversion notes
 
 These notes cover the full conversion pipeline: the introduction, six part pages, and 23
-chapters, plus the generated navigation files.
+chapters of the main book, plus the generated collection and publication navigation.
+
+## Source layout
+
+- The main book is the publication `lfi-2027-book` in the `livre-principal` collection.
+- Its content lives under `programme/livre-principal/`.
+- The other three collections have generated landing pages but no inventoried content yet.
 
 ## Extraction
 
@@ -31,8 +37,9 @@ chapters, plus the generated navigation files.
 - An empty list item that only wraps a nested list is attached to the preceding item. The
   source uses this pattern after a lead-in such as “pour :”, and a literal conversion would
   produce a stray `- -` bullet. If there is no preceding item, the empty wrapper is removed.
-- Frontmatter follows `docs/design.md`. `retrieved_at` is the date the source was fetched,
-  and `conversion.reviewed` stays `false` until a human checks the page.
+- Frontmatter follows `docs/design.md`. It records `collection_id` and `publication_id` in
+  addition to the page metadata. `retrieved_at` is the date the source was fetched, and
+  `conversion.reviewed` stays `false` until a human checks the page.
 - The converter fails a page if any `h1`–`h6`, paragraph, or list item from the source is
   missing from the Markdown. This is a guard against silent text loss, not a
   punctuation-level comparison.
@@ -40,15 +47,20 @@ chapters, plus the generated navigation files.
 ## Generated pages and navigation
 
 - Each part `index.md` contains the source part title, the source part introduction, a
-  chapter list in manifest order, a source link, and the official source URL.
-- `programme/index.md` is generated from the manifest, not by scanning the output tree. It
-  lists the introduction, then every part with its chapters nested underneath, in manifest
-  order.
+  chapter list in manifest order, links to its publication, and the official source URL.
+- `programme/livre-principal/README.md` presents the publication and its source metadata.
+- `programme/livre-principal/index.md` lists the introduction, every part and every chapter
+  in manifest order. It is generated from the manifest, not by scanning the output tree.
+- `programme/README.md` and `programme/index.md` list the four collections.
+- Every collection has a generated `README.md` and `index.md`. Empty collections state that
+  no publication has been inventoried yet.
+- The root `README.md` contains a generated sitemap between explicit markers. It links the
+  four collections and every content file exactly once.
 - Every chapter page carries a one-line navigation at the top and bottom of its body:
   `< previous chapter · ^ part · > next chapter`, using the chapter and part titles as
   link text. The first chapter of a part has no `<` entry, the last has no `>` entry.
 - The introduction page carries a navigation block at the top and bottom of its body: a
-  back-link to the programme index, followed by the list of the six parts, in manifest
+  back-link to the publication index, followed by the list of the six parts, in manifest
   order, each linking to its part `index.md`.
 - Navigation files contain no book content beyond the source part introduction. They are
   explanatory metadata and a reading path, not a substitute for the chapters.
@@ -59,15 +71,19 @@ chapters, plus the generated navigation files.
 
 `tools/validate.py` checks:
 
+- every collection, publication and page has a unique ID and a safe output path;
+- every publication belongs to a collection and every page belongs to a publication;
 - every manifest page has exactly one output file;
-- frontmatter IDs, titles, source URLs, content types, part/chapter numbers, and conversion
-  fields match the manifest;
+- frontmatter IDs, titles, source URLs, collection/publication IDs, content types,
+  part/chapter numbers, and conversion fields match the manifest;
 - each page has one level-1 heading and at least one lower-level heading;
 - pages are not empty or suspiciously short;
 - no page contains known navigation, cookie, newsletter, or footer markers;
-- part indexes link to every chapter in their part;
-- part indexes and the programme index link in manifest order;
-- every local Markdown link resolves inside the repository.
+- part indexes link to every chapter in their part, in manifest order;
+- collection and publication indexes link to all their children;
+- the root README sitemap links every collection and every content file exactly once;
+- every local Markdown link resolves inside the repository;
+- no unexpected Markdown file sits under `programme/` untracked by the manifest.
 
 ## Known limitations
 

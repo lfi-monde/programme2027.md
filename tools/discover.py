@@ -50,6 +50,61 @@ BOOK = {
     "language": "fr",
 }
 
+COLLECTIONS = (
+    {
+        "id": "livre-principal",
+        "title": "Livre principal",
+        "description": "Le livre-programme officiel L’Avenir en commun.",
+        "collection_type": "programme_book",
+        "output_path": "programme/livre-principal",
+        "order": 1,
+    },
+    {
+        "id": "livrets-thematiques",
+        "title": "Livrets thématiques",
+        "description": "Livrets thématiques officiels associés au programme.",
+        "collection_type": "thematic_booklets",
+        "output_path": "programme/livrets-thematiques",
+        "order": 2,
+    },
+    {
+        "id": "plans-investissement",
+        "title": "Plans d’investissement",
+        "description": "Plans d’investissement sectoriels officiels.",
+        "collection_type": "investment_plans",
+        "output_path": "programme/plans-investissement",
+        "order": 3,
+    },
+    {
+        "id": "autour-du-programme",
+        "title": "Autour du programme",
+        "description": "Autres documents officiels liés au programme.",
+        "collection_type": "supporting_material",
+        "output_path": "programme/autour-du-programme",
+        "order": 4,
+    },
+)
+
+MAIN_PUBLICATION = {
+    "id": "lfi-2027-book",
+    "collection_id": "livre-principal",
+    "title": BOOK["title"],
+    "document": BOOK["title"],
+    "edition": BOOK["edition"],
+    "language": BOOK["language"],
+    "source_url": TOC_CANONICAL,
+    "source_format": "html",
+    "document_type": "programme_book",
+    "output_path": "programme/livre-principal",
+    "order": 1,
+}
+
+PAGE_CONTENT_TYPES = {
+    "introduction": "programme_introduction",
+    "part": "programme_part",
+    "chapter": "programme_chapter",
+}
+
 PART_RE = re.compile(r"^Partie\s+(\d+)\s*[–—\-:]\s*(.+)$")
 CHAPTER_RE = re.compile(r"^Chapitre\s+(\d+)\s*[:\-–—]\s*(.+)$")
 LLMS_LINK_RE = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
@@ -231,6 +286,7 @@ def build_manifest(parts: list[TocPart]) -> dict:
 
     pages: list[dict] = []
     order = 0
+    book_dir = MAIN_PUBLICATION["output_path"]
 
     for part in parts:
         order += 1
@@ -240,21 +296,27 @@ def build_manifest(parts: list[TocPart]) -> dict:
                 {
                     "id": "lfi-2027-book-introduction",
                     "kind": "introduction",
+                    "content_type": PAGE_CONTENT_TYPES["introduction"],
                     "title": part.title,
+                    "collection_id": MAIN_PUBLICATION["collection_id"],
+                    "publication_id": MAIN_PUBLICATION["id"],
                     "canonical_url": part.url,
-                    "output_path": "programme/introduction.md",
+                    "output_path": f"{book_dir}/introduction.md",
                     "order": order,
                 }
             )
             continue
 
         assert part.number is not None
-        part_dir = f"programme/{part.number:02d}-{url_slug(part.url)}"
+        part_dir = f"{book_dir}/{part.number:02d}-{url_slug(part.url)}"
         pages.append(
             {
                 "id": f"lfi-2027-book-part-{part.number:02d}",
                 "kind": "part",
+                "content_type": PAGE_CONTENT_TYPES["part"],
                 "title": part.title,
+                "collection_id": MAIN_PUBLICATION["collection_id"],
+                "publication_id": MAIN_PUBLICATION["id"],
                 "part_number": part.number,
                 "canonical_url": part.url,
                 "output_path": f"{part_dir}/index.md",
@@ -271,7 +333,10 @@ def build_manifest(parts: list[TocPart]) -> dict:
                         f"-chapter-{chapter.number:02d}"
                     ),
                     "kind": "chapter",
+                    "content_type": PAGE_CONTENT_TYPES["chapter"],
                     "title": chapter.title,
+                    "collection_id": MAIN_PUBLICATION["collection_id"],
+                    "publication_id": MAIN_PUBLICATION["id"],
                     "part_number": part.number,
                     "chapter_number": chapter.number,
                     "canonical_url": chapter.url,
@@ -284,12 +349,14 @@ def build_manifest(parts: list[TocPart]) -> dict:
             )
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "book": dict(BOOK),
         "sources": {
             "table_of_contents": TOC_URL,
             "llms_txt": LLMS_URL,
         },
+        "collections": [dict(collection) for collection in COLLECTIONS],
+        "publications": [dict(MAIN_PUBLICATION)],
         "pages": pages,
     }
 
@@ -331,28 +398,223 @@ def _duplicates(values: list[str]) -> list[str]:
     return sorted(duplicates)
 
 
+def _safe_output_path(output: str) -> bool:
+    path = Path(output)
+    return bool(output) and not path.is_absolute() and ".." not in path.parts
+
+
+def _under(path: str, parent: str) -> bool:
+    return path == parent or path.startswith(f"{parent.rstrip('/')}/")
+
+
 def validate_manifest(manifest: dict) -> Report:
-    """Check internal consistency and the plan's expectations."""
+    """Check internal consistency across collections, publications and pages."""
 
     report = Report()
-    pages = manifest.get("pages", [])
+    collections = manifest.get("collections") or []
+    publications = manifest.get("publications") or []
+    pages = manifest.get("pages") or []
+
+    if manifest.get("schema_version") != 2:
+        report.errors.append(
+            f"manifest schema_version must be 2, found {manifest.get('schema_version')!r}"
+        )
+    if not collections:
+        report.errors.append("manifest contains no collections")
     if not pages:
         report.errors.append("manifest contains no pages")
         return report
 
-    report.errors.extend(f"duplicate id: {value}" for value in _duplicates([p["id"] for p in pages]))
+    all_ids = (
+        [collection.get("id", "") for collection in collections]
+        + [publication.get("id", "") for publication in publications]
+        + [page.get("id", "") for page in pages]
+    )
     report.errors.extend(
-        f"duplicate canonical URL: {value}"
-        for value in _duplicates([p["canonical_url"] for p in pages])
+        f"duplicate id: {value}" for value in _duplicates([value for value in all_ids if value])
+    )
+    report.errors.extend(
+        f"duplicate collection output path: {value}"
+        for value in _duplicates(
+            [
+                collection.get("output_path", "")
+                for collection in collections
+                if collection.get("output_path")
+            ]
+        )
+    )
+    report.errors.extend(
+        f"duplicate publication output path: {value}"
+        for value in _duplicates(
+            [
+                publication.get("output_path", "")
+                for publication in publications
+                if publication.get("output_path")
+            ]
+        )
     )
     report.errors.extend(
         f"duplicate output path: {value}"
-        for value in _duplicates([p["output_path"] for p in pages])
+        for value in _duplicates(
+            [page.get("output_path", "") for page in pages if page.get("output_path")]
+        )
     )
 
-    introductions = [p for p in pages if p["kind"] == "introduction"]
-    parts = [p for p in pages if p["kind"] == "part"]
-    chapters = [p for p in pages if p["kind"] == "chapter"]
+    collection_by_id: dict[str, dict] = {}
+    for collection in collections:
+        label = collection.get("id", "<unknown collection>")
+        for key in ("id", "title", "description", "collection_type", "output_path", "order"):
+            if not collection.get(key):
+                report.errors.append(f"{label}: collection is missing {key}")
+        output = collection.get("output_path", "")
+        if output and (not _safe_output_path(output) or not output.startswith("programme/")):
+            report.errors.append(f"{label}: unsafe collection output path: {output}")
+        collection_by_id[collection.get("id", "")] = collection
+
+    publication_by_id: dict[str, dict] = {}
+    for publication in publications:
+        label = publication.get("id", "<unknown publication>")
+        for key in (
+            "id",
+            "collection_id",
+            "title",
+            "source_url",
+            "source_format",
+            "document_type",
+            "output_path",
+            "order",
+        ):
+            if not publication.get(key):
+                report.errors.append(f"{label}: publication is missing {key}")
+        collection = collection_by_id.get(publication.get("collection_id", ""))
+        if collection is None:
+            report.errors.append(
+                f'{label}: unknown collection_id: {publication.get("collection_id")!r}'
+            )
+        output = publication.get("output_path", "")
+        if output and not _safe_output_path(output):
+            report.errors.append(f"{label}: unsafe publication output path: {output}")
+        if collection is not None and output:
+            collection_output = collection["output_path"]
+            if not _under(output, collection_output):
+                report.errors.append(
+                    f"{label}: output path is outside its collection: {output}"
+                )
+        publication_by_id[publication.get("id", "")] = publication
+
+    pages_by_publication: dict[str, list[dict]] = {}
+    reserved_paths = {
+        f'{collection["output_path"]}/{name}'
+        for collection in collections
+        for name in ("README.md", "index.md")
+    } | {
+        f'{publication["output_path"]}/{name}'
+        for publication in publications
+        for name in ("README.md", "index.md")
+    }
+    for page in pages:
+        label = page.get("id", "<unknown page>")
+        kind = page.get("kind")
+        if kind not in {"introduction", "part", "chapter", "section"}:
+            report.errors.append(f"{label}: unknown page kind: {kind!r}")
+        for key in (
+            "id",
+            "kind",
+            "content_type",
+            "title",
+            "collection_id",
+            "publication_id",
+            "canonical_url",
+            "output_path",
+            "order",
+        ):
+            if not page.get(key):
+                report.errors.append(f"{label}: page is missing {key}")
+
+        collection = collection_by_id.get(page.get("collection_id", ""))
+        publication = publication_by_id.get(page.get("publication_id", ""))
+        if collection is None:
+            report.errors.append(
+                f'{label}: unknown collection_id: {page.get("collection_id")!r}'
+            )
+        if publication is None:
+            report.errors.append(
+                f'{label}: unknown publication_id: {page.get("publication_id")!r}'
+            )
+        elif publication["collection_id"] != page.get("collection_id"):
+            report.errors.append(
+                f"{label}: collection_id does not match its publication"
+            )
+
+        output = page.get("output_path", "")
+        if output:
+            if output in reserved_paths:
+                report.errors.append(
+                    f"{label}: output path collides with generated navigation: {output}"
+                )
+            if not _safe_output_path(output):
+                report.errors.append(f"{label}: unsafe output path: {output}")
+            elif publication is not None and not _under(
+                output, publication["output_path"]
+            ):
+                report.errors.append(
+                    f"{label}: output path is outside its publication: {output}"
+                )
+            elif not output.startswith("programme/"):
+                report.errors.append(
+                    f"{label}: output path is not under programme/: {output}"
+                )
+
+        if page.get("canonical_url") and not page["canonical_url"].startswith(
+            "https://"
+        ):
+            report.errors.append(
+                f'{label}: canonical URL is not HTTPS: {page["canonical_url"]}'
+            )
+
+        pages_by_publication.setdefault(page.get("publication_id", ""), []).append(page)
+
+    book_pages = pages_by_publication.get(MAIN_PUBLICATION["id"], [])
+    for page in book_pages:
+        label = page["id"]
+        if not is_book_url(page["canonical_url"]):
+            report.errors.append(
+                f'{label}: canonical URL is outside the book: '
+                f'{page["canonical_url"]}'
+            )
+        expected_type = PAGE_CONTENT_TYPES.get(page["kind"])
+        if expected_type is not None and page.get("content_type") != expected_type:
+            report.errors.append(
+                f"{label}: content_type is {page.get('content_type')!r}, "
+                f"expected {expected_type!r}"
+            )
+        output = page["output_path"]
+        if page["kind"] == "introduction":
+            expected_path = f'{MAIN_PUBLICATION["output_path"]}/introduction.md'
+            if output != expected_path:
+                report.errors.append(
+                    f"{label}: unexpected output path: {output}"
+                )
+        elif page["kind"] == "part":
+            expected_prefix = (
+                f'{MAIN_PUBLICATION["output_path"]}/{page["part_number"]:02d}-'
+            )
+            if not output.startswith(expected_prefix) or not output.endswith("/index.md"):
+                report.errors.append(
+                    f"{label}: unexpected output path: {output}"
+                )
+        elif page["kind"] == "chapter":
+            expected_prefix = (
+                f'{MAIN_PUBLICATION["output_path"]}/{page["part_number"]:02d}-'
+            )
+            if not output.startswith(expected_prefix):
+                report.errors.append(
+                    f"{label}: unexpected output path: {output}"
+                )
+
+    introductions = [p for p in book_pages if p["kind"] == "introduction"]
+    parts = [p for p in book_pages if p["kind"] == "part"]
+    chapters = [p for p in book_pages if p["kind"] == "chapter"]
 
     if len(introductions) != 1:
         report.errors.append(
@@ -388,34 +650,7 @@ def validate_manifest(manifest: dict) -> Report:
                     f'{chapter["canonical_url"]} (expected prefix {part_prefix})'
                 )
 
-    for page in pages:
-        kind = page.get("kind")
-        if kind not in {"introduction", "part", "chapter"}:
-            report.errors.append(
-                f'{page.get("id", "<unknown>")}: unknown page kind: {kind!r}'
-            )
-            continue
-        if not is_book_url(page["canonical_url"]):
-            report.errors.append(
-                f'{page["id"]}: canonical URL is outside the book: '
-                f'{page["canonical_url"]}'
-            )
-        output = page["output_path"]
-        if not output.startswith("programme/"):
-            report.errors.append(f'{page["id"]}: output path is not under programme/: {output}')
-        if ".." in Path(output).parts or Path(output).is_absolute():
-            report.errors.append(f'{page["id"]}: unsafe output path: {output}')
-
-        if kind == "introduction":
-            matches = output == "programme/introduction.md"
-        else:
-            matches = output.startswith(f'programme/{page["part_number"]:02d}-')
-        if not matches:
-            report.errors.append(
-                f'{page["id"]}: unexpected output path: {output}'
-            )
-
-    counts = Counter(page["kind"] for page in pages)
+    counts = Counter(page["kind"] for page in book_pages)
     for kind, expected in EXPECTED_COUNTS.items():
         actual = counts.get(kind, 0)
         if actual != expected:
@@ -424,9 +659,6 @@ def validate_manifest(manifest: dict) -> Report:
                 "the live book may have changed — follow the current table of contents"
             )
 
-    if counts.get("introduction", 0) + counts.get("part", 0) + counts.get("chapter", 0) != len(pages):
-        report.errors.append("unknown page kind in manifest")
-
     return report
 
 
@@ -434,7 +666,11 @@ def cross_check(manifest: dict, llms_text: str) -> Report:
     """Compare the TOC manifest with the site-wide ``llms.txt`` inventory."""
 
     report = Report()
-    toc_urls = {page["canonical_url"] for page in manifest["pages"]}
+    toc_urls = {
+        page["canonical_url"]
+        for page in manifest["pages"]
+        if page.get("publication_id") == MAIN_PUBLICATION["id"]
+    }
     llms_urls = extract_llms_urls(llms_text)
 
     repeated = _duplicates(llms_urls)
@@ -470,18 +706,48 @@ def render_report(manifest: dict, report: Report) -> str:
     counts = Counter(page["kind"] for page in pages)
 
     lines = [
-        "# Discovery report — LFI 2027 programme book",
+        "# Discovery report — LFI 2027 programme corpus",
         "",
         "## Sources",
         "",
         f"- Table of contents: {manifest['sources']['table_of_contents']}",
         f"- LLM index: {manifest['sources']['llms_txt']}",
         "",
-        "## Inventory",
+        "## Collections",
         "",
-        "| Kind | Count |",
-        "| --- | ---: |",
+        "| ID | Title | Output |",
+        "| --- | --- | --- |",
     ]
+    for collection in manifest["collections"]:
+        lines.append(
+            f"| `{collection['id']}` | {collection['title']} | "
+            f"`{collection['output_path']}` |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Publications",
+            "",
+            "| ID | Collection | Title | Output |",
+            "| --- | --- | --- | --- |",
+        ]
+    )
+    for publication in manifest["publications"]:
+        lines.append(
+            f"| `{publication['id']}` | `{publication['collection_id']}` | "
+            f"{publication['title']} | `{publication['output_path']}` |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Inventory",
+            "",
+            "| Kind | Count |",
+            "| --- | ---: |",
+        ]
+    )
     for kind in ("introduction", "part", "chapter"):
         lines.append(f"| {kind} | {counts.get(kind, 0)} |")
     lines.append(f"| **total** | **{len(pages)}** |")

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "lfi-programme"
 version = "0.1.0"
-description = "Source-faithful Markdown edition of the official LFI 2027 programme book"
+description = "Source-faithful Markdown corpus of the official LFI 2027 programme and related publications"
 requires-python = ">=3.12"
 dependencies = [
   "beautifulsoup4>=4.12",

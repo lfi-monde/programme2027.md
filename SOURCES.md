@@ -1,9 +1,23 @@
-# Sources — LFI 2027 programme book
+# Sources — LFI 2027 programme corpus
 
-This repository is a community-generated Markdown conversion of the official online book
-*L’Avenir en commun*, published on [melenchon2027.fr](https://melenchon2027.fr/).
-The website remains the authoritative source. This repository is not an official publication
-or an official transcript.
+This repository is a community-generated Markdown corpus of the official online
+*L’Avenir en commun* programme book, published on
+[melenchon2027.fr](https://melenchon2027.fr/). The corpus is organised into four
+collections; only `livre-principal` currently has an inventoried source set.
+The website remains the authoritative source. This repository is not an official
+publication or an official transcript.
+
+## Corpus collections
+
+| Collection | Contents | Inventory status |
+| --- | --- | --- |
+| `livre-principal` | *L’Avenir en commun*, the main programme book | 30 source pages inventoried |
+| `livrets-thematiques` | Official thematic booklets | Not yet inventoried |
+| `plans-investissement` | Official sectoral investment plans | Not yet inventoried |
+| `autour-du-programme` | Other official programme-related material | Not yet inventoried |
+
+A supplementary publication does not amend or replace the main book. Their inventories
+will be added only from official collection pages and publication URLs.
 
 ## Discovery inputs
 
@@ -14,8 +28,9 @@ or an official transcript.
 
 The table of contents is the primary source for structure. `llms.txt` is used only as a URL
 inventory and cross-check. Other programme-related pages listed in `llms.txt` — thematic
-plans, comparators, and the `/programme/synthese-des-contributions/` chapters — are outside
-the book and are excluded.
+plans, comparators, and the `/programme/synthese-des-contributions/` chapters — belong to
+the supplementary collections and are not part of the main book inventory. They will be
+admitted separately, from their official collection pages, in a later phase.
 
 The proof-of-concept pages returned HTTP 200 during inspection: the introduction,
 Part 1 Chapter 1, and Part 6 Chapter 3. The full conversion later fetched every page in
@@ -34,74 +49,77 @@ the inventory, including all six part pages.
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| introduction | Introduction : Vers une nouvelle France | <https://melenchon2027.fr/programme/livre/introduction> | `programme/introduction.md` |
+| introduction | Introduction : Vers une nouvelle France | <https://melenchon2027.fr/programme/livre/introduction> | `programme/livre-principal/introduction.md` |
 
 ### Partie 1 – Pour une bifurcation écologique et sociale
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 1 – Pour une bifurcation écologique et sociale | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale> | `programme/01-pour-une-bifurcation-ecologique-et-sociale/index.md` |
-| chapter | Chapitre 1 : Planification écologique | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1> | `programme/01-pour-une-bifurcation-ecologique-et-sociale/01-planification-ecologique.md` |
-| chapter | Chapitre 2 : Produire nous-mêmes pour répondre aux besoins | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre2> | `programme/01-pour-une-bifurcation-ecologique-et-sociale/02-produire-nous-memes-pour-repondre-aux-besoins.md` |
-| chapter | Chapitre 3 : Les grands chantiers de la bifurcation écologique | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3> | `programme/01-pour-une-bifurcation-ecologique-et-sociale/03-les-grands-chantiers-de-la-bifurcation-ecologique.md` |
+| part | Partie 1 – Pour une bifurcation écologique et sociale | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale> | `programme/livre-principal/01-pour-une-bifurcation-ecologique-et-sociale/index.md` |
+| chapter | Chapitre 1 : Planification écologique | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1> | `programme/livre-principal/01-pour-une-bifurcation-ecologique-et-sociale/01-planification-ecologique.md` |
+| chapter | Chapitre 2 : Produire nous-mêmes pour répondre aux besoins | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre2> | `programme/livre-principal/01-pour-une-bifurcation-ecologique-et-sociale/02-produire-nous-memes-pour-repondre-aux-besoins.md` |
+| chapter | Chapitre 3 : Les grands chantiers de la bifurcation écologique | <https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3> | `programme/livre-principal/01-pour-une-bifurcation-ecologique-et-sociale/03-les-grands-chantiers-de-la-bifurcation-ecologique.md` |
 
 ### Partie 2 – Une économie au service des besoins
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 2 – Une économie au service des besoins | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins> | `programme/02-une-economie-au-service-des-besoins/index.md` |
-| chapter | Chapitre 1 : L’ère d’un nouveau collectivisme | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1> | `programme/02-une-economie-au-service-des-besoins/01-l-ere-d-un-nouveau-collectivisme.md` |
-| chapter | Chapitre 2 : Partager les richesses | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2> | `programme/02-une-economie-au-service-des-besoins/02-partager-les-richesses.md` |
-| chapter | Chapitre 3 : Un pacte productif pour répondre aux besoins | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre3> | `programme/02-une-economie-au-service-des-besoins/03-un-pacte-productif-pour-repondre-aux-besoins.md` |
+| part | Partie 2 – Une économie au service des besoins | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins> | `programme/livre-principal/02-une-economie-au-service-des-besoins/index.md` |
+| chapter | Chapitre 1 : L’ère d’un nouveau collectivisme | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1> | `programme/livre-principal/02-une-economie-au-service-des-besoins/01-l-ere-d-un-nouveau-collectivisme.md` |
+| chapter | Chapitre 2 : Partager les richesses | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2> | `programme/livre-principal/02-une-economie-au-service-des-besoins/02-partager-les-richesses.md` |
+| chapter | Chapitre 3 : Un pacte productif pour répondre aux besoins | <https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre3> | `programme/livre-principal/02-une-economie-au-service-des-besoins/03-un-pacte-productif-pour-repondre-aux-besoins.md` |
 
 ### Partie 3 – Mettre en sécurité sociale
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 3 – Mettre en sécurité sociale | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale> | `programme/03-mettre-en-securite-sociale/index.md` |
-| chapter | Chapitre 1 : À chacun selon ses besoins | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1> | `programme/03-mettre-en-securite-sociale/01-a-chacun-selon-ses-besoins.md` |
-| chapter | Chapitre 2 : Une République de l’égalité réelle et des droits nouveaux | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2> | `programme/03-mettre-en-securite-sociale/02-une-republique-de-l-egalite-reelle-et-des-droits-nouveaux.md` |
-| chapter | Chapitre 3 : Entrer pleinement dans l’ère de l’émancipation des femmes | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre3> | `programme/03-mettre-en-securite-sociale/03-entrer-pleinement-dans-l-ere-de-l-emancipation-des-femmes.md` |
-| chapter | Chapitre 4 : Faire triompher l’égalité contre le racisme et les discriminations | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4> | `programme/03-mettre-en-securite-sociale/04-faire-triompher-l-egalite-contre-le-racisme-et-les-discriminations.md` |
+| part | Partie 3 – Mettre en sécurité sociale | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale> | `programme/livre-principal/03-mettre-en-securite-sociale/index.md` |
+| chapter | Chapitre 1 : À chacun selon ses besoins | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1> | `programme/livre-principal/03-mettre-en-securite-sociale/01-a-chacun-selon-ses-besoins.md` |
+| chapter | Chapitre 2 : Une République de l’égalité réelle et des droits nouveaux | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2> | `programme/livre-principal/03-mettre-en-securite-sociale/02-une-republique-de-l-egalite-reelle-et-des-droits-nouveaux.md` |
+| chapter | Chapitre 3 : Entrer pleinement dans l’ère de l’émancipation des femmes | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre3> | `programme/livre-principal/03-mettre-en-securite-sociale/03-entrer-pleinement-dans-l-ere-de-l-emancipation-des-femmes.md` |
+| chapter | Chapitre 4 : Faire triompher l’égalité contre le racisme et les discriminations | <https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4> | `programme/livre-principal/03-mettre-en-securite-sociale/04-faire-triompher-l-egalite-contre-le-racisme-et-les-discriminations.md` |
 
 ### Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/index.md` |
-| chapter | Chapitre 1 : Les nouveaux droits de l’espèce : protéger les biens communs | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre1> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/01-les-nouveaux-droits-de-l-espece-proteger-les-biens-communs.md` |
-| chapter | Chapitre 2 : Élever le niveau d’éducation et de savoirs | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/02-elever-le-niveau-d-education-et-de-savoirs.md` |
-| chapter | Chapitre 3 : Humaniser par la culture et le sport | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre3> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/03-humaniser-par-la-culture-et-le-sport.md` |
-| chapter | Chapitre 4 : Faire de la santé un enjeu global | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/04-faire-de-la-sante-un-enjeu-global.md` |
-| chapter | Chapitre 5 : Entrer en mer sans saccage | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre5> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/05-entrer-en-mer-sans-saccage.md` |
-| chapter | Chapitre 6 : Mettre le spatial au service de l’intérêt général humain | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre6> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/06-mettre-le-spatial-au-service-de-l-interet-general-humain.md` |
-| chapter | Chapitre 7 : Démocratiser la révolution numérique | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre7> | `programme/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/07-democratiser-la-revolution-numerique.md` |
+| part | Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite> | `programme/livre-principal/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/index.md` |
+| chapter | Chapitre 1 : Les nouveaux droits de l’espèce : protéger les biens communs | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre1> | `programme/livre-principal/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/01-les-nouveaux-droits-de-l-espece-proteger-les-biens-communs.md` |
+| chapter | Chapitre 2 : Élever le niveau d’éducation et de savoirs | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2> | `programme/livre-principal/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/02-elever-le-niveau-d-education-et-de-savoirs.md` |
+| chapter | Chapitre 3 : Humaniser par la culture et le sport | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre3> | `programme/livre-principal/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/03-humaniser-par-la-culture-et-le-sport.md` |
+| chapter | Chapitre 4 : Faire de la santé un enjeu global | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4> | `programme/livre-principal/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/04-faire-de-la-sante-un-enjeu-global.md` |
+| chapter | Chapitre 5 : Entrer en mer sans saccage | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre5> | `programme/livre-principal/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/05-entrer-en-mer-sans-saccage.md` |
+| chapter | Chapitre 6 : Mettre le spatial au service de l’intérêt général humain | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre6> | `programme/livre-principal/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/06-mettre-le-spatial-au-service-de-l-interet-general-humain.md` |
+| chapter | Chapitre 7 : Démocratiser la révolution numérique | <https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre7> | `programme/livre-principal/04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/07-democratiser-la-revolution-numerique.md` |
 
 ### Partie 5 – Fonder la 6e République
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 5 – Fonder la 6e République | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique> | `programme/05-fonder-la-6e-republique/index.md` |
-| chapter | Chapitre 1 : Le pouvoir au peuple | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1> | `programme/05-fonder-la-6e-republique/01-le-pouvoir-au-peuple.md` |
-| chapter | Chapitre 2 : Libertés publiques et sûreté | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2> | `programme/05-fonder-la-6e-republique/02-libertes-publiques-et-surete.md` |
-| chapter | Chapitre 3 : Une France sans déserts de droits | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3> | `programme/05-fonder-la-6e-republique/03-une-france-sans-deserts-de-droits.md` |
+| part | Partie 5 – Fonder la 6e République | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique> | `programme/livre-principal/05-fonder-la-6e-republique/index.md` |
+| chapter | Chapitre 1 : Le pouvoir au peuple | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1> | `programme/livre-principal/05-fonder-la-6e-republique/01-le-pouvoir-au-peuple.md` |
+| chapter | Chapitre 2 : Libertés publiques et sûreté | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2> | `programme/livre-principal/05-fonder-la-6e-republique/02-libertes-publiques-et-surete.md` |
+| chapter | Chapitre 3 : Une France sans déserts de droits | <https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3> | `programme/livre-principal/05-fonder-la-6e-republique/03-une-france-sans-deserts-de-droits.md` |
 
 ### Partie 6 – Un monde ordonné
 
 | Kind | Title | Source URL | Local path |
 | --- | --- | --- | --- |
-| part | Partie 6 – Un monde ordonné | <https://melenchon2027.fr/programme/livre/un-monde-ordonne> | `programme/06-un-monde-ordonne/index.md` |
-| chapter | Chapitre 1 : Se libérer du libéralisme en Europe | <https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1> | `programme/06-un-monde-ordonne/01-se-liberer-du-liberalisme-en-europe.md` |
-| chapter | Chapitre 2 : Une France indépendante au service de la paix | <https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2> | `programme/06-un-monde-ordonne/02-une-france-independante-au-service-de-la-paix.md` |
-| chapter | Chapitre 3 : Les nouvelles coopérations de la diplomatie altermondialiste | <https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3> | `programme/06-un-monde-ordonne/03-les-nouvelles-cooperations-de-la-diplomatie-altermondialiste.md` |
+| part | Partie 6 – Un monde ordonné | <https://melenchon2027.fr/programme/livre/un-monde-ordonne> | `programme/livre-principal/06-un-monde-ordonne/index.md` |
+| chapter | Chapitre 1 : Se libérer du libéralisme en Europe | <https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1> | `programme/livre-principal/06-un-monde-ordonne/01-se-liberer-du-liberalisme-en-europe.md` |
+| chapter | Chapitre 2 : Une France indépendante au service de la paix | <https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2> | `programme/livre-principal/06-un-monde-ordonne/02-une-france-independante-au-service-de-la-paix.md` |
+| chapter | Chapitre 3 : Les nouvelles coopérations de la diplomatie altermondialiste | <https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3> | `programme/livre-principal/06-un-monde-ordonne/03-les-nouvelles-cooperations-de-la-diplomatie-altermondialiste.md` |
 
 ## Identifiers
 
+- Collection `livre-principal`
+- Publication `lfi-2027-book` (*L’Avenir en commun*)
 - Introduction: `lfi-2027-book-introduction`
 - Part N: `lfi-2027-book-part-NN`
 - Chapter M of part N: `lfi-2027-book-part-NN-chapter-MM`
 
-Identifiers are derived from document position, not from mutable titles.
+Identifiers are derived from document position, not from mutable titles. Existing
+main-book IDs are preserved after the move to `programme/livre-principal/`.
 
 ## Known source discrepancies and notes
 

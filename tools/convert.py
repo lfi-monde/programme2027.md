@@ -278,7 +278,7 @@ def insert_nav(content: str, nav_line: str) -> str:
 
 
 def render_frontmatter(page: dict, title: str, retrieved_at: str) -> str:
-    content_type = {
+    content_type = page.get("content_type") or {
         "introduction": "programme_introduction",
         "part": "programme_part",
         "chapter": "programme_chapter",
@@ -286,11 +286,15 @@ def render_frontmatter(page: dict, title: str, retrieved_at: str) -> str:
     data: dict = {
         "id": page["id"],
         "title": title,
-        "document": DOCUMENT,
-        "edition": EDITION,
+        "document": page.get("document", DOCUMENT),
+        "edition": page.get("edition", EDITION),
         "content_type": content_type,
-        "language": LANGUAGE,
+        "language": page.get("language", LANGUAGE),
     }
+    if page.get("collection_id"):
+        data["collection_id"] = page["collection_id"]
+    if page.get("publication_id"):
+        data["publication_id"] = page["publication_id"]
     if page["kind"] in {"part", "chapter"}:
         data["part_number"] = page["part_number"]
     if page["kind"] == "chapter":

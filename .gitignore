@@ -10,5 +10,5 @@ __pycache__/
 .venv/
 *.egg-info/
 
-# Local source cache (see docs/design.md §5.1)
+# Local source cache (see docs/design.md)
 .cache/
