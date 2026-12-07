@@ -5,14 +5,14 @@ publications, starting with the *L’Avenir en commun* programme book published 
 [melenchon2027.fr](https://melenchon2027.fr/).
 
 The repository is organised into four collections under `programme/`. Only the main book
-currently contains converted content; the other collections are ready for the official
-publications that will be inventoried next.
+currently contains converted content; the supplementary publications are inventoried and
+await conversion.
 
 <!-- BEGIN GENERATED SITEMAP -->
 ## Collections
 
 - [Livre principal](programme/livre-principal/README.md) · [index](programme/livre-principal/index.md) — Le livre-programme officiel L’Avenir en commun.
-- [Livrets thématiques](programme/livrets-thematiques/README.md) · [index](programme/livrets-thematiques/index.md) — Livrets thématiques officiels associés au programme.
+- [Plans thématiques](programme/livrets-thematiques/README.md) · [index](programme/livrets-thematiques/index.md) — Plans thématiques officiels associés au programme.
 - [Plans d’investissement](programme/plans-investissement/README.md) · [index](programme/plans-investissement/index.md) — Plans d’investissement sectoriels officiels.
 - [Autour du programme](programme/autour-du-programme/README.md) · [index](programme/autour-du-programme/index.md) — Autres documents officiels liés au programme.
 
@@ -53,7 +53,7 @@ publications that will be inventoried next.
   - [Chapitre 2 : Une France indépendante au service de la paix](programme/livre-principal/06-un-monde-ordonne/02-une-france-independante-au-service-de-la-paix.md)
   - [Chapitre 3 : Les nouvelles coopérations de la diplomatie altermondialiste](programme/livre-principal/06-un-monde-ordonne/03-les-nouvelles-cooperations-de-la-diplomatie-altermondialiste.md)
 
-### Livrets thématiques
+### Plans thématiques
 
 _No publications inventoried yet._
 
@@ -201,4 +201,5 @@ Files whose sources no longer exist are then simply not recreated.
 - [`docs/plan.md`](docs/plan.md): milestones and acceptance criteria.
 - [`docs/conversion.md`](docs/conversion.md): extraction, Markdown output, generation, and limitations.
 - [`docs/migration.md`](docs/migration.md): old-to-new path mapping and manifest migration.
+- [`docs/inventory.md`](docs/inventory.md): reviewed supplementary publication inventory and inclusion boundary.
 - [`SOURCES.md`](SOURCES.md): source inventory, canonical URLs, and known discrepancies.

@@ -8,7 +8,7 @@ Index des collections et publications du corpus 2027.
 - [Index de la collection](livre-principal/index.md)
   - [L’Avenir en commun](livre-principal/index.md)
 
-## Livrets thématiques
+## Plans thématiques
 
 - [Présentation de la collection](livrets-thematiques/README.md)
 - [Index de la collection](livrets-thematiques/index.md)

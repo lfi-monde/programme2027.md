@@ -1,9 +1,10 @@
 # Sources — LFI 2027 programme corpus
 
 This repository is a community-generated Markdown corpus of the official online
-*L’Avenir en commun* programme book, published on
+*L’Avenir en commun* programme book and related official publications, published on
 [melenchon2027.fr](https://melenchon2027.fr/). The corpus is organised into four
-collections; only `livre-principal` currently has an inventoried source set.
+collections. Only `livre-principal` is currently converted; the supplementary publications
+are inventoried in [`docs/inventory.md`](docs/inventory.md) and await review.
 The website remains the authoritative source. This repository is not an official
 publication or an official transcript.
 
@@ -11,13 +12,13 @@ publication or an official transcript.
 
 | Collection | Contents | Inventory status |
 | --- | --- | --- |
-| `livre-principal` | *L’Avenir en commun*, the main programme book | 30 source pages inventoried |
-| `livrets-thematiques` | Official thematic booklets | Not yet inventoried |
-| `plans-investissement` | Official sectoral investment plans | Not yet inventoried |
-| `autour-du-programme` | Other official programme-related material | Not yet inventoried |
+| `livre-principal` | *L’Avenir en commun*, the main programme book | 30 source pages converted |
+| `livrets-thematiques` | Official thematic plans | 9 publications inventoried; conversion pending |
+| `plans-investissement` | Official sectoral investment plans | 3 publications inventoried; conversion pending |
+| `autour-du-programme` | Other official programme-related material | 2 publications inventoried; conversion pending |
 
 A supplementary publication does not amend or replace the main book. Their inventories
-will be added only from official collection pages and publication URLs.
+were built only from official collection pages and publication URLs.
 
 ## Discovery inputs
 
@@ -27,16 +28,22 @@ will be added only from official collection pages and publication URLs.
 - HTTP client: `lfi-programme-md/0.1`
 
 The table of contents is the primary source for structure. `llms.txt` is used only as a URL
-inventory and cross-check. Other programme-related pages listed in `llms.txt` — thematic
-plans, comparators, and the `/programme/synthese-des-contributions/` chapters — belong to
-the supplementary collections and are not part of the main book inventory. They will be
-admitted separately, from their official collection pages, in a later phase.
+inventory and cross-check. Other programme-related pages listed in `llms.txt` belong to
+the supplementary collections and are not part of the main book inventory. Their admission
+is governed by the reviewed boundary in `docs/inventory.md`.
 
 The proof-of-concept pages returned HTTP 200 during inspection: the introduction,
 Part 1 Chapter 1, and Part 6 Chapter 3. The full conversion later fetched every page in
 the inventory, including all six part pages.
 
-## Inventory
+## Supplementary inventory
+
+The detailed Milestone 4 inventory is in [`docs/inventory.md`](docs/inventory.md). It
+records the official index URLs, exact titles, canonical URLs, formats, proposed IDs,
+output directories, source boundaries and the review decisions. No supplementary
+publication is added to `manifest.json` until that inventory is approved.
+
+## Main-book inventory
 
 | Kind | Count |
 | --- | ---: |
@@ -119,7 +126,8 @@ the inventory, including all six part pages.
 - Chapter M of part N: `lfi-2027-book-part-NN-chapter-MM`
 
 Identifiers are derived from document position, not from mutable titles. Existing
-main-book IDs are preserved after the move to `programme/livre-principal/`.
+main-book IDs are preserved after the move to `programme/livre-principal/`. Proposed
+supplementary publication IDs are listed in `docs/inventory.md`.
 
 ## Known source discrepancies and notes
 
@@ -136,6 +144,18 @@ main-book IDs are preserved after the move to `programme/livre-principal/`.
    title is the plain-text “6e République”.
 5. **Repeated chapter slugs.** Official chapter URLs repeat `chapitre1`, `chapitre2`, …
    within each part. Stable IDs and output paths add the part number, so they remain unique.
+6. **Thematic plans, not “booklets”.** The current official index calls the supplementary
+   thematic documents “Les plans thématiques”. The repository keeps the collection ID
+   `livrets-thematiques` for continuity and uses “Plans thématiques” as its display title.
+7. **Mixed supplementary URL prefixes.** Some thematic and investment pages are under
+   `/programme/...`, others under `/...`. The canonical URL is the exact link used by the
+   official index; do not normalise the prefix.
+8. **Stale contribution chapter URLs in `llms.txt`.** Several
+   `/programme/synthese-des-contributions/chapitre-*` links from `llms.txt` return 404 or
+   are not the current page. The current synthesis page is the canonical source.
+9. **Supporting pages excluded from this phase.** The contributions synthesis, the
+   auditions page and the coalition agreements page were inspected but are not admitted
+   to the corpus. See `docs/inventory.md` for the inclusion boundary and the reasons.
 
 ## Per-page metadata
 

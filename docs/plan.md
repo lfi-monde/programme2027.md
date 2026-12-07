@@ -5,7 +5,7 @@
 Evolve the existing repository into a source-faithful, navigable Markdown corpus covering:
 
 1. The main 2027 programme book, *L'Avenir en commun*.
-2. Official thematic booklets.
+2. Official thematic plans.
 3. Official investment plans.
 4. Other official material directly related to the programme, collected under **Autour du programme**.
 
@@ -98,10 +98,8 @@ The work includes a deliberate migration of the existing book from `programme/` 
     └── autour-du-programme/
         ├── README.md
         ├── index.md
-        ├── synthese-des-contributions/
-        ├── auditions-programmatiques/
-        ├── comparateurs/
-        └── ...
+        ├── pole-public-bancaire/
+        └── comptes-publics/
 ```
 
 This is the target convention, not a claim that every illustrative subdirectory or publication has already been inventoried. Add only collections and documents supported by official sources.
@@ -113,11 +111,11 @@ Use readable, accent-free slugs and numeric prefixes where ordering matters. Kee
 | Directory | Meaning |
 |---|---|
 | `livre-principal/` | The central programme book, *L'Avenir en commun* |
-| `livrets-thematiques/` | Official thematic policy booklets |
+| `livrets-thematiques/` | Official thematic plans |
 | `plans-investissement/` | Official sectoral investment plans |
 | `autour-du-programme/` | Other official programme-related supporting material |
 
-`Autour du programme` is a heterogeneous collection. Its contents should be classified by document type where that helps navigation. Do not imply that contributions, hearings or comparisons have the same status as formal programme commitments.
+`Autour du programme` is a heterogeneous collection. Its contents should be classified by document type where that helps navigation. The current inventory admits only the two supporting PDFs; do not imply that they have the same status as formal programme commitments.
 
 ## 4. Root README sitemap
 
@@ -258,7 +256,7 @@ Before conversion, produce a reviewable inventory for each supplementary collect
 ### Milestone 6 — Update the Agent Skill and source documentation
 
 1. Extend the existing skill to search all four collections.
-2. Explain the different evidential roles of the main book, thematic booklets, investment plans and supporting material.
+2. Explain the different evidential roles of the main book, thematic plans, investment plans and supporting material.
 3. Require citations to identify the publication, section, local file and official source URL.
 4. Make clear that a supplementary publication does not silently amend the main book.
 5. Update `SOURCES.md` and the repository documentation to reflect the expanded scope.

@@ -22,9 +22,9 @@ The repository contains four collections. They are separate document collections
 | Collection | Contents | How to use it |
 |---|---|---|
 | `livre-principal` | *L'Avenir en commun*, the main programme book | Primary source for the programme's formal structure and commitments |
-| `livrets-thematiques` | Official thematic booklets | Additional detail and policy development on particular subjects |
+| `livrets-thematiques` | Official thematic plans | Additional detail and policy development on particular subjects |
 | `plans-investissement` | Official sectoral investment plans | Sector-specific production, investment and implementation detail |
-| `autour-du-programme` | Other official programme-related material, such as contributions, hearings or comparisons where admitted | Supporting context; interpret according to the type and provenance of each document |
+| `autour-du-programme` | Other official programme-related material where admitted | Supporting context; interpret according to the type and provenance of each document |
 
 A supplementary publication does not silently amend or replace the main book. If sources differ, preserve each source faithfully and make the discrepancy visible. Do not reconcile them by rewriting either source.
 
@@ -93,13 +93,11 @@ Do not crawl the entire campaign site indiscriminately. Record the inclusion rat
     └── autour-du-programme/
         ├── README.md
         ├── index.md
-        ├── synthese-des-contributions/
-        ├── auditions-programmatiques/
-        ├── comparateurs/
-        └── ...
+        ├── pole-public-bancaire/
+        └── comptes-publics/
 ```
 
-The illustrative subdirectories under `autour-du-programme/` are document-type groupings, not a claim that all such material has been inventoried. Add only source-backed content. If another type is admitted, give it a clear type and place it in the appropriate collection.
+The `autour-du-programme` tree currently contains only the two admitted PDF publications. Do not add contributions, auditions or coalition pages unless a later decision explicitly admits them.
 
 Use stable, readable, accent-free slugs. Use numeric prefixes where ordering matters. Keep exact source titles in headings and metadata.
 
@@ -346,8 +344,8 @@ It should:
 
 - Search the relevant collection and its generated indexes before answering.
 - Treat `livre-principal` as the central source for formal programme commitments.
-- Use thematic booklets and investment plans for additional detail, while identifying which publication supports each claim.
-- Treat `autour-du-programme` according to each document's provenance and type; contributions or comparisons must not be represented automatically as official programme commitments.
+- Use thematic plans and investment plans for additional detail, while identifying which publication supports each claim.
+- Treat `autour-du-programme` according to each document's provenance and type; supporting material must not be represented automatically as official programme commitments.
 - Open the exact Markdown file and relevant section before quoting or making a source-specific claim.
 - Cite the publication title, section/chapter, local file path and official source URL.
 - Distinguish verbatim quotation from paraphrase.

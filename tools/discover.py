@@ -61,8 +61,8 @@ COLLECTIONS = (
     },
     {
         "id": "livrets-thematiques",
-        "title": "Livrets thématiques",
-        "description": "Livrets thématiques officiels associés au programme.",
+        "title": "Plans thématiques",
+        "description": "Plans thématiques officiels associés au programme.",
         "collection_type": "thematic_booklets",
         "output_path": "programme/livrets-thematiques",
         "order": 2,

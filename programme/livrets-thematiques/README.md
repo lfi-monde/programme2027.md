@@ -1,6 +1,6 @@
-# Livrets thématiques
+# Plans thématiques
 
-Livrets thématiques officiels associés au programme.
+Plans thématiques officiels associés au programme.
 
 ## Publications
 
