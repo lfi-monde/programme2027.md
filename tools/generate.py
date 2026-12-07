@@ -114,9 +114,11 @@ def programme_index_content(manifest: dict) -> str:
         "",
     ]
     for number, part in enumerate(parts, start=1):
-        lines.append(
-            f"{number}. [{part['title']}]({part_directory(part).name}/index.md)"
-        )
+        directory = part_directory(part).name
+        lines.append(f"{number}. [{part['title']}]({directory}/index.md)")
+        for chapter in chapters_for(manifest, part["part_number"]):
+            name = Path(chapter["output_path"]).name
+            lines.append(f"   - [{chapter['title']}]({directory}/{name})")
     lines.extend([""])
     return "\n".join(lines)
 

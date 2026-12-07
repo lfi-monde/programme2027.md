@@ -104,6 +104,20 @@ def test_part_readme_content_includes_intro_and_chapter_links() -> None:
     assert "[Source officielle](https://melenchon2027.fr/programme/livre/une-partie)" in content
 
 
+def test_programme_index_content_lists_chapters_under_parts() -> None:
+    content = generate.programme_index_content(manifest())
+
+    # The root index links the introduction and the part page...
+    assert "- [Introduction](introduction.md)" in content
+    assert "1. [Partie 1 – Une partie](01-une-partie/index.md)" in content
+    # ...and every chapter of the part, nested under it, in manifest order.
+    assert "   - [Chapitre 1 : Premier](01-une-partie/01-premier.md)" in content
+    assert "   - [Chapitre 2 : Deuxième](01-une-partie/02-deuxieme.md)" in content
+    assert content.index("01-une-partie/01-premier.md") < content.index(
+        "01-une-partie/02-deuxieme.md"
+    )
+
+
 def test_generate_writes_part_pages_and_navigation(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(generate, "fetch_text", lambda url, **kwargs: FakeResult(PART_HTML))
     manifest_path = write_manifest(tmp_path)
@@ -134,12 +148,10 @@ def test_generate_writes_part_pages_and_navigation(tmp_path, monkeypatch) -> Non
     assert "- [Chapitre 1 : Premier](01-premier.md)" in part_page_text
     assert "- [Chapitre 2 : Deuxième](02-deuxieme.md)" in part_page_text
 
-    assert "01-une-partie/index.md" in (out_root / "programme/index.md").read_text(
-        encoding="utf-8"
-    )
-    assert "README.md" not in (out_root / "programme/index.md").read_text(
-        encoding="utf-8"
-    )
+    index_text = (out_root / "programme/index.md").read_text(encoding="utf-8")
+    assert "01-une-partie/index.md" in index_text
+    assert "   - [Chapitre 1 : Premier](01-une-partie/01-premier.md)" in index_text
+    assert "README.md" not in index_text
 
     check_args = [
         "--manifest",

@@ -67,7 +67,7 @@ The directory names should use stable numeric prefixes for ordering and readable
 - Root `README.md`: what the repository is, what it includes, source provenance, limitations, and how to update it.
 - `SOURCES.md`: inventory of official source pages, source URLs, retrieval dates, and known discrepancies.
 - `programme/index.md`: explains the scope of the programme directory and links to the
-  introduction and all six parts.
+  introduction, all six parts, and every chapter (nested under its part).
 - Part `index.md`: describes the scope of the part using only source-derived information;
   avoid adding an interpretive summary, then lists its chapters.
 - Chapter Markdown: one source page per file, converted without rewriting.

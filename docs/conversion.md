@@ -41,7 +41,9 @@ chapters, plus the generated navigation files.
 
 - Each part `index.md` contains the source part title, the source part introduction, a
   chapter list in manifest order, a source link, and the official source URL.
-- `programme/index.md` is generated from the manifest, not by scanning the output tree.
+- `programme/index.md` is generated from the manifest, not by scanning the output tree. It
+  lists the introduction, then every part with its chapters nested underneath, in manifest
+  order.
 - Every chapter page carries a one-line navigation at the top and bottom of its body:
   `< previous chapter · ^ part · > next chapter`, using the chapter and part titles as
   link text. The first chapter of a part has no `<` entry, the last has no `>` entry.
