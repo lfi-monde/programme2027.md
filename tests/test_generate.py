@@ -164,11 +164,13 @@ def test_part_readme_content_includes_intro_and_chapter_links() -> None:
     assert "[Sommaire de la publication](../index.md)" in content
 
 
-def test_publication_index_content_lists_chapters_under_parts() -> None:
+def test_collection_index_content_lists_chapters_under_parts() -> None:
     data = manifest()
     content = generate.collection_index_content(data, data["collections"][0])
 
-    assert "# Index — Livre principal" in content
+    assert content.startswith("# Livre principal\n")
+    assert "## L’Avenir en commun" in content
+    assert "Source officielle : <https://melenchon2027.fr/programme/livre>" in content
     assert "- [Introduction](introduction.md)" in content
     assert "- [Partie 1 – Une partie](01-une-partie/index.md)" in content
     assert "  - [Chapitre 1 : Premier](01-une-partie/01-premier.md)" in content
@@ -178,24 +180,69 @@ def test_publication_index_content_lists_chapters_under_parts() -> None:
     )
 
 
+def test_publication_index_content_carries_the_full_landing_page() -> None:
+    data = manifest()
+    publication = {
+        "id": "lfi-2027-thematic-test",
+        "collection_id": "livrets-thematiques",
+        "title": "Plan thématique de test",
+        "document": "Plan thématique de test",
+        "edition": "2027",
+        "language": "fr",
+        "source_url": "https://melenchon2027.fr/programme/plans-thematiques/test/",
+        "source_format": "html",
+        "document_type": "thematic_plan",
+        "output_path": "programme/livrets-thematiques/test",
+        "order": 1,
+    }
+    section = {
+        "id": "lfi-2027-thematic-test-section-01",
+        "kind": "section",
+        "content_type": "thematic_plan_section",
+        "title": "I. Première section",
+        "collection_id": "livrets-thematiques",
+        "publication_id": publication["id"],
+        "canonical_url": publication["source_url"],
+        "section_number": 1,
+        "output_path": f'{publication["output_path"]}/01-premiere-section.md',
+        "order": 1,
+    }
+    data["publications"].append(publication)
+    data["pages"].append(section)
+
+    content = generate.publication_index_content(data, publication)
+
+    assert content.startswith("# Plan thématique de test\n")
+    assert "Publication officielle convertie en Markdown." in content
+    assert "- Collection : [Livrets thématiques](../index.md)" in content
+    assert (
+        "- Source officielle : <https://melenchon2027.fr/programme/plans-thematiques/test/>"
+        in content
+    )
+    assert "- Fichiers de contenu : 1" in content
+    assert "- [I. Première section](01-premiere-section.md)" in content
+    assert "- [Toutes les collections](../../index.md)" in content
+    assert "- [Index du corpus](../../../README.md)" in content
+
+
 def test_programme_index_content_lists_all_collections() -> None:
     content = generate.programme_index_content(manifest())
 
-    assert "## Livre principal" in content
-    assert "[Index de la collection](livre-principal/index.md)" in content
-    assert "## Livrets thématiques" in content
-    assert "Aucune publication inventoriée." in content
+    assert "## Collections" in content
+    assert "[Livre principal](livre-principal/index.md)" in content
+    assert "[Livrets thématiques](livrets-thematiques/index.md)" in content
+    assert "- [Index du corpus](../README.md)" in content
 
 
 def test_root_sitemap_content_lists_every_page_and_empty_collection() -> None:
     content = generate.root_sitemap_content(manifest())
 
-    assert "[Livre principal](programme/livre-principal/README.md)" in content
+    assert "[Livre principal](programme/livre-principal/index.md)" in content
     assert (
         "[Introduction](programme/livre-principal/introduction.md)" in content
     )
     assert "(programme/livre-principal/01-une-partie/01-premier.md)" in content
-    assert "[Livrets thématiques](programme/livrets-thematiques/README.md)" in content
+    assert "[Livrets thématiques](programme/livrets-thematiques/index.md)" in content
     assert "No publications inventoried yet." in content
 
 
@@ -243,11 +290,8 @@ def test_generate_writes_publication_pages_and_navigation(tmp_path, monkeypatch)
     part_page = out_root / "programme/livre-principal/01-une-partie/index.md"
     assert part_page.is_file()
     assert (out_root / "programme/livre-principal/index.md").is_file()
-    assert (out_root / "programme/livre-principal/README.md").is_file()
     assert (out_root / "programme/index.md").is_file()
-    assert (out_root / "programme/README.md").is_file()
     assert (out_root / "programme/livrets-thematiques/index.md").is_file()
-    assert (out_root / "programme/livrets-thematiques/README.md").is_file()
 
     part_page_text = part_page.read_text(encoding="utf-8")
     assert "# Partie 1 – Une partie" in part_page_text

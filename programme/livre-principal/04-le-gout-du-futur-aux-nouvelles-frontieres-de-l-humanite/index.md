@@ -32,8 +32,7 @@ Le futur vers lequel nous avançons est incertain. Les événements climatiques 
 ## Navigation
 
 - [Sommaire de la publication](../index.md)
-- [Présentation de la publication](../README.md)
-- [Toutes les collections](../../README.md)
+- [Toutes les collections](../../index.md)
 - [Source officielle](https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite)
 
 Les textes des chapitres sont transcrits depuis le livre officiel en ligne.

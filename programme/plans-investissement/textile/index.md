@@ -1,6 +1,14 @@
-# Sommaire — Textile
+# Textile
 
-Source officielle : <https://melenchon2027.fr/plans-investissement/textile/>
+Publication officielle convertie en Markdown.
+
+- Collection : [Plans d’investissement](../index.md)
+- Source officielle : <https://melenchon2027.fr/plans-investissement/textile/>
+- Format source : html
+- Type de document : investment_plan
+- Édition : 2027
+- Langue : fr
+- Fichiers de contenu : 4
 
 ## Contenu
 
@@ -11,6 +19,5 @@ Source officielle : <https://melenchon2027.fr/plans-investissement/textile/>
 
 ## Navigation
 
-- [Présentation de la publication](README.md)
-- [Toutes les collections](../../README.md)
-- [Index du corpus](../../index.md)
+- [Toutes les collections](../../index.md)
+- [Index du corpus](../../../README.md)

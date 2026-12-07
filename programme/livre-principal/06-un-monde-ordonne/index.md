@@ -28,8 +28,7 @@ Nous n’avons jamais été aussi proches d’une guerre généralisée. Avec el
 ## Navigation
 
 - [Sommaire de la publication](../index.md)
-- [Présentation de la publication](../README.md)
-- [Toutes les collections](../../README.md)
+- [Toutes les collections](../../index.md)
 - [Source officielle](https://melenchon2027.fr/programme/livre/un-monde-ordonne)
 
 Les textes des chapitres sont transcrits depuis le livre officiel en ligne.

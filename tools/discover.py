@@ -497,13 +497,9 @@ def validate_manifest(manifest: dict) -> Report:
 
     pages_by_publication: dict[str, list[dict]] = {}
     reserved_paths = {
-        f'{collection["output_path"]}/{name}'
-        for collection in collections
-        for name in ("README.md", "index.md")
+        f'{collection["output_path"]}/index.md' for collection in collections
     } | {
-        f'{publication["output_path"]}/{name}'
-        for publication in publications
-        for name in ("README.md", "index.md")
+        f'{publication["output_path"]}/index.md' for publication in publications
     }
     for page in pages:
         label = page.get("id", "<unknown page>")

@@ -1,6 +1,14 @@
-# Sommaire — Comment nous allons construire une société féministe et émancipatrice
+# Comment nous allons construire une société féministe et émancipatrice
 
-Source officielle : <https://melenchon2027.fr/programme/plans-thematiques/feminisme/>
+Publication officielle convertie en Markdown.
+
+- Collection : [Plans thématiques](../index.md)
+- Source officielle : <https://melenchon2027.fr/programme/plans-thematiques/feminisme/>
+- Format source : html
+- Type de document : thematic_plan
+- Édition : 2027
+- Langue : fr
+- Fichiers de contenu : 3
 
 ## Contenu
 
@@ -10,6 +18,5 @@ Source officielle : <https://melenchon2027.fr/programme/plans-thematiques/femini
 
 ## Navigation
 
-- [Présentation de la publication](README.md)
-- [Toutes les collections](../../README.md)
-- [Index du corpus](../../index.md)
+- [Toutes les collections](../../index.md)
+- [Index du corpus](../../../README.md)

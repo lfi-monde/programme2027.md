@@ -60,39 +60,32 @@ Do not crawl the entire campaign site indiscriminately. Record the inclusion rat
 ├── tools/
 ├── tests/
 └── programme/
-    ├── README.md
     ├── index.md
     │
     ├── livre-principal/
-    │   ├── README.md
     │   ├── index.md
     │   ├── introduction.md
     │   ├── partie-01/
-    │   │   ├── README.md
     │   │   ├── index.md
     │   │   └── chapitre-01.md
     │   └── ...
     │
     ├── livrets-thematiques/
-    │   ├── README.md
     │   ├── index.md
     │   └── <publication-slug>/
-    │       ├── README.md
     │       ├── index.md
     │       ├── 01-<section-slug>.md
     │       └── ...
     │
     ├── plans-investissement/
-    │   ├── README.md
     │   ├── index.md
     │   └── <publication-slug>/
-    │       ├── README.md
     │       ├── index.md
     │       └── ...
 ```
 
 The `autour-du-programme` collection is reserved but is not generated while it has no
-admitted publication: no directory, README or index is created. PDF documents are out of
+admitted publication: no directory or index page is created. PDF documents are out of
 scope. Do not add contributions, auditions or coalition pages unless a later decision
 explicitly admits them.
 
@@ -103,9 +96,10 @@ Use stable, readable, accent-free slugs. Use numeric prefixes where ordering mat
 Navigation has four levels:
 
 1. **Root `README.md`:** project landing page and master sitemap.
-2. **Collection `README.md` and `index.md`:** explain the collection and list its publications.
-3. **Publication `README.md` and `index.md`:** identify the source publication and list its sections in source order.
-4. **Content Markdown files:** hold the converted source text.
+2. **Corpus `programme/index.md`:** lists the active collections.
+3. **Collection `index.md`:** landing page for the collection; lists its publications.
+4. **Publication `index.md`:** landing page for the publication; carries its source metadata and lists its sections in source order.
+5. **Content Markdown files:** hold the converted source text.
 
 ### Root README
 
@@ -133,9 +127,9 @@ The generated section should contain both the top-level collection links and the
 
 ### Collection and publication navigation
 
-Each collection has a concise README and generated index. Each publication has a README identifying its title, collection, official source URL and available source metadata, plus an index of its sections.
+Each collection and publication has a single generated `index.md` landing page. The collection page explains the collection and lists its publications. The publication page identifies its title, collection, official source URL and available source metadata, then lists its sections in source order. There is no duplicate README/index pair; only the repository root uses `README.md`.
 
-Indexes are navigation, not summaries. Any descriptive text must be source-derived and clearly distinguish navigation metadata from source content.
+Index pages are navigation, not summaries. Any descriptive text must be source-derived and clearly distinguish navigation metadata from source content.
 
 Generate all navigation from the manifest in source order. Do not discover corpus structure by scanning arbitrary output filenames.
 
@@ -152,7 +146,7 @@ Split a thematic booklet or investment plan when its source has meaningful chapt
 - Preserve section titles, heading hierarchy and sequence.
 - Use numeric filename prefixes for deterministic ordering.
 - Record source anchors or page references when they are available and useful.
-- Keep a publication-level README and index.
+- Keep a publication-level `index.md`.
 
 Do not split by arbitrary length, page count or paragraph count. Do not invent section titles or boundaries. A short publication or a source with no meaningful internal structure should remain one content file.
 
@@ -311,9 +305,9 @@ than working around the restriction. Other non-HTML formats are likewise out of 
 The existing update pipeline remains the orchestration entry point. Extend its generation stage to create:
 
 - Root README sitemap section.
-- `programme/README.md` and `programme/index.md`.
-- Collection READMEs and indexes.
-- Publication READMEs and indexes.
+- `programme/index.md`.
+- Collection `index.md` pages.
+- Publication `index.md` pages.
 - Converted content files.
 
 Generation must be deterministic:
@@ -419,11 +413,11 @@ No database, hosted service, external LLM API or vector index is required.
 
 The design is implemented correctly when:
 
-- The four collections have clear, distinct roles under `programme/`.
+- The active collections have clear, distinct roles under `programme/`.
 - The existing book is migrated to `programme/livre-principal/` with its IDs and source text preserved.
 - Publications are represented as coherent parent documents, with natural section-level files where appropriate.
 - The root README contains top-level collection links and a complete, generated list of publications and content files.
-- Collection and publication navigation is generated from the single manifest.
+- Collection and publication `index.md` pages are generated from the single manifest.
 - Every content file is traceable to an official source.
 - The Agent Skill distinguishes the evidential roles of the collections and cites exact files and sources.
 - The update process is deterministic, idempotent and reviewable.

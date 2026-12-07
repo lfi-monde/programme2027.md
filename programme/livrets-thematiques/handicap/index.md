@@ -1,6 +1,14 @@
-# Sommaire — Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme
+# Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme
 
-Source officielle : <https://melenchon2027.fr/programme/plans-thematiques/handicap/>
+Publication officielle convertie en Markdown.
+
+- Collection : [Plans thématiques](../index.md)
+- Source officielle : <https://melenchon2027.fr/programme/plans-thematiques/handicap/>
+- Format source : html
+- Type de document : thematic_plan
+- Édition : 2027
+- Langue : fr
+- Fichiers de contenu : 3
 
 ## Contenu
 
@@ -10,6 +18,5 @@ Source officielle : <https://melenchon2027.fr/programme/plans-thematiques/handic
 
 ## Navigation
 
-- [Présentation de la publication](README.md)
-- [Toutes les collections](../../README.md)
-- [Index du corpus](../../index.md)
+- [Toutes les collections](../../index.md)
+- [Index du corpus](../../../README.md)

@@ -28,8 +28,7 @@ La Nouvelle France est déjà là. Avec elle doit s’ouvrir une nouvelle saison
 ## Navigation
 
 - [Sommaire de la publication](../index.md)
-- [Présentation de la publication](../README.md)
-- [Toutes les collections](../../README.md)
+- [Toutes les collections](../../index.md)
 - [Source officielle](https://melenchon2027.fr/programme/livre/fonder-la-6e-republique)
 
 Les textes des chapitres sont transcrits depuis le livre officiel en ligne.

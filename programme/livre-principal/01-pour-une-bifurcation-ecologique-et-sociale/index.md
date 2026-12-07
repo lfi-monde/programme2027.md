@@ -28,8 +28,7 @@ La première tâche de la Nouvelle France est de se confronter à la plus grande
 ## Navigation
 
 - [Sommaire de la publication](../index.md)
-- [Présentation de la publication](../README.md)
-- [Toutes les collections](../../README.md)
+- [Toutes les collections](../../index.md)
 - [Source officielle](https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale)
 
 Les textes des chapitres sont transcrits depuis le livre officiel en ligne.

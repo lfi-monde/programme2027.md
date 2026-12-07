@@ -66,34 +66,27 @@ The work includes a deliberate migration of the existing book from `programme/` 
 ├── tools/
 ├── tests/
 └── programme/
-    ├── README.md                     # Collection overview and links
-    ├── index.md                      # Generated collection index
+    ├── index.md                      # Corpus overview and collection links
     │
     ├── livre-principal/
-    │   ├── README.md
     │   ├── index.md
     │   ├── introduction.md
     │   ├── partie-01/
-    │   │   ├── README.md
     │   │   ├── index.md
     │   │   └── chapitre-01.md
     │   └── ...
     │
     ├── livrets-thematiques/
-    │   ├── README.md
     │   ├── index.md
     │   ├── <publication-slug>/
-    │   │   ├── README.md
     │   │   ├── index.md
     │   │   ├── 01-<section-slug>.md
     │   │   └── ...
     │   └── ...
     │
     ├── plans-investissement/
-    │   ├── README.md
     │   ├── index.md
     │   └── <publication-slug>/
-    │       ├── README.md
     │       ├── index.md
     │       └── ...
 ```
@@ -150,7 +143,7 @@ Thematic booklets and investment plans should be split into smaller Markdown fil
 For each publication:
 
 - One publication gets one directory.
-- Its `README.md` identifies the publication, source URL, collection and navigation.
+- Its `index.md` identifies the publication, source URL, collection and navigation.
 - Its `index.md` lists all sections in source order.
 - Each natural chapter or substantial section gets one Markdown file.
 - Preserve the original hierarchy and headings.
@@ -220,7 +213,7 @@ Before conversion, produce a reviewable inventory for each supplementary collect
 2. Preserve existing main-book records and IDs.
 3. Associate each content file with its collection and, where applicable, its parent publication.
 4. Support several section files originating from one source URL.
-5. Generate collection landing pages, publication READMEs/indexes and the root README sitemap from the manifest.
+5. Generate collection and publication `index.md` landing pages and the root README sitemap from the manifest.
 6. Keep generation deterministic and compatible with the existing update workflow.
 
 **Exit criteria:** the main book can be represented and regenerated using the new model; root and collection navigation are generated correctly.
@@ -361,7 +354,7 @@ The migration and expansion are complete when:
 - Supplementary publications are represented at natural chapter/section granularity where the source supports it.
 - Every publication and content file is traceable to an official source.
 - The root README provides top-level collection links and a complete generated document list.
-- Collection and publication READMEs/indexes provide local navigation.
+- Collection and publication `index.md` pages provide local navigation.
 - The single manifest drives all generated navigation.
 - The Agent Skill can navigate all collections and distinguish their evidential roles.
 - Tests and validation pass, all links resolve, and an unchanged update run produces no unnecessary Git diff.

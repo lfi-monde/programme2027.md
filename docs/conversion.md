@@ -48,11 +48,15 @@ chapters of the main book, plus the generated collection and publication navigat
 
 - Each part `index.md` contains the source part title, the source part introduction, a
   chapter list in manifest order, links to its publication, and the official source URL.
-- `programme/livre-principal/README.md` presents the publication and its source metadata.
-- `programme/livre-principal/index.md` lists the introduction, every part and every chapter
-  in manifest order. It is generated from the manifest, not by scanning the output tree.
-- `programme/README.md` and `programme/index.md` list the three active collections.
-- Every collection has a generated `README.md` and `index.md`.
+- `programme/livre-principal/index.md` is the book's landing page: it presents the
+  publication and its source metadata, then lists the introduction, every part and every
+  chapter in manifest order. It is generated from the manifest, not by scanning the output
+  tree.
+- `programme/index.md` and each collection `index.md` are landing pages generated from the
+  manifest. Collection pages list their publications; publication pages carry the source
+  metadata and their sections.
+- There is one `index.md` landing page per directory, not a README/index pair. Only the
+  repository root uses `README.md`.
 - The root `README.md` contains a generated sitemap between explicit markers. It links the
   active collections and every content file exactly once.
 - Every chapter page carries a one-line navigation at the top and bottom of its body:

@@ -285,7 +285,7 @@ def test_validate_reports_an_unexpected_markdown_file(tmp_path, monkeypatch) -> 
 
 def test_validate_reports_a_missing_collection_page(tmp_path, monkeypatch) -> None:
     data, root = build_tree(tmp_path, monkeypatch)
-    (root / "programme/livrets-thematiques/README.md").unlink()
+    (root / "programme/livrets-thematiques/index.md").unlink()
 
     report = validate.validate_tree(data, root)
 

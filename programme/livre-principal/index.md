@@ -1,10 +1,22 @@
-# Index — Livre principal
+# Livre principal
 
 Le livre-programme officiel L’Avenir en commun.
 
 ## L’Avenir en commun
 
-### Contenu
+- Collection : Livre principal
+- Source officielle : <https://melenchon2027.fr/programme/livre>
+- Format source : html
+- Type de document : programme_book
+- Édition : 2027
+- Langue : fr
+- Fichiers de contenu : 30
+
+## Lire
+
+- [Commencer par l’introduction](introduction.md)
+
+## Contenu
 
 - [Introduction : Vers une nouvelle France](introduction.md)
 - [Partie 1 – Pour une bifurcation écologique et sociale](01-pour-une-bifurcation-ecologique-et-sociale/index.md)
@@ -39,6 +51,5 @@ Le livre-programme officiel L’Avenir en commun.
 
 ## Navigation
 
-- [Présentation de la collection](README.md)
-- [Toutes les collections](../README.md)
-- [Index du corpus](../index.md)
+- [Toutes les collections](../index.md)
+- [Index du corpus](../../README.md)

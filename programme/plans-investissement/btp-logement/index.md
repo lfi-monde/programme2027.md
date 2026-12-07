@@ -1,6 +1,14 @@
-# Sommaire — BTP et logement
+# BTP et logement
 
-Source officielle : <https://melenchon2027.fr/programme/plans-investissement/btp-logement/>
+Publication officielle convertie en Markdown.
+
+- Collection : [Plans d’investissement](../index.md)
+- Source officielle : <https://melenchon2027.fr/programme/plans-investissement/btp-logement/>
+- Format source : html
+- Type de document : investment_plan
+- Édition : 2027
+- Langue : fr
+- Fichiers de contenu : 4
 
 ## Contenu
 
@@ -11,6 +19,5 @@ Source officielle : <https://melenchon2027.fr/programme/plans-investissement/btp
 
 ## Navigation
 
-- [Présentation de la publication](README.md)
-- [Toutes les collections](../../README.md)
-- [Index du corpus](../../index.md)
+- [Toutes les collections](../../index.md)
+- [Index du corpus](../../../README.md)

@@ -29,8 +29,7 @@ Dans notre pays, un parent sur trois se prive de manger pour nourrir ses enfants
 ## Navigation
 
 - [Sommaire de la publication](../index.md)
-- [Présentation de la publication](../README.md)
-- [Toutes les collections](../../README.md)
+- [Toutes les collections](../../index.md)
 - [Source officielle](https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale)
 
 Les textes des chapitres sont transcrits depuis le livre officiel en ligne.

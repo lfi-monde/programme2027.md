@@ -12,9 +12,9 @@ supplementary publications are converted; PDF documents are out of scope.
 <!-- BEGIN GENERATED SITEMAP -->
 ## Collections
 
-- [Livre principal](programme/livre-principal/README.md) · [index](programme/livre-principal/index.md) — Le livre-programme officiel L’Avenir en commun.
-- [Plans thématiques](programme/livrets-thematiques/README.md) · [index](programme/livrets-thematiques/index.md) — Plans thématiques officiels associés au programme.
-- [Plans d’investissement](programme/plans-investissement/README.md) · [index](programme/plans-investissement/index.md) — Plans d’investissement sectoriels officiels.
+- [Livre principal](programme/livre-principal/index.md) — Le livre-programme officiel L’Avenir en commun.
+- [Plans thématiques](programme/livrets-thematiques/index.md) — Plans thématiques officiels associés au programme.
+- [Plans d’investissement](programme/plans-investissement/index.md) — Plans d’investissement sectoriels officiels.
 
 ## Complete document index
 
@@ -57,7 +57,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Comment nous allons garantir l’égalité pour des ruralités où il fait bon vivre
 
-- [Présentation de la publication](programme/livrets-thematiques/ruralites/README.md) · [Sommaire](programme/livrets-thematiques/ruralites/index.md)
+- [Sommaire de la publication](programme/livrets-thematiques/ruralites/index.md)
 
 - [I. Entre vision fantasmée et délaissement : les ruralités à l’épreuve de l’abandon](programme/livrets-thematiques/ruralites/01-entre-vision-fantasmee-et-delaissement-les-ruralites-a-l-epreuve-de-l-abandon.md)
 - [II. Notre stratégie : reconstruire l’autonomie et garantir l’égalité des populations](programme/livrets-thematiques/ruralites/02-notre-strategie-reconstruire-l-autonomie-et-garantir-l-egalite-des-populations.md)
@@ -65,7 +65,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Comment nous allons refonder l’enseignement supérieur, la recherche et la formation continue
 
-- [Présentation de la publication](programme/livrets-thematiques/esr/README.md) · [Sommaire](programme/livrets-thematiques/esr/index.md)
+- [Sommaire de la publication](programme/livrets-thematiques/esr/index.md)
 
 - [Les universités, la recherche et la formation tout au long de la vie, malades du néolibéralisme](programme/livrets-thematiques/esr/01-les-universites-la-recherche-et-la-formation-tout-au-long-de-la-vie-malades-du-neoliberalisme.md)
 - [Notre stratégie : comment nous allons reconstruire un service public de l’enseignement supérieur et de la recherche](programme/livrets-thematiques/esr/02-notre-strategie-comment-nous-allons-reconstruire-un-service-public-de-l-enseignement-superieur-et-de-la-recherche.md)
@@ -74,7 +74,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Comment nous allons reconstruire notre système de santé
 
-- [Présentation de la publication](programme/livrets-thematiques/sante/README.md) · [Sommaire](programme/livrets-thematiques/sante/index.md)
+- [Sommaire de la publication](programme/livrets-thematiques/sante/index.md)
 
 - [1. Emmanuel Macron : le fossoyeur de notre système de santé](programme/livrets-thematiques/sante/01-emmanuel-macron-le-fossoyeur-de-notre-systeme-de-sante.md)
 - [2. Notre stratégie pour faire de la santé un bien commun et vaincre les maladies écologiques](programme/livrets-thematiques/sante/02-notre-strategie-pour-faire-de-la-sante-un-bien-commun-et-vaincre-les-maladies-ecologiques.md)
@@ -82,7 +82,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Comment nous allons abolir la pauvreté
 
-- [Présentation de la publication](programme/livrets-thematiques/pauvrete/README.md) · [Sommaire](programme/livrets-thematiques/pauvrete/index.md)
+- [Sommaire de la publication](programme/livrets-thematiques/pauvrete/index.md)
 
 - [I. Deux quinquennats d’inégalités et de mépris](programme/livrets-thematiques/pauvrete/01-deux-quinquennats-d-inegalites-et-de-mepris.md)
 - [II. Notre stratégie pour répondre à l’urgence sociale](programme/livrets-thematiques/pauvrete/02-notre-strategie-pour-repondre-a-l-urgence-sociale.md)
@@ -90,7 +90,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Comment nous allons garantir les droits des enfants
 
-- [Présentation de la publication](programme/livrets-thematiques/enfance/README.md) · [Sommaire](programme/livrets-thematiques/enfance/index.md)
+- [Sommaire de la publication](programme/livrets-thematiques/enfance/index.md)
 
 - [I. Grandir en macronie : entre violences et surenchère autoritaire](programme/livrets-thematiques/enfance/01-grandir-en-macronie-entre-violences-et-surenchere-autoritaire.md)
 - [II. Notre stratégie : construire une République à hauteur d’enfants](programme/livrets-thematiques/enfance/02-notre-strategie-construire-une-republique-a-hauteur-d-enfants.md)
@@ -98,7 +98,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Comment nous allons redonner à la mer le goût du futur
 
-- [Présentation de la publication](programme/livrets-thematiques/mer/README.md) · [Sommaire](programme/livrets-thematiques/mer/index.md)
+- [Sommaire de la publication](programme/livrets-thematiques/mer/index.md)
 
 - [I. La mer en macronie : entre saccage et oubli](programme/livrets-thematiques/mer/01-la-mer-en-macronie-entre-saccage-et-oubli.md)
 - [II. Notre stratégie : une politique maritime intégrée](programme/livrets-thematiques/mer/02-notre-strategie-une-politique-maritime-integree.md)
@@ -106,7 +106,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Comment nous allons construire une société féministe et émancipatrice
 
-- [Présentation de la publication](programme/livrets-thematiques/feminisme/README.md) · [Sommaire](programme/livrets-thematiques/feminisme/index.md)
+- [Sommaire de la publication](programme/livrets-thematiques/feminisme/index.md)
 
 - [I. La domination patriarcale comme violence systémique](programme/livrets-thematiques/feminisme/01-la-domination-patriarcale-comme-violence-systemique.md)
 - [II. Notre stratégie : l’égalité réelle, ici et maintenant !](programme/livrets-thematiques/feminisme/02-notre-strategie-l-egalite-reelle-ici-et-maintenant.md)
@@ -114,7 +114,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme
 
-- [Présentation de la publication](programme/livrets-thematiques/handicap/README.md) · [Sommaire](programme/livrets-thematiques/handicap/index.md)
+- [Sommaire de la publication](programme/livrets-thematiques/handicap/index.md)
 
 - [I. Une société qui continue d’organiser l’exclusion](programme/livrets-thematiques/handicap/01-une-societe-qui-continue-d-organiser-l-exclusion.md)
 - [II. Notre stratégie : l’autonomie et l’égalité](programme/livrets-thematiques/handicap/02-notre-strategie-l-autonomie-et-l-egalite.md)
@@ -122,7 +122,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Comment nous allons faire de l’eau un bien commun
 
-- [Présentation de la publication](programme/livrets-thematiques/eau/README.md) · [Sommaire](programme/livrets-thematiques/eau/index.md)
+- [Sommaire de la publication](programme/livrets-thematiques/eau/index.md)
 
 - [1. L’eau, un bien commun sacrifié](programme/livrets-thematiques/eau/01-l-eau-un-bien-commun-sacrifie.md)
 - [2. Notre stratégie pour faire face au dérèglement du cycle de l’eau, dont dépend la vie](programme/livrets-thematiques/eau/02-notre-strategie-pour-faire-face-au-dereglement-du-cycle-de-l-eau-dont-depend-la-vie.md)
@@ -132,7 +132,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### BTP et logement
 
-- [Présentation de la publication](programme/plans-investissement/btp-logement/README.md) · [Sommaire](programme/plans-investissement/btp-logement/index.md)
+- [Sommaire de la publication](programme/plans-investissement/btp-logement/index.md)
 
 - [L’échec de Macron et du marché](programme/plans-investissement/btp-logement/01-l-echec-de-macron-et-du-marche.md)
 - [Les besoins auxquels nous devons répondre avec les objectifs associés](programme/plans-investissement/btp-logement/02-les-besoins-auxquels-nous-devons-repondre-avec-les-objectifs-associes.md)
@@ -141,7 +141,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Automobile
 
-- [Présentation de la publication](programme/plans-investissement/automobile/README.md) · [Sommaire](programme/plans-investissement/automobile/index.md)
+- [Sommaire de la publication](programme/plans-investissement/automobile/index.md)
 
 - [L’échec de Macron et du marché](programme/plans-investissement/automobile/01-l-echec-de-macron-et-du-marche.md)
 - [Les besoins et objectifs associés](programme/plans-investissement/automobile/02-les-besoins-et-objectifs-associes.md)
@@ -150,7 +150,7 @@ supplementary publications are converted; PDF documents are out of scope.
 
 #### Textile
 
-- [Présentation de la publication](programme/plans-investissement/textile/README.md) · [Sommaire](programme/plans-investissement/textile/index.md)
+- [Sommaire de la publication](programme/plans-investissement/textile/index.md)
 
 - [L’échec de Macron et du marché](programme/plans-investissement/textile/01-l-echec-de-macron-et-du-marche.md)
 - [Les besoins productifs auxquels nous devons répondre et les objectifs associés](programme/plans-investissement/textile/02-les-besoins-productifs-auxquels-nous-devons-repondre-et-les-objectifs-associes.md)
@@ -246,10 +246,8 @@ source URLs, and local paths:
 ```text
 manifest.json
 programme/
-├── README.md
 ├── index.md
 ├── livre-principal/
-│   ├── README.md
 │   ├── index.md
 │   ├── introduction.md
 │   ├── 01-<part-slug>/
@@ -258,11 +256,15 @@ programme/
 │   │   └── ...
 │   └── ...
 ├── livrets-thematiques/
-│   ├── README.md
-│   └── index.md
+│   ├── index.md
+│   └── <publication-slug>/
+│       ├── index.md
+│       └── ...
 ├── plans-investissement/
-│   ├── README.md
-│   └── index.md
+│   ├── index.md
+│   └── <publication-slug>/
+│       ├── index.md
+│       └── ...
 ```
 
 The generated navigation is derived from `manifest.json`; the root `README.md` sitemap is

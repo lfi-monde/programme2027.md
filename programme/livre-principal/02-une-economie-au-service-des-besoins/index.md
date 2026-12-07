@@ -28,8 +28,7 @@ Dans la société du tout-marché, une caste d’actionnaires se gave, pendant q
 ## Navigation
 
 - [Sommaire de la publication](../index.md)
-- [Présentation de la publication](../README.md)
-- [Toutes les collections](../../README.md)
+- [Toutes les collections](../../index.md)
 - [Source officielle](https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins)
 
 Les textes des chapitres sont transcrits depuis le livre officiel en ligne.

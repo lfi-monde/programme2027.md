@@ -23,7 +23,6 @@ from .discover import validate_manifest
 from .generate import (
     PROGRAMME_DIR,
     PROGRAMME_INDEX,
-    PROGRAMME_README,
     ROOT_README,
     SITEMAP_BEGIN,
     SITEMAP_END,
@@ -265,15 +264,13 @@ def check_page(
 
 
 def expected_navigation_files(manifest: dict) -> set[str]:
-    expected = {str(PROGRAMME_README), str(PROGRAMME_INDEX)}
+    expected = {str(PROGRAMME_INDEX)}
     for collection in collections(manifest):
         base = collection["output_path"]
-        expected.add(f"{base}/README.md")
         expected.add(f"{base}/index.md")
         for publication in publications(manifest, collection["id"]):
             if publication["output_path"] == base:
                 continue
-            expected.add(f'{publication["output_path"]}/README.md')
             expected.add(f'{publication["output_path"]}/index.md')
     return expected
 
@@ -298,19 +295,6 @@ def check_navigation(manifest: dict, root: Path, report: ValidationReport) -> No
             if target not in targets:
                 report.errors.append(
                     f"programme index does not link to collection {collection['id']}: "
-                    f"{target}"
-                )
-
-    programme_readme = root / PROGRAMME_README
-    if programme_readme.is_file():
-        targets = set(markdown_links(programme_readme.read_text(encoding="utf-8")))
-        for collection in collections(manifest):
-            target = posixpath.relpath(
-                f'{collection["output_path"]}/README.md', "programme"
-            )
-            if target not in targets:
-                report.errors.append(
-                    f"programme README does not link to collection {collection['id']}: "
                     f"{target}"
                 )
 
@@ -384,7 +368,7 @@ def check_navigation(manifest: dict, root: Path, report: ValidationReport) -> No
         target_counts[target] = target_counts.get(target, 0) + 1
 
     for collection in collections(manifest):
-        target = f'{collection["output_path"]}/README.md'
+        target = f'{collection["output_path"]}/index.md'
         if target_counts.get(target, 0) != 1:
             report.errors.append(
                 f"root sitemap must link collection {collection['id']} exactly once: "

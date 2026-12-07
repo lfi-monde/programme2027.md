@@ -32,7 +32,6 @@ from .convert import (
 from .fetch import DEFAULT_CACHE_DIR, FetchError, fetch_text
 
 PROGRAMME_DIR = Path("programme")
-PROGRAMME_README = PROGRAMME_DIR / "README.md"
 PROGRAMME_INDEX = PROGRAMME_DIR / "index.md"
 ROOT_README = Path("README.md")
 SITEMAP_BEGIN = "<!-- BEGIN GENERATED SITEMAP -->"
@@ -170,7 +169,7 @@ def publication_detail_lines(
     )
     lines: list[str] = []
     if include_collection_link:
-        target = f'{collection["output_path"]}/README.md'
+        target = f'{collection["output_path"]}/index.md'
         lines.append(
             f'- Collection : [{collection["title"]}]({link_from(base_dir, target)})'
         )
@@ -189,7 +188,7 @@ def publication_detail_lines(
     return lines
 
 
-def publication_readme_content(manifest: dict, publication: dict) -> str:
+def publication_index_content(manifest: dict, publication: dict) -> str:
     base = publication["output_path"]
     lines = [
         f'# {publication["title"]}',
@@ -197,10 +196,6 @@ def publication_readme_content(manifest: dict, publication: dict) -> str:
         "Publication officielle convertie en Markdown.",
         "",
         *publication_detail_lines(manifest, publication, base),
-        "",
-        "## Lire",
-        "",
-        f'- [Sommaire]({link_from(base, base + "/index.md")})',
     ]
     introductions = [
         page
@@ -208,7 +203,15 @@ def publication_readme_content(manifest: dict, publication: dict) -> str:
         if page["kind"] == "introduction"
     ]
     if introductions:
-        lines.append(f'- [Commencer par l’introduction]({link_from(base, introductions[0]["output_path"])})')
+        lines.extend(
+            [
+                "",
+                "## Lire",
+                "",
+                f'- [Commencer par l’introduction]'
+                f'({link_from(base, introductions[0]["output_path"])})',
+            ]
+        )
 
     lines.extend(["", "## Contenu", ""])
     content = tree_lines(manifest, publication, base)
@@ -222,44 +225,15 @@ def publication_readme_content(manifest: dict, publication: dict) -> str:
             "",
             "## Navigation",
             "",
-            f'- [Toutes les collections]({link_from(base, "programme/README.md")})',
-            f'- [Index du corpus]({link_from(base, "programme/index.md")})',
+            f'- [Toutes les collections]({link_from(base, "programme/index.md")})',
+            f'- [Index du corpus]({link_from(base, "README.md")})',
             "",
         ]
     )
     return "\n".join(lines)
 
 
-def publication_index_content(manifest: dict, publication: dict) -> str:
-    base = publication["output_path"]
-    lines = [
-        f'# Sommaire — {publication["title"]}',
-        "",
-        f'Source officielle : <{publication["source_url"]}>',
-        "",
-        "## Contenu",
-        "",
-    ]
-    content = tree_lines(manifest, publication, base)
-    if content:
-        lines.extend(content)
-    else:
-        lines.append("Aucun contenu converti pour cette publication.")
-    lines.extend(
-        [
-            "",
-            "## Navigation",
-            "",
-            f'- [Présentation de la publication]({link_from(base, base + "/README.md")})',
-            f'- [Toutes les collections]({link_from(base, "programme/README.md")})',
-            f'- [Index du corpus]({link_from(base, "programme/index.md")})',
-            "",
-        ]
-    )
-    return "\n".join(lines)
-
-
-def collection_readme_content(manifest: dict, collection: dict) -> str:
+def collection_index_content(manifest: dict, collection: dict) -> str:
     base = collection["output_path"]
     items = publications(manifest, collection["id"])
     lines = [
@@ -281,10 +255,6 @@ def collection_readme_content(manifest: dict, collection: dict) -> str:
                     base,
                     include_collection_link=False,
                 ),
-                "",
-                "## Lire",
-                "",
-                f'- [Sommaire]({link_from(base, base + "/index.md")})',
             ]
         )
         introductions = [
@@ -293,9 +263,14 @@ def collection_readme_content(manifest: dict, collection: dict) -> str:
             if page["kind"] == "introduction"
         ]
         if introductions:
-            lines.append(
-                f'- [Commencer par l’introduction]'
-                f'({link_from(base, introductions[0]["output_path"])})'
+            lines.extend(
+                [
+                    "",
+                    "## Lire",
+                    "",
+                    f'- [Commencer par l’introduction]'
+                    f'({link_from(base, introductions[0]["output_path"])})',
+                ]
             )
         lines.extend(["", "## Contenu", ""])
         content = tree_lines(manifest, publication, base)
@@ -307,7 +282,7 @@ def collection_readme_content(manifest: dict, collection: dict) -> str:
         lines.extend(["## Publications", ""])
         if items:
             for publication in items:
-                target = f'{publication["output_path"]}/README.md'
+                target = f'{publication["output_path"]}/index.md'
                 lines.append(
                     f'- [{publication["title"]}]({link_from(base, target)})'
                 )
@@ -319,58 +294,15 @@ def collection_readme_content(manifest: dict, collection: dict) -> str:
             "",
             "## Navigation",
             "",
-            f'- [Toutes les collections]({link_from(base, "programme/README.md")})',
-            f'- [Index du corpus]({link_from(base, "programme/index.md")})',
+            f'- [Toutes les collections]({link_from(base, "programme/index.md")})',
+            f'- [Index du corpus]({link_from(base, "README.md")})',
             "",
         ]
     )
     return "\n".join(lines)
 
 
-def collection_index_content(manifest: dict, collection: dict) -> str:
-    base = collection["output_path"]
-    items = publications(manifest, collection["id"])
-    lines = [
-        f'# Index — {collection["title"]}',
-        "",
-        collection.get("description", ""),
-        "",
-    ]
-
-    if len(items) == 1 and items[0]["output_path"] == base:
-        publication = items[0]
-        lines.extend([f'## {publication["title"]}', "", "### Contenu", ""])
-        lines.extend(tree_lines(manifest, publication, base))
-        if not pages_for_publication(manifest, publication):
-            lines.append("Aucun contenu converti pour cette publication.")
-    else:
-        lines.extend(["## Publications", ""])
-        if items:
-            for publication in items:
-                target = f'{publication["output_path"]}/index.md'
-                count = len(pages_for_publication(manifest, publication))
-                lines.append(
-                    f'- [{publication["title"]}]({link_from(base, target)}) '
-                    f'({count} fichier(s) de contenu)'
-                )
-        else:
-            lines.append("Aucune publication inventoriée pour cette collection.")
-
-    lines.extend(
-        [
-            "",
-            "## Navigation",
-            "",
-            f'- [Présentation de la collection]({link_from(base, base + "/README.md")})',
-            f'- [Toutes les collections]({link_from(base, "programme/README.md")})',
-            f'- [Index du corpus]({link_from(base, "programme/index.md")})',
-            "",
-        ]
-    )
-    return "\n".join(lines)
-
-
-def programme_readme_content(manifest: dict) -> str:
+def programme_index_content(manifest: dict) -> str:
     lines = [
         "# Programme 2027 — corpus",
         "",
@@ -380,57 +312,21 @@ def programme_readme_content(manifest: dict) -> str:
         "",
     ]
     for collection in collections(manifest):
-        target = f'{collection["output_path"]}/README.md'
+        target = f'{collection["output_path"]}/index.md'
         lines.append(
             f'- [{collection["title"]}]({link_from("programme", target)}) — '
             f'{collection.get("description", "")}'
         )
-    lines.extend(["", "## Navigation", "", "- [Index du corpus](index.md)", ""])
-    return "\n".join(lines)
-
-
-def programme_index_content(manifest: dict) -> str:
-    lines = [
-        "# Index du corpus",
-        "",
-        "Index des collections et publications du corpus 2027.",
-        "",
-    ]
-    for collection in collections(manifest):
-        collection_readme = f"{collection['output_path']}/README.md"
-        collection_index = f"{collection['output_path']}/index.md"
-        lines.extend(
-            [
-                f'## {collection["title"]}',
-                "",
-                f'- [Présentation de la collection]'
-                f'({link_from("programme", collection_readme)})',
-                f'- [Index de la collection]'
-                f'({link_from("programme", collection_index)})',
-            ]
-        )
-        items = publications(manifest, collection["id"])
-        if items:
-            for publication in items:
-                target = f"{publication['output_path']}/index.md"
-                lines.append(
-                    f'  - [{publication["title"]}]'
-                    f'({link_from("programme", target)})'
-                )
-        else:
-            lines.append("  - Aucune publication inventoriée.")
-        lines.append("")
+    lines.extend(["", "## Navigation", "", "- [Index du corpus](../README.md)", ""])
     return "\n".join(lines)
 
 
 def root_sitemap_content(manifest: dict) -> str:
     lines = ["## Collections", ""]
     for collection in collections(manifest):
-        readme = f'{collection["output_path"]}/README.md'
-        index = f'{collection["output_path"]}/index.md'
+        target = f'{collection["output_path"]}/index.md'
         lines.append(
-            f'- [{collection["title"]}]({link_from(".", readme)}) · '
-            f'[index]({link_from(".", index)}) — '
+            f'- [{collection["title"]}]({link_from(".", target)}) — '
             f'{collection.get("description", "")}'
         )
 
@@ -444,13 +340,11 @@ def root_sitemap_content(manifest: dict) -> str:
         for publication in items:
             lines.extend([f'#### {publication["title"]}', ""])
             if publication["output_path"] != collection["output_path"]:
-                readme = f'{publication["output_path"]}/README.md'
-                index = f'{publication["output_path"]}/index.md'
+                target = f'{publication["output_path"]}/index.md'
                 lines.extend(
                     [
-                        f'- [Présentation de la publication]'
-                        f'({link_from(".", readme)}) · '
-                        f'[Sommaire]({link_from(".", index)})',
+                        f'- [Sommaire de la publication]'
+                        f'({link_from(".", target)})',
                         "",
                     ]
                 )
@@ -497,8 +391,7 @@ def part_readme_content(
             "## Navigation",
             "",
             "- [Sommaire de la publication](../index.md)",
-            "- [Présentation de la publication](../README.md)",
-            "- [Toutes les collections](../../README.md)",
+            "- [Toutes les collections](../../index.md)",
             f"- [Source officielle]({part['canonical_url']})",
             "",
             "Les textes des chapitres sont transcrits depuis le livre officiel en ligne.",
@@ -668,13 +561,6 @@ def main(argv: list[str] | None = None) -> int:
 
     for collection in collections(manifest):
         _write(
-            args.out_root / collection["output_path"] / "README.md",
-            collection_readme_content(manifest, collection),
-            check=args.check,
-            report=report,
-            label=f'{collection["output_path"]}/README.md',
-        )
-        _write(
             args.out_root / collection["output_path"] / "index.md",
             collection_index_content(manifest, collection),
             check=args.check,
@@ -686,13 +572,6 @@ def main(argv: list[str] | None = None) -> int:
             if publication["output_path"] == collection["output_path"]:
                 continue
             _write(
-                args.out_root / publication["output_path"] / "README.md",
-                publication_readme_content(manifest, publication),
-                check=args.check,
-                report=report,
-                label=f'{publication["output_path"]}/README.md',
-            )
-            _write(
                 args.out_root / publication["output_path"] / "index.md",
                 publication_index_content(manifest, publication),
                 check=args.check,
@@ -700,13 +579,6 @@ def main(argv: list[str] | None = None) -> int:
                 label=f'{publication["output_path"]}/index.md',
             )
 
-    _write(
-        args.out_root / PROGRAMME_README,
-        programme_readme_content(manifest),
-        check=args.check,
-        report=report,
-        label=str(PROGRAMME_README),
-    )
     _write(
         args.out_root / PROGRAMME_INDEX,
         programme_index_content(manifest),

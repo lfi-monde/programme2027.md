@@ -100,7 +100,7 @@ commun*. Tables and lists occur in the source and must be preserved.
 ## Autour du programme
 
 The collection is reserved for other official programme-related material but is not
-materialised while it has no admitted publication: no directory, README or index is
+materialised while it has no admitted publication: no directory or index page is
 generated. Add the collection definition back only when a first publication is admitted.
 
 - The two “Autour du programme” documents are PDFs. PDF is out of scope, so they are not
