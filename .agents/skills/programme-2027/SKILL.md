@@ -25,10 +25,30 @@ par page en Markdown. C'est la seule source de vérité pour toute question sur 
 Structure : une introduction, 6 parties, 3 ou 4 chapitres chacune. Les numéros de partie et
 de chapitre viennent des noms de fichiers et du frontmatter — jamais de la mémoire.
 
+## Localiser le corpus
+
+Le corpus `programme/` n'est pas forcément dans le répertoire courant. Dans l'ordre :
+
+1. **Répertoire courant** : si `programme/` existe ici, c'est le dépôt — chercher
+   directement : `grep -rn -i 'terme' programme/`
+2. **Copie locale** : chercher une copie du dépôt sur la machine (par exemple
+   `~/Projects/programme2027.md`) et l'utiliser comme racine.
+3. **À distance** : sans copie locale, cloner brièvement le corpus, puis chercher :
+
+   ```sh
+   git clone --depth 1 --filter=blob:none --sparse \
+     https://github.com/lfi-monde/programme2027.md /tmp/programme2027
+   git -C /tmp/programme2027 sparse-checkout set programme
+   grep -rn -i 'terme' /tmp/programme2027/programme/
+   ```
+
+   Les fichiers sont publics : les URL brutes (`raw.githubusercontent.com`) fonctionnent
+   sans authentification.
+
 ## Procédure obligatoire
 
 1. **Chercher avant de répondre.** Ne jamais répondre de mémoire ou de culture générale.
-   Chercher d'abord dans le corpus :
+   Localiser le corpus (ci-dessus), puis chercher d'abord dedans :
 
    ```sh
    grep -rn -i 'terme' programme/
