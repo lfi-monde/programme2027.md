@@ -10,6 +10,12 @@ An agent skill for this corpus lives at
 [`.agents/skills/programme-2027/SKILL.md`](.agents/skills/programme-2027/SKILL.md): it
 tells any agent where to look and how to cite a part or chapter without hallucination.
 
+Install it globally, for any agent, with:
+
+```sh
+npx skills add lfi-monde/programme2027.md --skill "Programme 2027 — LFI" -g
+```
+
 ## Development environment
 
 The project requires Nix with flakes enabled. The dev shell provides Python, HTTP and HTML
