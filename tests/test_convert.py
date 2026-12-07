@@ -415,6 +415,69 @@ def test_main_adds_chapter_navigation(tmp_path, monkeypatch) -> None:
     assert "[Chapitre 2 : Deuxième](02-deuxieme.md)" not in second
 
 
+def test_main_adds_introduction_navigation(tmp_path, monkeypatch) -> None:
+    class FakeResult:
+        url = "https://melenchon2027.fr/programme/livre/introduction"
+        final_url = url
+        fetched_at = "2026-12-07T10:00:00+00:00"
+
+        def __init__(self, text: str) -> None:
+            self.text = text
+
+    monkeypatch.setattr(
+        convert, "fetch_text", lambda url, **kwargs: FakeResult(INTRO_HTML)
+    )
+
+    part2 = {
+        **part_page(),
+        "id": "lfi-2027-book-part-02",
+        "title": "Partie 2 – Une économie au service des besoins",
+        "part_number": 2,
+        "canonical_url": "https://melenchon2027.fr/programme/livre/une-economie",
+        "output_path": "programme/02-une-economie-au-service-des-besoins/index.md",
+    }
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(
+        json.dumps({"pages": [introduction_page(), part_page(), part2]}),
+        encoding="utf-8",
+    )
+    out_root = tmp_path / "out"
+    argv = [
+        "--manifest",
+        str(manifest_path),
+        "--out-root",
+        str(out_root),
+        "--cache-dir",
+        str(tmp_path / ".cache"),
+        "--quiet",
+        "--all",
+    ]
+
+    assert convert.main(argv) == 0
+
+    intro = (out_root / introduction_page()["output_path"]).read_text(encoding="utf-8")
+
+    # The back-link and the parties list appear at the top and the bottom.
+    assert intro.count("^ [Sommaire du programme](index.md)") == 2
+    assert (
+        intro.count(
+            "- [Partie 1 – Pour une bifurcation écologique et sociale]"
+            "(01-pour-une-bifurcation-ecologique-et-sociale/index.md)"
+        )
+        == 2
+    )
+    assert (
+        intro.count(
+            "- [Partie 2 – Une économie au service des besoins]"
+            "(02-une-economie-au-service-des-besoins/index.md)"
+        )
+        == 2
+    )
+    # The parties list follows the back-link, in manifest order.
+    body = intro.split("\n---\n", 1)[1]
+    assert body.index("Partie 1 –") < body.index("Partie 2 –")
+
+
 def test_main_reports_unknown_and_unsupported_page_ids(tmp_path, monkeypatch) -> None:
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(

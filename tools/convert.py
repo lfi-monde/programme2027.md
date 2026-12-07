@@ -242,6 +242,21 @@ def chapter_nav_line(
     return " · ".join(entries)
 
 
+def introduction_nav_line(parts: list[dict], intro_output: str) -> str:
+    """Build the navigation block for the introduction page.
+
+    A back-link to the programme index, followed by the list of parts in
+    manifest order, so the reader can jump straight to any part.
+    """
+
+    intro_dir = Path(intro_output).parent
+    lines = ["^ [Sommaire du programme](index.md)", ""]
+    for part in parts:
+        target = Path(part["output_path"]).relative_to(intro_dir).as_posix()
+        lines.append(f"- [{part['title']}]({target})")
+    return "\n".join(lines)
+
+
 def insert_nav(content: str, nav_line: str) -> str:
     """Insert a navigation line at the top and bottom of a page body.
 
@@ -482,11 +497,14 @@ def main(argv: list[str] | None = None) -> int:
 
     chapters_by_part: dict[int, list[dict]] = {}
     part_titles: dict[int, str] = {}
+    parts: list[dict] = []
     for page in manifest["pages"]:
         if page["kind"] == "chapter":
             chapters_by_part.setdefault(page["part_number"], []).append(page)
-        elif page["kind"] == "part" and "part_number" in page:
-            part_titles[page["part_number"]] = page["title"]
+        elif page["kind"] == "part":
+            parts.append(page)
+            if "part_number" in page:
+                part_titles[page["part_number"]] = page["title"]
 
     if args.all:
         selected = [
@@ -553,6 +571,10 @@ def main(argv: list[str] | None = None) -> int:
             )
             content = insert_nav(
                 content, chapter_nav_line(previous, following, part_title)
+            )
+        elif page["kind"] == "introduction":
+            content = insert_nav(
+                content, introduction_nav_line(parts, page["output_path"])
             )
 
         out_path = args.out_root / page["output_path"]

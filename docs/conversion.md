@@ -45,6 +45,9 @@ chapters, plus the generated navigation files.
 - Every chapter page carries a one-line navigation at the top and bottom of its body:
   `< previous chapter · ^ part · > next chapter`, using the chapter and part titles as
   link text. The first chapter of a part has no `<` entry, the last has no `>` entry.
+- The introduction page carries a navigation block at the top and bottom of its body: a
+  back-link to the programme index, followed by the list of the six parts, in manifest
+  order, each linking to its part `index.md`.
 - Navigation files contain no book content beyond the source part introduction. They are
   explanatory metadata and a reading path, not a substitute for the chapters.
 - A part page keeps its existing `retrieved_at` date when the source content has not

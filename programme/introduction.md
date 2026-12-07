@@ -12,6 +12,15 @@ conversion:
   reviewed: false
 ---
 
+^ [Sommaire du programme](index.md)
+
+- [Partie 1 – Pour une bifurcation écologique et sociale](01-pour-une-bifurcation-ecologique-et-sociale/index.md)
+- [Partie 2 – Une économie au service des besoins](02-une-economie-au-service-des-besoins/index.md)
+- [Partie 3 – Mettre en sécurité sociale](03-mettre-en-securite-sociale/index.md)
+- [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/index.md)
+- [Partie 5 – Fonder la 6e République](05-fonder-la-6e-republique/index.md)
+- [Partie 6 – Un monde ordonné](06-un-monde-ordonne/index.md)
+
 # Introduction
 
 Introduction
@@ -55,3 +64,12 @@ On le voit bien, beaucoup des sujets de notre époque sont d’ampleur mondiale.
 Bref, c’est une toute Nouvelle France que ce programme propose de fonder. Comme à chaque saison agitée de l’Histoire, notre pays va chercher dans sa capacité d’auto-création politique les moyens de sortir de l’ornière. La Constitution de la Ve République est devenue un carcan. Quand elle a été adoptée le 28 septembre 1958, seuls les Français nés avant 1937 ont pu donner leur avis. 1 % de ceux-là sont encore vivants à cette heure. Il s’agissait alors d’acter la fin de l’empire colonial, d’achever l’industrialisation et l’exode rural. Nous parlons d’un pays où il n’y avait ni TGV ni réseau d’autoroutes. Les smartphones, les appels vidéo et les réseaux sociaux étaient encore loin d’être inventés. Pour le meilleur et pour le pire, nous étions encore à l’aube d’une grande accélération dont nous sommes désormais les enfants. Un adage dit que chaque génération est un peuple nouveau. Quand cela a-t-il été plus vrai qu’entre cet hier et aujourd’hui ? Comment comprendre la France sans voir aussi que la moitié de son peuple, les femmes, s’est transformée du tout au tout ? Comment ne pas voir à quel point le peuple français a été brassé par les migrations ? Et d’abord par les migrations intérieures ! Après 1958, une personne sur trois a émigré vers une commune plus grande. Et bien sûr, il y a celles et ceux qui, venus se battre pour la France, la reconstruire ou étudier, ont fait leur vie et leurs enfants ici. Une personne sur trois descend, par au moins un de ses grands-parents, de cette histoire-là. La question sociale, celle des modes de vie, l’urbanisation : tout a changé. Le peuple de France, au seuil du second quart du xxie siècle, est plus éduqué, informé et connecté que jamais. Il demande plus de pouvoir de contrôle. La Nouvelle France a besoin d’une nouvelle République : la 6e République. Ce sera celle de la souveraineté populaire permanente, avec les référendums citoyens, dont celui permettant de révoquer un élu, du conseiller municipal au président. Cette République devra trouver les moyens d’une structure fédérative avec des territoires insulaires et éloignés qui auront le droit à l’autonomie qu’ils demandent. Les libertés publiques, collectives comme individuelles, doivent être rétablies, après avoir été tant maltraitées. Tout cela justifie la convocation d’une Assemblée constituante.
 
 Au final, l’heure n’est pas aux arrangements, aux bricolages ou aux demi-mesures. Oui, pour préparer une vie meilleure, il faut tout changer. La France et son peuple en sont capables, j’en suis convaincu. Je me présente devant elle avec ce programme, et une équipe prête à l’appliquer en condition de gouvernement. Le choix que nous allons faire en 2027, à l’occasion de l’élection présidentielle, est historique. Il dira au monde qui nous sommes devenus, nous Français, les héritiers de 1789 et de la résistance au nazisme. Il déterminera quel monde nous allons laisser à nos enfants. Et il dira surtout où nous nous proposons d’aller. La France va-t-elle rejoindre le camp du suprémacisme mondial ? Ou bien va-t-elle puiser dans le meilleur de son passé pour étonner et entraîner le monde des peuples aux désirs pacifiques ? Les conditions historiques sont réunies pour cela. Pour que les Français montrent qu’un autre monde est possible : celui d’un robuste avenir en commun.
+
+^ [Sommaire du programme](index.md)
+
+- [Partie 1 – Pour une bifurcation écologique et sociale](01-pour-une-bifurcation-ecologique-et-sociale/index.md)
+- [Partie 2 – Une économie au service des besoins](02-une-economie-au-service-des-besoins/index.md)
+- [Partie 3 – Mettre en sécurité sociale](03-mettre-en-securite-sociale/index.md)
+- [Partie 4 – Le goût du futur : aux nouvelles frontières de l’humanité](04-le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/index.md)
+- [Partie 5 – Fonder la 6e République](05-fonder-la-6e-republique/index.md)
+- [Partie 6 – Un monde ordonné](06-un-monde-ordonne/index.md)
