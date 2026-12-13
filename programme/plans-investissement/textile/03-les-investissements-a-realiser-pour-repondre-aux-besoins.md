@@ -8,14 +8,14 @@ language: fr
 collection_id: plans-investissement
 publication_id: lfi-2027-investment-textile
 section_number: 3
-source_url: https://melenchon2027.fr/plans-investissement/textile/
-retrieved_at: '2026-12-07'
+source_url: https://melenchon2027.fr/programme/plans-investissement/textile/
+retrieved_at: '2026-12-13'
 conversion:
   method: html-to-markdown
   reviewed: false
 ---
 
-< [Les besoins productifs auxquels nous devons répondre et les objectifs associés](02-les-besoins-productifs-auxquels-nous-devons-repondre-et-les-objectifs-associes.md) · ^ [Textile](index.md) · > [Principales mesures de l’Avenir en commun en lien avec ce plan d’investissement productif](04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md)
+< [Les besoins productifs auxquels nous devons répondre et les objectifs associés](02-les-besoins-productifs-auxquels-nous-devons-repondre-et-les-objectifs-associes.md) · ^ [Textile](index.md) · > [Principales mesures de L’Avenir en commun en lien avec ce plan d’investissement productif](04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md)
 
 # Les investissements à réaliser pour répondre aux besoins
 
@@ -37,4 +37,4 @@ En s’appuyant sur les travaux du Secrétariat général à la planification é
 | Répondre aux besoins de formation | **10** |  |
 | Total par an | **240** |  |
 
-< [Les besoins productifs auxquels nous devons répondre et les objectifs associés](02-les-besoins-productifs-auxquels-nous-devons-repondre-et-les-objectifs-associes.md) · ^ [Textile](index.md) · > [Principales mesures de l’Avenir en commun en lien avec ce plan d’investissement productif](04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md)
+< [Les besoins productifs auxquels nous devons répondre et les objectifs associés](02-les-besoins-productifs-auxquels-nous-devons-repondre-et-les-objectifs-associes.md) · ^ [Textile](index.md) · > [Principales mesures de L’Avenir en commun en lien avec ce plan d’investissement productif](04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md)

@@ -8,8 +8,8 @@ language: fr
 collection_id: plans-investissement
 publication_id: lfi-2027-investment-textile
 section_number: 1
-source_url: https://melenchon2027.fr/plans-investissement/textile/
-retrieved_at: '2026-12-07'
+source_url: https://melenchon2027.fr/programme/plans-investissement/textile/
+retrieved_at: '2026-12-13'
 conversion:
   method: html-to-markdown
   reviewed: false

@@ -4,11 +4,29 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 SECTION_PREFIX_RE = re.compile(
     r"^(?:[IVXLCDM]+|\d+(?:\.\d+)*)\s*[.)\-–—:]\s*",
     re.IGNORECASE,
 )
+
+
+def normalize_url(
+    url: str, base: str, *, keep_trailing_slash: bool = False
+) -> str:
+    """Return an absolute HTTPS URL without query or fragment.
+
+    Trailing slashes are stripped unless ``keep_trailing_slash`` is set, which
+    preserves the canonical form used by the official plan pages.
+    """
+
+    absolute = urljoin(base, url)
+    parts = urlsplit(absolute)
+    path = re.sub(r"/{2,}", "/", parts.path)
+    if path != "/" and path.endswith("/") and not keep_trailing_slash:
+        path = path[:-1]
+    return urlunsplit((parts.scheme, parts.netloc, path, "", ""))
 
 
 def clean_title(text: str) -> str:

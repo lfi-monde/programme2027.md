@@ -167,6 +167,58 @@
       "order": 9
     },
     {
+      "id": "lfi-2027-thematic-condition-animale",
+      "collection_id": "livrets-thematiques",
+      "title": "Comment nous allons en finir avec la maltraitance animale",
+      "document": "Comment nous allons en finir avec la maltraitance animale",
+      "edition": "2027",
+      "language": "fr",
+      "source_url": "https://melenchon2027.fr/programme/plans-thematiques/condition-animale/",
+      "source_format": "html",
+      "document_type": "thematic_plan",
+      "output_path": "programme/livrets-thematiques/condition-animale",
+      "order": 10
+    },
+    {
+      "id": "lfi-2027-thematic-laicite",
+      "collection_id": "livrets-thematiques",
+      "title": "Comment nous allons remettre la laïcité au service de l’émancipation",
+      "document": "Comment nous allons remettre la laïcité au service de l’émancipation",
+      "edition": "2027",
+      "language": "fr",
+      "source_url": "https://melenchon2027.fr/programme/plans-thematiques/laicite/",
+      "source_format": "html",
+      "document_type": "thematic_plan",
+      "output_path": "programme/livrets-thematiques/laicite",
+      "order": 11
+    },
+    {
+      "id": "lfi-2027-thematic-outre-mer",
+      "collection_id": "livrets-thematiques",
+      "title": "Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain",
+      "document": "Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain",
+      "edition": "2027",
+      "language": "fr",
+      "source_url": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/",
+      "source_format": "html",
+      "document_type": "thematic_plan",
+      "output_path": "programme/livrets-thematiques/outre-mer",
+      "order": 12
+    },
+    {
+      "id": "lfi-2027-thematic-sport",
+      "collection_id": "livrets-thematiques",
+      "title": "Comment nous allons défendre un sport populaire",
+      "document": "Comment nous allons défendre un sport populaire",
+      "edition": "2027",
+      "language": "fr",
+      "source_url": "https://melenchon2027.fr/programme/plans-thematiques/sport/",
+      "source_format": "html",
+      "document_type": "thematic_plan",
+      "output_path": "programme/livrets-thematiques/sport",
+      "order": 13
+    },
+    {
       "id": "lfi-2027-investment-btp-logement",
       "collection_id": "plans-investissement",
       "title": "BTP et logement",
@@ -199,11 +251,24 @@
       "document": "Textile",
       "edition": "2027",
       "language": "fr",
-      "source_url": "https://melenchon2027.fr/plans-investissement/textile/",
+      "source_url": "https://melenchon2027.fr/programme/plans-investissement/textile/",
       "source_format": "html",
       "document_type": "investment_plan",
       "output_path": "programme/plans-investissement/textile",
       "order": 3
+    },
+    {
+      "id": "lfi-2027-investment-restauration-nature",
+      "collection_id": "plans-investissement",
+      "title": "Restauration de la nature",
+      "document": "Restauration de la nature",
+      "edition": "2027",
+      "language": "fr",
+      "source_url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+      "source_format": "html",
+      "document_type": "investment_plan",
+      "output_path": "programme/plans-investissement/restauration-nature",
+      "order": 4
     }
   ],
   "pages": [
@@ -954,6 +1019,162 @@
       "order": 58
     },
     {
+      "id": "lfi-2027-thematic-condition-animale-section-01",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "I. Les animaux en macronie, entre ressources et dommages collatéraux",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-condition-animale",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/condition-animale/",
+      "document": "Comment nous allons en finir avec la maltraitance animale",
+      "section_number": 1,
+      "output_path": "programme/livrets-thematiques/condition-animale/01-les-animaux-en-macronie-entre-ressources-et-dommages-collateraux.md",
+      "order": 59
+    },
+    {
+      "id": "lfi-2027-thematic-condition-animale-section-02",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "II. Notre stratégie pour protéger tous les animaux",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-condition-animale",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/condition-animale/",
+      "document": "Comment nous allons en finir avec la maltraitance animale",
+      "section_number": 2,
+      "output_path": "programme/livrets-thematiques/condition-animale/02-notre-strategie-pour-proteger-tous-les-animaux.md",
+      "order": 60
+    },
+    {
+      "id": "lfi-2027-thematic-condition-animale-section-03",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "III. Comment nous allons en finir avec la maltraitance animale",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-condition-animale",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/condition-animale/",
+      "document": "Comment nous allons en finir avec la maltraitance animale",
+      "section_number": 3,
+      "output_path": "programme/livrets-thematiques/condition-animale/03-comment-nous-allons-en-finir-avec-la-maltraitance-animale.md",
+      "order": 61
+    },
+    {
+      "id": "lfi-2027-thematic-laicite-section-01",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "I. La laïcité est un outil pour la liberté et l’unité du peuple",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-laicite",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/laicite/",
+      "document": "Comment nous allons remettre la laïcité au service de l’émancipation",
+      "section_number": 1,
+      "output_path": "programme/livrets-thematiques/laicite/01-la-laicite-est-un-outil-pour-la-liberte-et-l-unite-du-peuple.md",
+      "order": 62
+    },
+    {
+      "id": "lfi-2027-thematic-laicite-section-02",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "II. Notre stratégie : la République Laïque émancipatrice",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-laicite",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/laicite/",
+      "document": "Comment nous allons remettre la laïcité au service de l’émancipation",
+      "section_number": 2,
+      "output_path": "programme/livrets-thematiques/laicite/02-notre-strategie-la-republique-laique-emancipatrice.md",
+      "order": 63
+    },
+    {
+      "id": "lfi-2027-thematic-laicite-section-03",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "III. Nos mesures pour une république laïque",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-laicite",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/laicite/",
+      "document": "Comment nous allons remettre la laïcité au service de l’émancipation",
+      "section_number": 3,
+      "output_path": "programme/livrets-thematiques/laicite/03-nos-mesures-pour-une-republique-laique.md",
+      "order": 64
+    },
+    {
+      "id": "lfi-2027-thematic-outre-mer-section-01",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "I. Les dits Outre-mer entre colonies et territoires abandonnés de la République",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-outre-mer",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/",
+      "document": "Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain",
+      "section_number": 1,
+      "output_path": "programme/livrets-thematiques/outre-mer/01-les-dits-outre-mer-entre-colonies-et-territoires-abandonnes-de-la-republique.md",
+      "order": 65
+    },
+    {
+      "id": "lfi-2027-thematic-outre-mer-section-02",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "II. Notre stratégie pour mettre fin à la rupture d’égalité entre les dits Outre-mer et l’Hexagone",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-outre-mer",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/",
+      "document": "Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain",
+      "section_number": 2,
+      "output_path": "programme/livrets-thematiques/outre-mer/02-notre-strategie-pour-mettre-fin-a-la-rupture-d-egalite-entre-les-dits-outre-mer-et-l-hexagone.md",
+      "order": 66
+    },
+    {
+      "id": "lfi-2027-thematic-outre-mer-section-03",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "III. Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-outre-mer",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/",
+      "document": "Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain",
+      "section_number": 3,
+      "output_path": "programme/livrets-thematiques/outre-mer/03-comment-nous-allons-faire-des-dits-outre-mer-les-avant-postes-du-progres-humain.md",
+      "order": 67
+    },
+    {
+      "id": "lfi-2027-thematic-sport-section-01",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "I. Le sport malade de la marchandisation",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-sport",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/sport/",
+      "document": "Comment nous allons défendre un sport populaire",
+      "section_number": 1,
+      "output_path": "programme/livrets-thematiques/sport/01-le-sport-malade-de-la-marchandisation.md",
+      "order": 68
+    },
+    {
+      "id": "lfi-2027-thematic-sport-section-02",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "II. Notre stratégie : pour un droit à l’activité physique et sportive",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-sport",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/sport/",
+      "document": "Comment nous allons défendre un sport populaire",
+      "section_number": 2,
+      "output_path": "programme/livrets-thematiques/sport/02-notre-strategie-pour-un-droit-a-l-activite-physique-et-sportive.md",
+      "order": 69
+    },
+    {
+      "id": "lfi-2027-thematic-sport-section-03",
+      "kind": "section",
+      "content_type": "thematic_plan_section",
+      "title": "III. Comment nous allons défendre un sport populaire",
+      "collection_id": "livrets-thematiques",
+      "publication_id": "lfi-2027-thematic-sport",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-thematiques/sport/",
+      "document": "Comment nous allons défendre un sport populaire",
+      "section_number": 3,
+      "output_path": "programme/livrets-thematiques/sport/03-comment-nous-allons-defendre-un-sport-populaire.md",
+      "order": 70
+    },
+    {
       "id": "lfi-2027-investment-btp-logement-section-01",
       "kind": "section",
       "content_type": "investment_plan_section",
@@ -964,7 +1185,7 @@
       "document": "BTP et logement",
       "section_number": 1,
       "output_path": "programme/plans-investissement/btp-logement/01-l-echec-de-macron-et-du-marche.md",
-      "order": 59
+      "order": 71
     },
     {
       "id": "lfi-2027-investment-btp-logement-section-02",
@@ -977,7 +1198,7 @@
       "document": "BTP et logement",
       "section_number": 2,
       "output_path": "programme/plans-investissement/btp-logement/02-les-besoins-auxquels-nous-devons-repondre-avec-les-objectifs-associes.md",
-      "order": 60
+      "order": 72
     },
     {
       "id": "lfi-2027-investment-btp-logement-section-03",
@@ -990,7 +1211,7 @@
       "document": "BTP et logement",
       "section_number": 3,
       "output_path": "programme/plans-investissement/btp-logement/03-les-investissements-supplementaires.md",
-      "order": 61
+      "order": 73
     },
     {
       "id": "lfi-2027-investment-btp-logement-section-04",
@@ -1003,7 +1224,7 @@
       "document": "BTP et logement",
       "section_number": 4,
       "output_path": "programme/plans-investissement/btp-logement/04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md",
-      "order": 62
+      "order": 74
     },
     {
       "id": "lfi-2027-investment-automobile-section-01",
@@ -1016,7 +1237,7 @@
       "document": "Automobile",
       "section_number": 1,
       "output_path": "programme/plans-investissement/automobile/01-l-echec-de-macron-et-du-marche.md",
-      "order": 63
+      "order": 75
     },
     {
       "id": "lfi-2027-investment-automobile-section-02",
@@ -1029,7 +1250,7 @@
       "document": "Automobile",
       "section_number": 2,
       "output_path": "programme/plans-investissement/automobile/02-les-besoins-et-objectifs-associes.md",
-      "order": 64
+      "order": 76
     },
     {
       "id": "lfi-2027-investment-automobile-section-03",
@@ -1042,7 +1263,7 @@
       "document": "Automobile",
       "section_number": 3,
       "output_path": "programme/plans-investissement/automobile/03-les-investissements-supplementaires.md",
-      "order": 65
+      "order": 77
     },
     {
       "id": "lfi-2027-investment-automobile-section-04",
@@ -1055,7 +1276,7 @@
       "document": "Automobile",
       "section_number": 4,
       "output_path": "programme/plans-investissement/automobile/04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md",
-      "order": 66
+      "order": 78
     },
     {
       "id": "lfi-2027-investment-textile-section-01",
@@ -1064,11 +1285,11 @@
       "title": "L’échec de Macron et du marché",
       "collection_id": "plans-investissement",
       "publication_id": "lfi-2027-investment-textile",
-      "canonical_url": "https://melenchon2027.fr/plans-investissement/textile/",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-investissement/textile/",
       "document": "Textile",
       "section_number": 1,
       "output_path": "programme/plans-investissement/textile/01-l-echec-de-macron-et-du-marche.md",
-      "order": 67
+      "order": 79
     },
     {
       "id": "lfi-2027-investment-textile-section-02",
@@ -1077,11 +1298,11 @@
       "title": "Les besoins productifs auxquels nous devons répondre et les objectifs associés",
       "collection_id": "plans-investissement",
       "publication_id": "lfi-2027-investment-textile",
-      "canonical_url": "https://melenchon2027.fr/plans-investissement/textile/",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-investissement/textile/",
       "document": "Textile",
       "section_number": 2,
       "output_path": "programme/plans-investissement/textile/02-les-besoins-productifs-auxquels-nous-devons-repondre-et-les-objectifs-associes.md",
-      "order": 68
+      "order": 80
     },
     {
       "id": "lfi-2027-investment-textile-section-03",
@@ -1090,24 +1311,76 @@
       "title": "Les investissements à réaliser pour répondre aux besoins",
       "collection_id": "plans-investissement",
       "publication_id": "lfi-2027-investment-textile",
-      "canonical_url": "https://melenchon2027.fr/plans-investissement/textile/",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-investissement/textile/",
       "document": "Textile",
       "section_number": 3,
       "output_path": "programme/plans-investissement/textile/03-les-investissements-a-realiser-pour-repondre-aux-besoins.md",
-      "order": 69
+      "order": 81
     },
     {
       "id": "lfi-2027-investment-textile-section-04",
       "kind": "section",
       "content_type": "investment_plan_section",
-      "title": "Principales mesures de l’Avenir en commun en lien avec ce plan d’investissement productif",
+      "title": "Principales mesures de L’Avenir en commun en lien avec ce plan d’investissement productif",
       "collection_id": "plans-investissement",
       "publication_id": "lfi-2027-investment-textile",
-      "canonical_url": "https://melenchon2027.fr/plans-investissement/textile/",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-investissement/textile/",
       "document": "Textile",
       "section_number": 4,
       "output_path": "programme/plans-investissement/textile/04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md",
-      "order": 70
+      "order": 82
+    },
+    {
+      "id": "lfi-2027-investment-restauration-nature-section-01",
+      "kind": "section",
+      "content_type": "investment_plan_section",
+      "title": "L’échec de Macron et du marché",
+      "collection_id": "plans-investissement",
+      "publication_id": "lfi-2027-investment-restauration-nature",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+      "document": "Restauration de la nature",
+      "section_number": 1,
+      "output_path": "programme/plans-investissement/restauration-nature/01-l-echec-de-macron-et-du-marche.md",
+      "order": 83
+    },
+    {
+      "id": "lfi-2027-investment-restauration-nature-section-02",
+      "kind": "section",
+      "content_type": "investment_plan_section",
+      "title": "Les besoins auxquels nous devons répondre avec les objectifs associés",
+      "collection_id": "plans-investissement",
+      "publication_id": "lfi-2027-investment-restauration-nature",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+      "document": "Restauration de la nature",
+      "section_number": 2,
+      "output_path": "programme/plans-investissement/restauration-nature/02-les-besoins-auxquels-nous-devons-repondre-avec-les-objectifs-associes.md",
+      "order": 84
+    },
+    {
+      "id": "lfi-2027-investment-restauration-nature-section-03",
+      "kind": "section",
+      "content_type": "investment_plan_section",
+      "title": "Les investissements supplémentaires",
+      "collection_id": "plans-investissement",
+      "publication_id": "lfi-2027-investment-restauration-nature",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+      "document": "Restauration de la nature",
+      "section_number": 3,
+      "output_path": "programme/plans-investissement/restauration-nature/03-les-investissements-supplementaires.md",
+      "order": 85
+    },
+    {
+      "id": "lfi-2027-investment-restauration-nature-section-04",
+      "kind": "section",
+      "content_type": "investment_plan_section",
+      "title": "Principales mesures de L’Avenir en commun en lien avec ce plan d’investissement productif",
+      "collection_id": "plans-investissement",
+      "publication_id": "lfi-2027-investment-restauration-nature",
+      "canonical_url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+      "document": "Restauration de la nature",
+      "section_number": 4,
+      "output_path": "programme/plans-investissement/restauration-nature/04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md",
+      "order": 86
     }
   ]
 }

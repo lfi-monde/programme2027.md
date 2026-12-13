@@ -1,10 +1,11 @@
 # Supplementary publication inventory
 
-Reviewed Milestone 4 inventory of the official publications that will populate the three
-supplementary collections. It is source-backed and records the inclusion decisions. No
-supplementary publication has been added to `manifest.json` or converted yet.
+Inventory of the official publications that populate the three supplementary collections.
+The publication lists are crawled from the two official plan indexes and recorded here with
+the inclusion decisions. `manifest.json` remains authoritative; this page is a dated
+snapshot for review.
 
-Retrieved on 2026-12-07 from the official site.
+Retrieved on 2026-12-13 from the official site.
 
 ## Discovery sources
 
@@ -23,8 +24,8 @@ collections.
 
 ### Admitted
 
-- The nine publications listed on the official thematic-plans index.
-- The three publications listed on the official investment-plans index.
+- The 13 publications listed on the official thematic-plans index.
+- The 4 publications listed on the official investment-plans index.
 - No publication is admitted to `autour-du-programme` in this phase.
 
 A supplementary publication does not amend the main book. Its type and provenance must be
@@ -57,9 +58,9 @@ crawling the wider campaign site.
 
 | Collection | Publications | Source formats | Proposed content files |
 | --- | ---: | --- | ---: |
-| `livrets-thematiques` | 9 | HTML | 28 |
-| `plans-investissement` | 3 | HTML | 12 |
-| **total** | **12** | | **40** |
+| `livrets-thematiques` | 13 | HTML | 40 |
+| `plans-investissement` | 4 | HTML | 16 |
+| **total** | **17** | | **56** |
 
 The file counts are proposed section counts, not current repository files. They follow the
 source’s natural section boundaries. `autour-du-programme` is reserved but has no admitted
@@ -70,7 +71,7 @@ publication, so it is not included in this inventory and is not generated.
 The official index calls these documents “Les plans thématiques”. The repository collection
 ID remains `livrets-thematiques` for continuity; its display title is “Plans thématiques”.
 
-All nine are HTML pages with full text in an `<article>` element. Each has a single H1 and
+All 13 are HTML pages with full text in an `<article>` element. Each has a single H1 and
 several H2 sections. Tables and lists occur in the source and must be preserved.
 
 | Publication ID | Exact title | Canonical URL | H2 sections | Proposed output directory |
@@ -84,10 +85,14 @@ several H2 sections. Tables and lists occur in the source and must be preserved.
 | `lfi-2027-thematic-feminisme` | Comment nous allons construire une société féministe et émancipatrice | <https://melenchon2027.fr/programme/plans-thematiques/feminisme/> | 3 | `programme/livrets-thematiques/feminisme` |
 | `lfi-2027-thematic-handicap` | Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme | <https://melenchon2027.fr/programme/plans-thematiques/handicap/> | 3 | `programme/livrets-thematiques/handicap` |
 | `lfi-2027-thematic-eau` | Comment nous allons faire de l’eau un bien commun | <https://melenchon2027.fr/programme/plans-thematiques/eau/> | 3 | `programme/livrets-thematiques/eau` |
+| `lfi-2027-thematic-condition-animale` | Comment nous allons en finir avec la maltraitance animale | <https://melenchon2027.fr/programme/plans-thematiques/condition-animale/> | 3 | `programme/livrets-thematiques/condition-animale` |
+| `lfi-2027-thematic-laicite` | Comment nous allons remettre la laïcité au service de l’émancipation | <https://melenchon2027.fr/programme/plans-thematiques/laicite/> | 3 | `programme/livrets-thematiques/laicite` |
+| `lfi-2027-thematic-outre-mer` | Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain | <https://melenchon2027.fr/programme/plans-thematiques/outre-mer/> | 3 | `programme/livrets-thematiques/outre-mer` |
+| `lfi-2027-thematic-sport` | Comment nous allons défendre un sport populaire | <https://melenchon2027.fr/programme/plans-thematiques/sport/> | 3 | `programme/livrets-thematiques/sport` |
 
 ## Plans d’investissement
 
-All three are HTML pages with full text in an `<article>` element. Each has four H2
+All four are HTML pages with full text in an `<article>` element. Each has four H2
 sections, including a final section linking the plan back to measures in *L’Avenir en
 commun*. Tables and lists occur in the source and must be preserved.
 
@@ -95,7 +100,8 @@ commun*. Tables and lists occur in the source and must be preserved.
 | --- | --- | --- | ---: | --- |
 | `lfi-2027-investment-btp-logement` | BTP et logement | <https://melenchon2027.fr/programme/plans-investissement/btp-logement/> | 4 | `programme/plans-investissement/btp-logement` |
 | `lfi-2027-investment-automobile` | Automobile | <https://melenchon2027.fr/programme/plans-investissement/automobile/> | 4 | `programme/plans-investissement/automobile` |
-| `lfi-2027-investment-textile` | Textile | <https://melenchon2027.fr/plans-investissement/textile/> | 4 | `programme/plans-investissement/textile` |
+| `lfi-2027-investment-textile` | Textile | <https://melenchon2027.fr/programme/plans-investissement/textile/> | 4 | `programme/plans-investissement/textile` |
+| `lfi-2027-investment-restauration-nature` | Restauration de la nature | <https://melenchon2027.fr/programme/plans-investissement/restauration-nature/> | 4 | `programme/plans-investissement/restauration-nature` |
 
 ## Autour du programme
 
@@ -113,8 +119,8 @@ generated. Add the collection definition back only when a first publication is a
 
 | Source type | Split rule | Files |
 | --- | --- | ---: |
-| Thematic plan | One file per top-level H2 section, in source order | 28 |
-| Investment plan | One file per top-level H2 section, in source order | 12 |
+| Thematic plan | One file per top-level H2 section, in source order | 40 |
+| Investment plan | One file per top-level H2 section, in source order | 16 |
 
 Do not split by word count. If conversion shows that a section is not a real document
 boundary, keep it with its parent section instead.
@@ -150,6 +156,9 @@ Decided on 2026-12-07:
 7. The `autour-du-programme` collection is reserved and not generated until it has an
    admitted publication.
 8. The proposed publication IDs and output directories are accepted as listed above.
+9. The publication lists are crawled from the official plan indexes on each discovery run;
+   new index entries are fetched automatically. The historical `ruralite` URL keeps the
+   `ruralites` publication ID and output directory through an explicit override.
 
-The 12 admitted publications and their 40 section records are now in `manifest.json`, and
-the conversion pipeline handles `<article>` sections.
+The 17 publications and their 56 section records are now in `manifest.json`, and the
+conversion pipeline handles `<article>` sections.

@@ -13,11 +13,11 @@ Le dépôt est organisé en trois collections actives sous `programme/` :
 
 - `livre-principal` — le livre-programme : une introduction, 6 parties et 23 chapitres.
   C'est la source centrale pour les engagements et la structure du programme.
-- `livrets-thematiques` — 9 plans thématiques officiels, découpés en 28 sections. Ils
+- `livrets-thematiques` — 13 plans thématiques officiels, découpés en 40 sections. Ils
   développent la politique d'un thème avec plus de détail que le livre.
-- `plans-investissement` — 3 plans sectoriels officiels (BTP et logement, automobile,
-  textile), découpés en 12 sections. Ils portent les objectifs de production, les
-  investissements et leur financement.
+- `plans-investissement` — 4 plans sectoriels officiels (BTP et logement, automobile,
+  textile, restauration de la nature), découpés en 16 sections. Ils portent les objectifs
+  de production, les investissements et leur financement.
 
 Une quatrième collection, `autour-du-programme`, est réservée à d'autres documents
 officiels, mais aucune publication n'y est admise : elle n'est pas générée. Ne jamais
@@ -48,7 +48,7 @@ réécrire.
 
 ### Plans thématiques
 
-- `programme/livrets-thematiques/index.md` — liste des 9 publications
+- `programme/livrets-thematiques/index.md` — liste des 13 publications
 - `programme/livrets-thematiques/<publication-slug>/index.md` — page de la publication :
   titre, collection, URL source, métadonnées et liste ordonnée des sections
 - `programme/livrets-thematiques/<publication-slug>/<NN>-<slug-section>.md` — une section
@@ -57,7 +57,7 @@ réécrire.
 
 ### Plans d'investissement
 
-- `programme/plans-investissement/index.md` — liste des 3 publications
+- `programme/plans-investissement/index.md` — liste des 4 publications
 - `programme/plans-investissement/<publication-slug>/index.md` — page de la publication
 - `programme/plans-investissement/<publication-slug>/<NN>-<slug-section>.md` — une section
 

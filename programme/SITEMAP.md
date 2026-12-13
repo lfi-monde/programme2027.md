@@ -120,6 +120,38 @@ Index complet généré depuis `manifest.json` : collections, publications et fi
 - [2. Notre stratégie pour faire face au dérèglement du cycle de l’eau, dont dépend la vie](livrets-thematiques/eau/02-notre-strategie-pour-faire-face-au-dereglement-du-cycle-de-l-eau-dont-depend-la-vie.md)
 - [3. Comment nous allons faire de l’eau un bien commun](livrets-thematiques/eau/03-comment-nous-allons-faire-de-l-eau-un-bien-commun.md)
 
+#### Comment nous allons en finir avec la maltraitance animale
+
+- [Sommaire de la publication](livrets-thematiques/condition-animale/index.md)
+
+- [I. Les animaux en macronie, entre ressources et dommages collatéraux](livrets-thematiques/condition-animale/01-les-animaux-en-macronie-entre-ressources-et-dommages-collateraux.md)
+- [II. Notre stratégie pour protéger tous les animaux](livrets-thematiques/condition-animale/02-notre-strategie-pour-proteger-tous-les-animaux.md)
+- [III. Comment nous allons en finir avec la maltraitance animale](livrets-thematiques/condition-animale/03-comment-nous-allons-en-finir-avec-la-maltraitance-animale.md)
+
+#### Comment nous allons remettre la laïcité au service de l’émancipation
+
+- [Sommaire de la publication](livrets-thematiques/laicite/index.md)
+
+- [I. La laïcité est un outil pour la liberté et l’unité du peuple](livrets-thematiques/laicite/01-la-laicite-est-un-outil-pour-la-liberte-et-l-unite-du-peuple.md)
+- [II. Notre stratégie : la République Laïque émancipatrice](livrets-thematiques/laicite/02-notre-strategie-la-republique-laique-emancipatrice.md)
+- [III. Nos mesures pour une république laïque](livrets-thematiques/laicite/03-nos-mesures-pour-une-republique-laique.md)
+
+#### Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain
+
+- [Sommaire de la publication](livrets-thematiques/outre-mer/index.md)
+
+- [I. Les dits Outre-mer entre colonies et territoires abandonnés de la République](livrets-thematiques/outre-mer/01-les-dits-outre-mer-entre-colonies-et-territoires-abandonnes-de-la-republique.md)
+- [II. Notre stratégie pour mettre fin à la rupture d’égalité entre les dits Outre-mer et l’Hexagone](livrets-thematiques/outre-mer/02-notre-strategie-pour-mettre-fin-a-la-rupture-d-egalite-entre-les-dits-outre-mer-et-l-hexagone.md)
+- [III. Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain](livrets-thematiques/outre-mer/03-comment-nous-allons-faire-des-dits-outre-mer-les-avant-postes-du-progres-humain.md)
+
+#### Comment nous allons défendre un sport populaire
+
+- [Sommaire de la publication](livrets-thematiques/sport/index.md)
+
+- [I. Le sport malade de la marchandisation](livrets-thematiques/sport/01-le-sport-malade-de-la-marchandisation.md)
+- [II. Notre stratégie : pour un droit à l’activité physique et sportive](livrets-thematiques/sport/02-notre-strategie-pour-un-droit-a-l-activite-physique-et-sportive.md)
+- [III. Comment nous allons défendre un sport populaire](livrets-thematiques/sport/03-comment-nous-allons-defendre-un-sport-populaire.md)
+
 ### Plans d’investissement
 
 #### BTP et logement
@@ -147,4 +179,13 @@ Index complet généré depuis `manifest.json` : collections, publications et fi
 - [L’échec de Macron et du marché](plans-investissement/textile/01-l-echec-de-macron-et-du-marche.md)
 - [Les besoins productifs auxquels nous devons répondre et les objectifs associés](plans-investissement/textile/02-les-besoins-productifs-auxquels-nous-devons-repondre-et-les-objectifs-associes.md)
 - [Les investissements à réaliser pour répondre aux besoins](plans-investissement/textile/03-les-investissements-a-realiser-pour-repondre-aux-besoins.md)
-- [Principales mesures de l’Avenir en commun en lien avec ce plan d’investissement productif](plans-investissement/textile/04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md)
+- [Principales mesures de L’Avenir en commun en lien avec ce plan d’investissement productif](plans-investissement/textile/04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md)
+
+#### Restauration de la nature
+
+- [Sommaire de la publication](plans-investissement/restauration-nature/index.md)
+
+- [L’échec de Macron et du marché](plans-investissement/restauration-nature/01-l-echec-de-macron-et-du-marche.md)
+- [Les besoins auxquels nous devons répondre avec les objectifs associés](plans-investissement/restauration-nature/02-les-besoins-auxquels-nous-devons-repondre-avec-les-objectifs-associes.md)
+- [Les investissements supplémentaires](plans-investissement/restauration-nature/03-les-investissements-supplementaires.md)
+- [Principales mesures de L’Avenir en commun en lien avec ce plan d’investissement productif](plans-investissement/restauration-nature/04-principales-mesures-de-l-avenir-en-commun-en-lien-avec-ce-plan-d-investissement-productif.md)

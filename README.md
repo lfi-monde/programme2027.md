@@ -6,8 +6,9 @@ publications, starting with the *L’Avenir en commun* programme book published 
 
 The repository is organised into three active collections under `programme/`. A fourth
 collection, `autour-du-programme`, is reserved for other official material and is created
-only when a first publication is admitted. The main book and the 12 admitted HTML
-supplementary publications are converted; PDF documents are out of scope.
+only when a first publication is admitted. The main book and the 17 HTML supplementary
+publications are converted; PDF documents are out of scope. Supplementary publications are
+discovered from the official thematic-plan and investment-plan indexes.
 
 The complete generated index of collections, publications and content files lives in
 [`programme/SITEMAP.md`](programme/SITEMAP.md).
@@ -148,5 +149,5 @@ Files whose sources no longer exist are then simply not recreated.
 - [`docs/plan.md`](docs/plan.md): milestones and acceptance criteria.
 - [`docs/conversion.md`](docs/conversion.md): extraction, Markdown output, generation, and limitations.
 - [`docs/migration.md`](docs/migration.md): old-to-new path mapping and manifest migration.
-- [`docs/inventory.md`](docs/inventory.md): reviewed supplementary publication inventory and inclusion boundary.
+- [`docs/inventory.md`](docs/inventory.md): supplementary publication inventory and inclusion boundary.
 - [`SOURCES.md`](SOURCES.md): source inventory, canonical URLs, and known discrepancies.

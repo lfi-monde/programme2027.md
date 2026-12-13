@@ -5,20 +5,23 @@ boundaries. Some plans also open with a short summary or notice before their
 first H2; those blocks are kept with the first section so no source text is
 lost.
 
-This module does not decide which publications are admitted. It reads the
-reviewed inventory in ``PLAN_PUBLICATIONS`` and returns manifest records.
+Publications are discovered by crawling the official index pages for the
+thematic and investment collections. A small override table keeps historical
+IDs and output directories stable when they differ from the source URL slug.
 """
 
 from __future__ import annotations
 
+import re
 from copy import copy
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup, Tag
 
 from .fetch import DEFAULT_CACHE_DIR, FetchResult, fetch_text
-from .text import clean_title, section_slug
+from .text import clean_title, normalize_url, section_slug, slugify
 
 BLOCK_TAGS = {
     "h1",
@@ -37,130 +40,33 @@ BLOCK_TAGS = {
     "hr",
 }
 
-PLAN_PUBLICATIONS = (
+PLAN_INDEXES = (
     {
-        "id": "lfi-2027-thematic-ruralites",
         "collection_id": "livrets-thematiques",
-        "title": "Comment nous allons garantir l’égalité pour des ruralités où il fait bon vivre",
-        "source_url": "https://melenchon2027.fr/programme/plans-thematiques/ruralite/",
+        "index_url": "https://melenchon2027.fr/programme/plans-thematiques/",
         "document_type": "thematic_plan",
-        "output_path": "programme/livrets-thematiques/ruralites",
-        "order": 1,
+        "id_prefix": "lfi-2027-thematic",
+        "output_root": "programme/livrets-thematiques",
+        "path_pattern": re.compile(
+            r"^/(?:programme/)?plans-thematiques/([^/]+)/?$"
+        ),
     },
     {
-        "id": "lfi-2027-thematic-esr",
-        "collection_id": "livrets-thematiques",
-        "title": "Comment nous allons refonder l’enseignement supérieur, la recherche et la formation continue",
-        "source_url": "https://melenchon2027.fr/programme/plans-thematiques/esr/",
-        "document_type": "thematic_plan",
-        "output_path": "programme/livrets-thematiques/esr",
-        "order": 2,
-    },
-    {
-        "id": "lfi-2027-thematic-sante",
-        "collection_id": "livrets-thematiques",
-        "title": "Comment nous allons reconstruire notre système de santé",
-        "source_url": "https://melenchon2027.fr/programme/plans-thematiques/sante/",
-        "document_type": "thematic_plan",
-        "output_path": "programme/livrets-thematiques/sante",
-        "order": 3,
-    },
-    {
-        "id": "lfi-2027-thematic-pauvrete",
-        "collection_id": "livrets-thematiques",
-        "title": "Comment nous allons abolir la pauvreté",
-        "source_url": "https://melenchon2027.fr/plans-thematiques/pauvrete/",
-        "document_type": "thematic_plan",
-        "output_path": "programme/livrets-thematiques/pauvrete",
-        "order": 4,
-    },
-    {
-        "id": "lfi-2027-thematic-enfance",
-        "collection_id": "livrets-thematiques",
-        "title": "Comment nous allons garantir les droits des enfants",
-        "source_url": "https://melenchon2027.fr/plans-thematiques/enfance/",
-        "document_type": "thematic_plan",
-        "output_path": "programme/livrets-thematiques/enfance",
-        "order": 5,
-    },
-    {
-        "id": "lfi-2027-thematic-mer",
-        "collection_id": "livrets-thematiques",
-        "title": "Comment nous allons redonner à la mer le goût du futur",
-        "source_url": "https://melenchon2027.fr/programme/plans-thematiques/mer/",
-        "document_type": "thematic_plan",
-        "output_path": "programme/livrets-thematiques/mer",
-        "order": 6,
-    },
-    {
-        "id": "lfi-2027-thematic-feminisme",
-        "collection_id": "livrets-thematiques",
-        "title": "Comment nous allons construire une société féministe et émancipatrice",
-        "source_url": "https://melenchon2027.fr/programme/plans-thematiques/feminisme/",
-        "document_type": "thematic_plan",
-        "output_path": "programme/livrets-thematiques/feminisme",
-        "order": 7,
-    },
-    {
-        "id": "lfi-2027-thematic-handicap",
-        "collection_id": "livrets-thematiques",
-        "title": "Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme",
-        "source_url": "https://melenchon2027.fr/programme/plans-thematiques/handicap/",
-        "document_type": "thematic_plan",
-        "output_path": "programme/livrets-thematiques/handicap",
-        "order": 8,
-    },
-    {
-        "id": "lfi-2027-thematic-eau",
-        "collection_id": "livrets-thematiques",
-        "title": "Comment nous allons faire de l’eau un bien commun",
-        "source_url": "https://melenchon2027.fr/programme/plans-thematiques/eau/",
-        "document_type": "thematic_plan",
-        "output_path": "programme/livrets-thematiques/eau",
-        "order": 9,
-    },
-    {
-        "id": "lfi-2027-investment-btp-logement",
         "collection_id": "plans-investissement",
-        "title": "BTP et logement",
-        "source_url": "https://melenchon2027.fr/programme/plans-investissement/btp-logement/",
+        "index_url": "https://melenchon2027.fr/programme/plans-investissement/",
         "document_type": "investment_plan",
-        "output_path": "programme/plans-investissement/btp-logement",
-        "order": 1,
-    },
-    {
-        "id": "lfi-2027-investment-automobile",
-        "collection_id": "plans-investissement",
-        "title": "Automobile",
-        "source_url": "https://melenchon2027.fr/programme/plans-investissement/automobile/",
-        "document_type": "investment_plan",
-        "output_path": "programme/plans-investissement/automobile",
-        "order": 2,
-    },
-    {
-        "id": "lfi-2027-investment-textile",
-        "collection_id": "plans-investissement",
-        "title": "Textile",
-        "source_url": "https://melenchon2027.fr/plans-investissement/textile/",
-        "document_type": "investment_plan",
-        "output_path": "programme/plans-investissement/textile",
-        "order": 3,
+        "id_prefix": "lfi-2027-investment",
+        "output_root": "programme/plans-investissement",
+        "path_pattern": re.compile(
+            r"^/(?:programme/)?plans-investissement/([^/]+)/?$"
+        ),
     },
 )
 
-EXPECTED_H2_COUNTS = {
-    "lfi-2027-thematic-ruralites": 3,
-    "lfi-2027-thematic-esr": 4,
-    "lfi-2027-thematic-sante": 3,
-    "lfi-2027-thematic-pauvrete": 3,
-    "lfi-2027-thematic-enfance": 3,
-    "lfi-2027-thematic-mer": 3,
-    "lfi-2027-thematic-feminisme": 3,
-    "lfi-2027-thematic-handicap": 3,
-    "lfi-2027-thematic-eau": 3,
-    "lfi-2027-investment-btp-logement": 4,
-    "lfi-2027-investment-automobile": 4,
-    "lfi-2027-investment-textile": 4,
+# Keep historical IDs and output directories stable when the site slug differs.
+# Keyed by (collection_id, URL slug).
+PLAN_SLUG_OVERRIDES = {
+    ("livrets-thematiques", "ruralite"): {"id": "ruralites", "output": "ruralites"},
 }
 
 
@@ -323,6 +229,62 @@ def build_publication(spec: dict, parsed: ParsedPlan) -> dict:
     }
 
 
+def plan_slug(url: str) -> str:
+    """Use the final path segment of a plan URL as its stable slug."""
+
+    segment = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
+    slug = slugify(segment)
+    if not slug:
+        raise PlanError(f"cannot derive a slug from plan URL: {url}")
+    return slug
+
+
+def parse_plan_index(html: str, index: dict) -> list[str]:
+    """Read publication URLs from one official plan index, in page order."""
+
+    soup = BeautifulSoup(html, "html.parser")
+    urls: list[str] = []
+    seen: set[str] = set()
+
+    for anchor in soup.find_all("a", href=True):
+        url = normalize_url(
+            anchor["href"], index["index_url"], keep_trailing_slash=True
+        )
+        parts = urlsplit(url)
+        if parts.scheme != "https" or parts.netloc != "melenchon2027.fr":
+            continue
+        if index["path_pattern"].match(parts.path) is None:
+            continue
+        key = url.rstrip("/")
+        if key in seen:
+            continue
+        seen.add(key)
+        urls.append(url)
+
+    if not urls:
+        raise PlanError(
+            f'plan index has no publication links: {index["index_url"]}'
+        )
+    return urls
+
+
+def build_plan_spec(index: dict, url: str, order: int) -> dict:
+    """Build a publication spec from an index entry and its position."""
+
+    slug = plan_slug(url)
+    override = PLAN_SLUG_OVERRIDES.get((index["collection_id"], slug), {})
+    id_slug = override.get("id", slug)
+    output_slug = override.get("output", slug)
+    return {
+        "id": f'{index["id_prefix"]}-{id_slug}',
+        "collection_id": index["collection_id"],
+        "source_url": url,
+        "document_type": index["document_type"],
+        "output_path": f'{index["output_root"]}/{output_slug}',
+        "order": order,
+    }
+
+
 def load_supplementary_manifest(
     *,
     cache_dir: Path = DEFAULT_CACHE_DIR,
@@ -330,40 +292,43 @@ def load_supplementary_manifest(
     refresh: bool = False,
     fetch=fetch_text,
 ) -> SupplementaryManifest:
-    """Fetch and parse every admitted plan publication."""
+    """Crawl the official plan indexes, then fetch and parse every publication."""
 
     publications: list[dict] = []
     pages: list[dict] = []
     warnings: list[str] = []
 
-    for spec in PLAN_PUBLICATIONS:
-        result: FetchResult = fetch(
-            spec["source_url"],
+    for index in PLAN_INDEXES:
+        index_result: FetchResult = fetch(
+            index["index_url"],
             cache_dir=cache_dir,
             offline=offline,
             refresh=refresh,
         )
-        parsed = parse_plan_page(result.text)
-        publication = build_publication(spec, parsed)
-        publications.append(publication)
-        pages.extend(build_pages(spec, parsed))
+        if index_result.final_url != index_result.url:
+            warnings.append(
+                f'{index["collection_id"]}: index URL redirects to '
+                f"{index_result.final_url}"
+            )
 
-        if parsed.title != spec["title"]:
-            warnings.append(
-                f'{spec["id"]}: source title differs from the inventory: '
-                f'"{parsed.title}" != "{spec["title"]}"'
+        for order, url in enumerate(parse_plan_index(index_result.text, index), 1):
+            spec = build_plan_spec(index, url, order)
+            result: FetchResult = fetch(
+                spec["source_url"],
+                cache_dir=cache_dir,
+                offline=offline,
+                refresh=refresh,
             )
-        expected = EXPECTED_H2_COUNTS.get(spec["id"])
-        if expected is not None and len(parsed.sections) != expected:
-            warnings.append(
-                f'{spec["id"]}: expected {expected} H2 section(s), '
-                f"found {len(parsed.sections)}"
-            )
-        if result.final_url != result.url:
-            warnings.append(
-                f'{spec["id"]}: final URL differs from canonical URL: '
-                f"{result.final_url}"
-            )
+            parsed = parse_plan_page(result.text)
+            publication = build_publication(spec, parsed)
+            publications.append(publication)
+            pages.extend(build_pages(spec, parsed))
+
+            if result.final_url != result.url:
+                warnings.append(
+                    f'{spec["id"]}: final URL differs from canonical URL: '
+                    f"{result.final_url}"
+                )
 
     return SupplementaryManifest(
         publications=publications,

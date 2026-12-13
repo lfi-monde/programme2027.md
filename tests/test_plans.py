@@ -60,21 +60,25 @@ INVESTMENT_HTML = """<!doctype html>
 SPEC = {
     "id": "lfi-2027-thematic-test",
     "collection_id": "livrets-thematiques",
-    "title": "Plan thématique de test",
     "source_url": "https://melenchon2027.fr/programme/plans-thematiques/test/",
     "document_type": "thematic_plan",
     "output_path": "programme/livrets-thematiques/test",
     "order": 1,
 }
 
-
-class FakeResult:
-    url = SPEC["source_url"]
-    final_url = url
-    fetched_at = "2026-12-07T10:00:00+00:00"
-
-    def __init__(self, text: str) -> None:
-        self.text = text
+INDEX_HTML = """<!doctype html>
+<html lang="fr">
+<body>
+<a href="/programme/plans-thematiques/test/">Test</a>
+<a href="https://melenchon2027.fr/programme/plans-thematiques/autre-plan/?utm_source=x#top">Autre plan</a>
+<a href="/programme/plans-thematiques/test">Doublon</a>
+<a href="/programme/plans-investissement/automobile/">Autre collection</a>
+<a href="/programme/plans-thematiques/">Index</a>
+<a href="/programme/plans-thematiques/test/section/">Trop profond</a>
+<a href="https://example.org/programme/plans-thematiques/hors-site/">Hors site</a>
+</body>
+</html>
+"""
 
 
 def test_parse_plan_page_splits_at_top_level_h2() -> None:
@@ -155,30 +159,60 @@ def test_section_fragment_rejects_an_unknown_section() -> None:
         plans.section_fragment(PLAN_HTML, page)
 
 
-def test_load_supplementary_manifest_builds_publication_and_pages(monkeypatch) -> None:
-    monkeypatch.setattr(plans, "PLAN_PUBLICATIONS", (SPEC,))
+def test_parse_plan_index_reads_publication_links_in_page_order() -> None:
+    index = plans.PLAN_INDEXES[0]
 
-    result = plans.load_supplementary_manifest(
-        fetch=lambda url, **kwargs: FakeResult(PLAN_HTML)
+    assert plans.parse_plan_index(INDEX_HTML, index) == [
+        "https://melenchon2027.fr/programme/plans-thematiques/test/",
+        "https://melenchon2027.fr/programme/plans-thematiques/autre-plan/",
+    ]
+
+
+def test_parse_plan_index_fails_when_no_publication_links_are_found() -> None:
+    html = '<html><body><a href="/autre/">Autre</a></body></html>'
+    with pytest.raises(plans.PlanError, match="no publication links"):
+        plans.parse_plan_index(html, plans.PLAN_INDEXES[0])
+
+
+def test_build_plan_spec_keeps_historical_slug_overrides() -> None:
+    index = plans.PLAN_INDEXES[0]
+
+    spec = plans.build_plan_spec(
+        index, "https://melenchon2027.fr/programme/plans-thematiques/ruralite", 1
     )
+
+    assert spec["id"] == "lfi-2027-thematic-ruralites"
+    assert spec["output_path"] == "programme/livrets-thematiques/ruralites"
+
+
+def test_load_supplementary_manifest_crawls_the_index(monkeypatch) -> None:
+    index = plans.PLAN_INDEXES[0]
+
+    class IndexedResult:
+        def __init__(self, url: str, text: str) -> None:
+            self.url = url
+            self.final_url = url
+            self.fetched_at = "2026-12-07T10:00:00+00:00"
+            self.text = text
+
+    def fake_fetch(url: str, **kwargs) -> IndexedResult:
+        return IndexedResult(url, INDEX_HTML if url == index["index_url"] else PLAN_HTML)
+
+    monkeypatch.setattr(plans, "PLAN_INDEXES", (index,))
+
+    result = plans.load_supplementary_manifest(fetch=fake_fetch)
 
     assert result.warnings == []
-    assert len(result.publications) == 1
-    assert result.publications[0]["id"] == SPEC["id"]
-    assert result.publications[0]["document_type"] == "thematic_plan"
-    assert len(result.pages) == 2
+    assert [publication["id"] for publication in result.publications] == [
+        "lfi-2027-thematic-test",
+        "lfi-2027-thematic-autre-plan",
+    ]
+    assert [publication["source_url"] for publication in result.publications] == [
+        "https://melenchon2027.fr/programme/plans-thematiques/test/",
+        "https://melenchon2027.fr/programme/plans-thematiques/autre-plan/",
+    ]
+    assert len(result.pages) == 4
     assert result.pages[0]["document"] == "Plan thématique de test"
-
-
-def test_load_supplementary_manifest_warns_on_title_drift(monkeypatch) -> None:
-    spec = {**SPEC, "title": "Un autre titre"}
-    monkeypatch.setattr(plans, "PLAN_PUBLICATIONS", (spec,))
-
-    result = plans.load_supplementary_manifest(
-        fetch=lambda url, **kwargs: FakeResult(PLAN_HTML)
-    )
-
-    assert any("source title differs" in warning for warning in result.warnings)
 
 
 def test_discover_build_manifest_appends_supplementary_pages() -> None:

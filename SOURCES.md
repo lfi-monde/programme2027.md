@@ -3,9 +3,10 @@
 This repository is a community-generated Markdown corpus of the official online
 *L’Avenir en commun* programme book and related official publications, published on
 [melenchon2027.fr](https://melenchon2027.fr/). The corpus has three active collections.
-The main book and the 12 admitted HTML supplementary publications are converted. A fourth
+The main book and the 17 HTML supplementary publications are converted. A fourth
 collection, `autour-du-programme`, is reserved but not generated while it has no admitted
-publication. The reviewed inventory is in [`docs/inventory.md`](docs/inventory.md). The
+publication. The supplementary inventory is crawled from the official index pages and
+recorded in [`docs/inventory.md`](docs/inventory.md). The
 website remains the authoritative source. This repository is not an official publication
 or an official transcript.
 
@@ -14,8 +15,8 @@ or an official transcript.
 | Collection | Contents | Inventory status |
 | --- | --- | --- |
 | `livre-principal` | *L’Avenir en commun*, the main programme book | 30 source pages converted |
-| `livrets-thematiques` | Official thematic plans | 9 publications converted (28 section files) |
-| `plans-investissement` | Official sectoral investment plans | 3 publications converted (12 section files) |
+| `livrets-thematiques` | Official thematic plans | 13 publications converted (40 section files) |
+| `plans-investissement` | Official sectoral investment plans | 4 publications converted (16 section files) |
 | `autour-du-programme` | Other official programme-related material | Reserved; not generated while empty |
 
 A supplementary publication does not amend or replace the main book. Their inventories
@@ -30,14 +31,16 @@ document may be attributed to it.
 ## Discovery inputs
 
 - Official table of contents: <https://melenchon2027.fr/programme/livre/>
+- Official thematic-plan index: <https://melenchon2027.fr/programme/plans-thematiques/>
+- Official investment-plan index: <https://melenchon2027.fr/programme/plans-investissement/>
 - Official site LLM index: <https://melenchon2027.fr/llms.txt>
-- Retrieved: 2026-12-07
+- Retrieved: 2026-12-13
 - HTTP client: `lfi-programme-md/0.1`
 
-The table of contents is the primary source for structure. `llms.txt` is used only as a URL
-inventory and cross-check. Other programme-related pages listed in `llms.txt` belong to
-the supplementary collections and are not part of the main book inventory. Their admission
-is governed by the reviewed boundary in `docs/inventory.md`.
+The table of contents is the primary source for the book structure. The two official plan
+indexes are the discovery source for supplementary publications: their links, in page order,
+define which plans are fetched. `llms.txt` is used only as a URL inventory and cross-check
+for the main book.
 
 The proof-of-concept pages returned HTTP 200 during inspection: the introduction,
 Part 1 Chapter 1, and Part 6 Chapter 3. The full conversion later fetched every page in
@@ -45,10 +48,10 @@ the inventory, including all six part pages.
 
 ## Supplementary inventory
 
-The detailed Milestone 4 inventory is in [`docs/inventory.md`](docs/inventory.md). It
+The detailed supplementary inventory is in [`docs/inventory.md`](docs/inventory.md). It
 records the official index URLs, exact titles, canonical URLs, formats, IDs, output
-directories, source boundaries and the review decisions. All 12 admitted publications are
-now recorded in `manifest.json` and converted, with one content file per top-level H2.
+directories and source boundaries. The 17 publications are recorded in `manifest.json` and
+converted, with one content file per top-level H2.
 
 | Publication ID | Collection | Title | Sections | Local directory |
 | --- | --- | --- | ---: | --- |
@@ -61,9 +64,14 @@ now recorded in `manifest.json` and converted, with one content file per top-lev
 | `lfi-2027-thematic-feminisme` | `livrets-thematiques` | Comment nous allons construire une société féministe et émancipatrice | 3 | `programme/livrets-thematiques/feminisme` |
 | `lfi-2027-thematic-handicap` | `livrets-thematiques` | Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme | 3 | `programme/livrets-thematiques/handicap` |
 | `lfi-2027-thematic-eau` | `livrets-thematiques` | Comment nous allons faire de l’eau un bien commun | 3 | `programme/livrets-thematiques/eau` |
+| `lfi-2027-thematic-condition-animale` | `livrets-thematiques` | Comment nous allons en finir avec la maltraitance animale | 3 | `programme/livrets-thematiques/condition-animale` |
+| `lfi-2027-thematic-laicite` | `livrets-thematiques` | Comment nous allons remettre la laïcité au service de l’émancipation | 3 | `programme/livrets-thematiques/laicite` |
+| `lfi-2027-thematic-outre-mer` | `livrets-thematiques` | Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain | 3 | `programme/livrets-thematiques/outre-mer` |
+| `lfi-2027-thematic-sport` | `livrets-thematiques` | Comment nous allons défendre un sport populaire | 3 | `programme/livrets-thematiques/sport` |
 | `lfi-2027-investment-btp-logement` | `plans-investissement` | BTP et logement | 4 | `programme/plans-investissement/btp-logement` |
 | `lfi-2027-investment-automobile` | `plans-investissement` | Automobile | 4 | `programme/plans-investissement/automobile` |
 | `lfi-2027-investment-textile` | `plans-investissement` | Textile | 4 | `programme/plans-investissement/textile` |
+| `lfi-2027-investment-restauration-nature` | `plans-investissement` | Restauration de la nature | 4 | `programme/plans-investissement/restauration-nature` |
 
 ## Main-book inventory
 

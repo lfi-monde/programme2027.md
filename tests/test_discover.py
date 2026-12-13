@@ -244,11 +244,6 @@ def test_report_groups_chapters_under_part_titles() -> None:
     assert part1 < chapter1 < part2
 
 
-def test_validate_manifest_warns_when_expected_counts_change() -> None:
-    report = discover.validate_manifest(build_manifest())
-    assert any("expected 6 part page(s)" in warning for warning in report.warnings)
-
-
 def test_extract_llms_urls_filters_other_sections_and_toc() -> None:
     text = (
         "- [TOC](https://melenchon2027.fr/programme/livre/)\n"

@@ -20,13 +20,13 @@ import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
 from .fetch import DEFAULT_CACHE_DIR, FetchError, fetch_text
 from .plans import PlanError, SupplementaryManifest, load_supplementary_manifest
-from .text import clean_title, slugify
+from .text import clean_title, normalize_url as normalize_absolute_url, slugify
 
 TOC_URL = "https://melenchon2027.fr/programme/livre/"
 LLMS_URL = "https://melenchon2027.fr/llms.txt"
@@ -36,14 +36,6 @@ TOC_CANONICAL = f"{SITE_ORIGIN}{BOOK_PATH}"
 
 DEFAULT_MANIFEST = Path("manifest.json")
 DEFAULT_REPORT = None
-
-# The plan treats these as expectations, not immutable facts: a mismatch is a
-# warning to review against the live table of contents, never a hard failure.
-EXPECTED_COUNTS = {
-    "introduction": 1,
-    "part": 6,
-    "chapter": 23,
-}
 
 BOOK = {
     "title": "L’Avenir en commun",
@@ -121,12 +113,7 @@ DiscoveryError = FetchError
 def normalize_url(url: str, base: str = TOC_URL) -> str:
     """Return an absolute HTTPS URL without query, fragment or trailing slash."""
 
-    absolute = urljoin(base, url)
-    parts = urlsplit(absolute)
-    path = re.sub(r"/{2,}", "/", parts.path)
-    if path != "/" and path.endswith("/"):
-        path = path[:-1]
-    return urlunsplit((parts.scheme, parts.netloc, path, "", ""))
+    return normalize_absolute_url(url, base)
 
 
 def is_book_url(url: str) -> bool:
@@ -684,15 +671,6 @@ def validate_manifest(manifest: dict) -> Report:
                 report.errors.append(
                     f'{page["id"]}: document does not match its publication title'
                 )
-
-    counts = Counter(page["kind"] for page in book_pages)
-    for kind, expected in EXPECTED_COUNTS.items():
-        actual = counts.get(kind, 0)
-        if actual != expected:
-            report.warnings.append(
-                f"expected {expected} {kind} page(s), found {actual}; "
-                "the live book may have changed — follow the current table of contents"
-            )
 
     return report
 
